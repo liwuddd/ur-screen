@@ -1,0 +1,3432 @@
+{
+ "country": "PH",
+ "checked_at": "2026-12-07T08:07:48Z",
+ "providers_tested": 69,
+ "candidates": [
+  {
+   "client_id": "01a1f9fa-d214-1768-8290-ff21de4aa740",
+   "location": "Concepcion",
+   "proxy_id": "01a24f6e-b574-e71e-dec1-ee28a63f10e1",
+   "exit_ips": [
+    "49.151.209.1",
+    "49.151.209.1",
+    "49.151.209.1"
+   ],
+   "exit_ip": "49.151.209.1",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Concepcion",
+    "isp": "Philippine Long Distance Telephone Co.",
+    "org": "Philippine Long Distance Telephone Company",
+    "as": "AS9299 Philippine Long Distance Telephone Company",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 4,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    4,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a19b21-6b44-a008-3870-5f1ad3591913",
+   "location": "Makati City",
+   "proxy_id": "01a24f6f-0d19-5c00-1e07-25cb46715978",
+   "exit_ips": [
+    "112.208.187.65",
+    "112.208.187.65",
+    "112.208.187.65"
+   ],
+   "exit_ip": "112.208.187.65",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Makati City",
+    "isp": "Philippine Long Distance Telephone Co.",
+    "org": "Philippine Long Distance Telephone Company",
+    "as": "AS9299 Philippine Long Distance Telephone Company",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 4,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    4,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a2088d-faac-d8ce-4e5a-1ca5eea8cc10",
+   "location": "Cabanatuan City",
+   "proxy_id": "01a24f6f-4af9-6f13-e5cd-e41436f93e9b",
+   "exit_ips": [
+    "180.190.146.126",
+    "180.190.146.126",
+    "180.190.146.126"
+   ],
+   "exit_ip": "180.190.146.126",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Cabanatuan City",
+    "isp": "Globe Telecom",
+    "org": "",
+    "as": "AS132199 Globe Telecom Inc.",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 4,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    4,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a2184f-3245-05c9-d5dd-e35853108a65",
+   "location": "Tibigan",
+   "proxy_id": "01a24f6f-815c-800a-0f6c-5f964a23413c",
+   "exit_ips": [
+    "119.93.136.53",
+    "119.93.136.53",
+    "119.93.136.53"
+   ],
+   "exit_ip": "119.93.136.53",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Makati City",
+    "isp": "Philippine Long Distance Telephone Co.",
+    "org": "Philippine Long Distance Telephone Company",
+    "as": "AS9299 Philippine Long Distance Telephone Company",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 4,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    4,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1fa0f-d7bb-8e1e-b806-f24cca48d7c6",
+   "location": "Manila",
+   "proxy_id": "01a24f6f-baff-c283-8385-1b1eab10d833",
+   "exit_ips": [
+    "65.181.9.106",
+    "65.181.9.106",
+    "65.181.9.106"
+   ],
+   "exit_ip": "65.181.9.106",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Space Exploration Technologies Corporation",
+    "org": "SpaceX Starlink",
+    "as": "AS14593 Space Exploration Technologies Corporation",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 16,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    1,
+    1,
+    0,
+    16,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1f9fe-3d13-d316-ca38-bde4060d8145",
+   "location": "Marikina City",
+   "proxy_id": "01a24f6f-f844-cb1f-292b-732a1d59890f",
+   "exit_ips": [
+    "65.181.9.106",
+    "65.181.9.106",
+    "65.181.9.106"
+   ],
+   "exit_ip": "65.181.9.106",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Space Exploration Technologies Corporation",
+    "org": "SpaceX Starlink",
+    "as": "AS14593 Space Exploration Technologies Corporation",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 16,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    1,
+    1,
+    0,
+    16,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a0c69e-a42f-4d1b-041e-3a2958cf6e15",
+   "location": "Makati City",
+   "proxy_id": "01a24f70-358a-9e8c-8026-944c6e602699",
+   "exit_ips": [
+    "138.84.137.142",
+    "138.84.137.142",
+    "138.84.137.142"
+   ],
+   "exit_ip": "138.84.137.142",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Makati City",
+    "isp": "Globe Telecom",
+    "org": "Globe Telecom",
+    "as": "AS4775 Globe Telecoms",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 9,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    9,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef37-2862-0b80-e892-f84aac5b9203",
+   "location": "Paco",
+   "proxy_id": "01a24f70-6eb5-c115-1db0-0860e77a962b",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-e9b8-2653-2c41-2447e1a73161",
+   "location": "Paco",
+   "proxy_id": "01a24f70-a8b8-a0c4-6972-fb2aa0cb49ac",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef37-68fb-52df-c246-e32889c4ac4c",
+   "location": "Paco",
+   "proxy_id": "01a24f70-e3f8-bed8-79e9-f34d9c4a3e0c",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef37-1154-9703-6f74-01546c45e3a6",
+   "location": "Paco",
+   "proxy_id": "01a24f71-1f6b-dd65-0c7b-4b8896b65a96",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef37-279c-47c3-23e0-67e87938029f",
+   "location": "Paco",
+   "proxy_id": "01a24f71-5a72-e97d-e177-a425620e64ac",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef37-288f-5e73-fa01-dfe4169ab390",
+   "location": "Paco",
+   "proxy_id": "01a24f71-956b-b97c-6d10-b5ba152ecbe1",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-fc27-2bdd-04ec-f5b84a70df2d",
+   "location": "Paco",
+   "proxy_id": "01a24f71-d75c-b1ce-ecb2-a01a846fe46a",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-a3dc-37c8-fb93-1bc0d97dda90",
+   "location": "Paco",
+   "proxy_id": "01a24f72-1de2-4570-ce00-1dbfb523797b",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef37-12ea-bf18-c383-9cd95f9a5b9c",
+   "location": "Paco",
+   "proxy_id": "01a24f72-5a60-4e7e-c59d-5dba7f612322",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-df34-648f-97bc-c221750f80cf",
+   "location": "Paco",
+   "proxy_id": "01a24f72-96a9-5af7-e7dc-7924d083ba4c",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef37-2e57-fbcb-9af6-73aaf7665c90",
+   "location": "Paco",
+   "proxy_id": "01a24f72-d341-b6c0-de98-4130bf94748e",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-d8fc-4254-5f45-03ef75468423",
+   "location": "Paco",
+   "proxy_id": "01a24f73-1196-0eed-4fb1-74f4c50479f7",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-da6e-ca2d-20ef-e4d9893afd51",
+   "location": "Paco",
+   "proxy_id": "01a24f73-508a-29d5-57a7-8b0fe2edecc9",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef37-0d8d-a932-4c5f-cf37762edc92",
+   "location": "Paco",
+   "proxy_id": "01a24f73-8c2a-6a0f-76c1-56a2e8437d6d",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-e8af-3b1d-7839-c5bddb81b08a",
+   "location": "Paco",
+   "proxy_id": "01a24f73-ce8c-364c-e8dd-04e9d769bf49",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef37-0a96-24dc-a746-f826cfcabcdd",
+   "location": "Quiapo District",
+   "proxy_id": "01a24f74-08c3-6c20-c8af-f94bac4d61c4",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef37-4168-99fb-ba1a-4f6d0d6f19a9",
+   "location": "Carmona",
+   "proxy_id": "01a24f74-435e-58ff-ffe6-ae992218c991",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-e6d5-1ab5-2b54-4abdfd777a31",
+   "location": "Quiapo District",
+   "proxy_id": "01a24f74-7f66-142d-a77d-21d3313af5f7",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-e59e-e109-33d7-a79aa89570af",
+   "location": "Paco",
+   "proxy_id": "01a24f74-bd1b-9401-c60b-241adbaa9308",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef37-21e5-7d91-8e11-890db2e9d0c9",
+   "location": "Paco",
+   "proxy_id": "01a24f74-f8aa-66ed-6bd4-1cc338317a99",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-b855-a785-0595-4168e96aff64",
+   "location": "Paco",
+   "proxy_id": "01a24f75-32ea-91e7-492a-af1349592fd1",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-e5f1-d236-4fe7-a6ba619c398d",
+   "location": "Paco",
+   "proxy_id": "01a24f75-6e88-7c8a-a5ec-52698e256dc4",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-f028-9d1d-0e1e-6c586a47def7",
+   "location": "Paco",
+   "proxy_id": "01a24f75-a852-50b0-8a0f-4d402d9d6ea2",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef37-20ae-1cf9-0608-1f85fce60d39",
+   "location": "Paco",
+   "proxy_id": "01a24f75-e2b9-a331-8469-7377dcf67ebd",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-9eb7-3e1b-adba-11f2cf7b8792",
+   "location": "Paco",
+   "proxy_id": "01a24f76-2034-6677-16cf-cde1cb2ec9f1",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-e88d-1a27-73f7-6715539cda96",
+   "location": "Paco",
+   "proxy_id": "01a24f76-5bd6-425b-ee0a-245ca7edce2a",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-9ebe-219a-b317-420b2d3a6c2b",
+   "location": "Paco",
+   "proxy_id": "01a24f76-9978-9582-a0d1-9585149fb536",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef37-14a9-90a0-992e-daadc13121cd",
+   "location": "Paco",
+   "proxy_id": "01a24f76-d44f-e59a-5abb-a9549025841b",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef37-38b7-3f57-17e0-0b98c921f7b0",
+   "location": "Paco",
+   "proxy_id": "01a24f77-106b-6ecc-368b-d449052c95f0",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef37-65e7-45f4-830c-f0e86d264b34",
+   "location": "Paco",
+   "proxy_id": "01a24f77-4bbb-fe14-a808-1e34e57d0116",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-f381-7439-7832-aadfe739faa8",
+   "location": "Paco",
+   "proxy_id": "01a24f77-8b14-cd73-33cc-5f3b99281b0c",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef37-4724-12e0-03af-4f7da919be07",
+   "location": "Paco",
+   "proxy_id": "01a24f77-c73b-a814-955d-b8b8f6fd1234",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-b929-08de-1e42-35ae00fe451b",
+   "location": "Paco",
+   "proxy_id": "01a24f78-045c-9b05-e38c-105f05779302",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-f655-fcf6-42f2-258c8f2481ec",
+   "location": "Paco",
+   "proxy_id": "01a24f78-4180-dd86-8a79-015c623a3e6b",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-c14c-81e8-c61a-7852bdd7b60d",
+   "location": "Paco",
+   "proxy_id": "01a24f78-80b7-1f5a-7eed-94f902765f66",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-a667-3c33-c6d5-d5ae36b18c8d",
+   "location": "Paco",
+   "proxy_id": "01a24f78-ba97-e931-053d-811a8926f0f6",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef37-4c3f-97ab-bb6f-d0728e89cc64",
+   "location": "Paco",
+   "proxy_id": "01a24f78-f4c5-1102-e3a7-13113c3e4967",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-ed27-712d-ca03-ad0bba476071",
+   "location": "Paco",
+   "proxy_id": "01a24f79-2f0c-7cdd-1def-1fd7dd209f2a",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-f595-d1c4-9e96-d069748f3218",
+   "location": "Paco",
+   "proxy_id": "01a24f79-6aa8-cdad-344a-0bdd831df7d6",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-f6eb-efbc-02bf-e22f8b95ce57",
+   "location": "Paco",
+   "proxy_id": "01a24f79-a9b6-ce3b-806e-23462da3515d",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-b6f9-788a-61a9-f76d08abf52f",
+   "location": "Paco",
+   "proxy_id": "01a24f79-e2a0-654e-04b2-fb96dfa724f9",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef37-0a65-bd11-ccbf-a31d215ed061",
+   "location": "Paco",
+   "proxy_id": "01a24f7a-1bb7-26d0-62b7-fbd46b3bab4c",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef37-2a59-6dd3-9d8c-eedb23efeed2",
+   "location": "Paco",
+   "proxy_id": "01a24f7a-54cc-7d47-d3e8-92b7333188f3",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef37-02aa-d0c3-dc56-4931f6c4d477",
+   "location": "Paco",
+   "proxy_id": "01a24f7a-8f60-ec7c-f10e-1ee06ca9461e",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-e17e-4f83-13d1-8efc7be96e2d",
+   "location": "Quiapo District",
+   "proxy_id": "01a24f7a-cdd6-109c-a47d-d7872761f029",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-9550-24ba-b936-5c9783b04ef1",
+   "location": "Paco",
+   "proxy_id": "01a24f7b-099c-bb76-c927-10277a08258c",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-fbeb-9422-28ad-10a92184c580",
+   "location": "Paco",
+   "proxy_id": "01a24f7b-43f5-262b-9170-6822daf7d9dc",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef37-64e4-4acf-496d-f2c546004b75",
+   "location": "Paco",
+   "proxy_id": "01a24f7b-7ef8-5aed-c321-d17273a63828",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef37-12ef-5aed-f745-889739440e5e",
+   "location": "Paco",
+   "proxy_id": "01a24f7b-b939-3f9a-448c-a8eba9bd6d98",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef37-2972-73da-c433-92b37d215c45",
+   "location": "Paco",
+   "proxy_id": "01a24f7b-f1d6-88dc-db6c-59fd1417c70e",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-9a2f-2b10-fdd3-d6f51b3c8fe7",
+   "location": "Paco",
+   "proxy_id": "01a24f7c-2b57-dc8c-61b0-115affbcf3b2",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-cdba-3670-29d1-b67962fe2222",
+   "location": "Quiapo District",
+   "proxy_id": "01a24f7c-65c0-2fda-7ab6-cdc77a328cb8",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-d92d-38cf-19ca-9504eaa4f798",
+   "location": "Paco",
+   "proxy_id": "01a24f7c-9fa2-feda-7ec8-49a8c1157a9f",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-a1b6-c909-3960-c4441ecd30d9",
+   "location": "Paco",
+   "proxy_id": "01a24f7c-de70-1c67-5b50-4c0f554e9880",
+   "exit_ips": [
+    "",
+    "",
+    ""
+   ],
+   "verdict": "reject: exit unstable/timeout"
+  },
+  {
+   "client_id": "01a1ef36-df1a-ea22-3e7f-6f2191264135",
+   "location": "Paco",
+   "proxy_id": "01a24f80-379b-9ead-3236-d25bbfe6043f",
+   "exit_ips": [
+    "",
+    "",
+    ""
+   ],
+   "verdict": "reject: exit unstable/timeout"
+  },
+  {
+   "client_id": "01a1ef36-d564-7d6c-017f-c54bce448462",
+   "location": "Paco",
+   "proxy_id": "01a24f83-9074-7e85-a215-d903e0e9ef19",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-974d-100b-497d-7eda292bad41",
+   "location": "Paco",
+   "proxy_id": "01a24f83-cabb-04d6-64b1-918a9af04008",
+   "exit_ips": [
+    "",
+    "",
+    ""
+   ],
+   "verdict": "reject: exit unstable/timeout"
+  },
+  {
+   "client_id": "01a1ef36-f9ff-354d-216f-f5f8d1c7de85",
+   "location": "Paco",
+   "proxy_id": "01a24f87-26b1-8446-3271-af433dfa1d2e",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-ef8a-d3f5-bc69-2a69b2d14044",
+   "location": "Quiapo District",
+   "proxy_id": "01a24f87-6618-6fe7-3ff4-13325f71e319",
+   "exit_ips": [
+    "",
+    "",
+    ""
+   ],
+   "verdict": "reject: exit unstable/timeout"
+  },
+  {
+   "client_id": "01a1ef36-beaa-3d9d-43d1-e8ffbaaff99d",
+   "location": "Paco",
+   "proxy_id": "01a24f8a-bed0-249f-3fb6-dc7639a09bb8",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef37-992a-4866-42cc-017f373223ca",
+   "location": "Paco",
+   "proxy_id": "01a24f8a-fcd9-8f3d-dab7-480fdc989be0",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  },
+  {
+   "client_id": "01a1ef36-a86c-8570-2777-f6a8784b21e8",
+   "location": "Paco",
+   "proxy_id": "01a24f8b-398b-d1b1-ce86-a05906529ddb",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    50,
+    50
+   ],
+   "reasons": [],
+   "verdict": "candidate"
+  }
+ ],
+ "status": "bound_unverified_scores",
+ "winner": {
+  "client_id": "01a1ef37-2862-0b80-e892-f84aac5b9203",
+  "location": "Paco",
+  "proxy_id": "01a24f8b-72be-8cf6-6a91-69d0599b62b1",
+  "exit_ips": [
+   "195.86.134.2",
+   "195.86.134.2",
+   "195.86.134.2"
+  ],
+  "exit_ip": "195.86.134.2",
+  "ip_api": {
+   "status": "success",
+   "country": "Philippines",
+   "countryCode": "PH",
+   "city": "Manila",
+   "isp": "Octopus Web Solution Inc",
+   "org": "Octopus Web Solution Inc",
+   "as": "AS984 OCTOPUS WEB SOLUTION INC",
+   "mobile": false,
+   "proxy": false,
+   "hosting": false
+  },
+  "ping0": {
+   "risk": null,
+   "shared": null,
+   "note": "unparsed: query failed or blocked, needs manual check"
+  },
+  "scamalytics": {
+   "fraud": 0,
+   "flags": {
+    "residential_proxy": null,
+    "vpn": null,
+    "tor": false,
+    "datacenter": false
+   },
+   "note": "parsed"
+  },
+  "hard_ok": true,
+  "fully_verified": false,
+  "rank": [
+   1,
+   0,
+   1,
+   0,
+   0,
+   50,
+   50
+  ],
+  "reasons": [],
+  "verdict": "candidate",
+  "retest_immediate": [
+   "195.86.134.2",
+   "195.86.134.2",
+   "195.86.134.2"
+  ],
+  "retest_10min": [
+   "195.86.134.2",
+   "195.86.134.2",
+   "195.86.134.2"
+  ],
+  "speed": {
+   "result": "200 1000000 3.048166",
+   "wall_s": 3.06
+  }
+ }
+}
