@@ -1,0 +1,32 @@
+name: ur-screen
+on:
+  workflow_dispatch:
+    inputs:
+      country:
+        description: PH or JP or ALL
+        default: ALL
+permissions:
+  contents: write
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Screen PH
+        if: inputs.country == 'ALL' || inputs.country == 'PH'
+        env:
+          UR_KEY: ${{ secrets.UR_KEY_PH }}
+        run: python3 ur_actions.py screen PH
+      - name: Screen JP
+        if: inputs.country == 'ALL' || inputs.country == 'JP'
+        env:
+          UR_KEY: ${{ secrets.UR_KEY_JP }}
+        run: python3 ur_actions.py screen JP
+      - name: Commit results
+        run: |
+          git config user.name "ur-screen-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add results-*.json || true
+          git commit -m "screen results" || echo "nothing to commit"
+          git push
