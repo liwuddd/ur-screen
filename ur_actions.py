@@ -10,7 +10,14 @@ agent reconstructs https_proxy_url via the API when building subscriptions.
 Criteria (user 2026-12-07): real residential ISP, hosting=false, proxy=false,
 exit stable across 3 tests, Ping0 shared 1-10 preferred, Scamalytics fraud
 <=10 preferred, no proxy/VPN/Tor/datacenter flags. If nothing fully qualifies,
-report the trade-offs instead of lowering the bar silently.
+report the trade-offs instead of lowering the bar silently. A score that
+could not be queried counts as unverified, never as safe.
+
+Fixed 2026-12-07 (run #1 bugs): my-ip-info nests the IP under "info";
+proxies are deleted via POST /network/remove-client {client_id} (there is
+no /network/delete-proxy endpoint); /network/proxies rows carry credentials
+under "proxy_client". Test proxies are always deleted after testing to free
+the single free-plan slot; the winner is rebuilt and retested at the end.
 """
 import json, os, re, subprocess, sys, time, urllib.request
 
@@ -35,8 +42,8 @@ def get_json(url, timeout=25):
     with urllib.request.urlopen(url, timeout=timeout) as r:
         return json.loads(r.read().decode())
 
-def curl_via_proxy(proxy_url, url, timeout=25):
-    out = subprocess.run(["curl", "-s", "--max-time", str(timeout), "-x", proxy_url, url],
+def curl_via_proxy(proxy_url, url, timeout=60):
+    out = subprocess.run(["curl", "-s", "--proxy-insecure", "--max-time", str(timeout), "-x", proxy_url, url],
                          capture_output=True, text=True)
     if out.returncode != 0:
         raise RuntimeError(f"curl rc={out.returncode} {out.stderr[:120]}")
@@ -45,49 +52,83 @@ def curl_via_proxy(proxy_url, url, timeout=25):
 def locations(query):
     return post("/network/find-provider-locations", {"query": query}).get("locations", [])
 
-def enumerate_providers(cc):
-    seen, provs = {}, []
+def enumerate_providers(cc, max_total=80):
+    loc_ids, seen_loc = [], set()
     for q in COUNTRIES[cc]["queries"]:
         for loc in locations(q):
-            if loc.get("country_code") not in (cc, None) and loc.get("country_code") != cc:
-                pass
-            res = post("/network/find-providers2",
-                       {"specs": [{"location_id": loc["location_id"]}], "count": 30}, KEY)
-            for p in res.get("providers", []):
-                cid = p.get("client_id")
-                if cid and cid not in seen:
-                    seen[cid] = True
-                    provs.append({"client_id": cid, "location": loc.get("name")})
-    return provs
+            code = (loc.get("country_code") or "").lower()
+            if code and code != cc.lower():
+                continue
+            lid = loc.get("location_id")
+            if lid and lid not in seen_loc:
+                seen_loc.add(lid); loc_ids.append(lid)
+    seen, provs = set(), []
+    for round_ in range(6):
+        res = post("/network/find-providers2",
+                   {"specs": [{"location_id": lid} for lid in loc_ids],
+                    "count": 30, "rank_mode": "quality",
+                    "exclude_client_ids": sorted(seen)}, KEY)
+        new = 0
+        for p in res.get("providers", []):
+            cid = p.get("client_id")
+            if cid and cid not in seen:
+                seen.add(cid); new += 1
+                provs.append({"client_id": cid, "location": (p.get("location") or {}).get("city") or (p.get("location") or {}).get("country")})
+        print(f"enumerate round {round_+1}: +{new}, total {len(provs)}")
+        if new == 0 or len(provs) >= max_total:
+            break
+    return provs[:max_total]
 
 _last = 0.0
 def create_proxy(client_id):
+    """Return (proxy_client_dict, proxy_client_id)."""
     global _last
     wait = CREATE_MIN_INTERVAL - (time.time() - _last)
     if wait > 0: time.sleep(wait)
     payload = {"proxy_config": {"initial_device_state": {"location": {"connect_location_id": {"client_id": client_id}}}}}
     res = post("/network/auth-client", payload, KEY)
     _last = time.time()
-    if res.get("error"): raise RuntimeError(str(res["error"])[:160])
-    return res.get("proxy_config_result", {})
+    if res.get("error"): raise RuntimeError(str(res["error"])[:200])
+    pc = res.get("proxy_config_result") or {}
+    if not pc.get("https_proxy_url"):
+        # fall back to the documented subdomain form
+        if pc.get("auth_token") and pc.get("proxy_host") and pc.get("https_proxy_port"):
+            pc["https_proxy_url"] = f"https://{pc['auth_token']}.{pc['proxy_host']}:{pc['https_proxy_port']}"
+    return pc, res.get("client_id") or pc.get("client_id")
 
-def delete_proxy(proxy_id):
-    try: post("/network/delete-proxy", {"proxy_id": proxy_id}, KEY)
-    except Exception as e: print("delete failed", proxy_id, e)
+def delete_proxy(proxy_client_id):
+    if not proxy_client_id: return
+    try:
+        res = post("/network/remove-client", {"client_id": proxy_client_id}, KEY)
+        if res.get("error"): print("remove-client error", proxy_client_id, str(res["error"])[:120])
+    except Exception as e: print("remove-client failed", proxy_client_id, e)
 
 def list_proxies():
     req = urllib.request.Request(API + "/network/proxies", headers={"Authorization": "Bearer " + KEY})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read().decode()).get("clients", [])
 
+def proxy_url_of(row):
+    pc = row.get("proxy_client") or {}
+    return pc.get("https_proxy_url") or row.get("https_proxy_url") or ""
+
+def proxy_client_id_of(row):
+    pc = row.get("proxy_client") or {}
+    return row.get("client_id") or pc.get("client_id")
+
 def exit_tests(proxy_url, times=3):
     ips = []
     for _ in range(times):
-        try:
-            info = json.loads(curl_via_proxy(proxy_url, API + "/my-ip-info"))
-            ips.append(info.get("ip") or info.get("address") or "")
-        except Exception:
-            ips.append("")
+        ip = ""
+        for attempt in range(2):
+            try:
+                data = json.loads(curl_via_proxy(proxy_url, API + "/my-ip-info"))
+                ip = (data.get("info") or {}).get("ip") or data.get("ip") or data.get("address") or ""
+                if ip: break
+            except Exception:
+                ip = ""
+            time.sleep(5)
+        ips.append(ip)
         time.sleep(2)
     return ips
 
@@ -104,10 +145,10 @@ def ping0(ip):
     try:
         html = fetch_text(f"https://ping0.cc/ip/{ip}")
         risk = re.search(r"风控[^0-9]{0,24}(\d+)", html)
-        shared = re.search(r"共享[^0-9]{0,24}(\d+)", html)
+        shared = re.search(r"(?:共享|共用)[^0-9]{0,24}(\d+)", html)
         return {"risk": int(risk.group(1)) if risk else None,
                 "shared": int(shared.group(1)) if shared else None,
-                "note": "parsed" if (risk or shared) else "unparsed"}
+                "note": "parsed" if (risk or shared) else "unparsed: query failed or blocked, needs manual check"}
     except Exception as e:
         return {"risk": None, "shared": None, "note": f"query failed: {str(e)[:80]}"}
 
@@ -116,42 +157,51 @@ def scamalytics(ip):
         html = fetch_text(f"https://scamalytics.com/ip/{ip}")
         fraud = re.search(r"Fraud Score[^0-9]{0,40}(\d+)", html)
         low = html.lower()
-        def flag(pat): return bool(re.search(pat, low))
-        return {"fraud": int(fraud.group(1)) if fraud else None,
-                "residential_proxy": flag(r"residential proxy[^<]{0,40}(yes|true|detected)"),
-                "vpn": flag(r"\bvpn\b[^<]{0,40}(yes|true|detected)"),
-                "tor": flag(r"\btor\b[^<]{0,40}(yes|true|detected)"),
-                "datacenter": flag(r"(datacenter|data center)[^<]{0,40}(yes|true|detected)"),
-                "note": "parsed" if fraud else "unparsed"}
+        def flag(pat):
+            m = re.search(pat + r"[^<]{0,120}?(yes|no|true|false)", low)
+            return (m.group(1) in ("yes", "true")) if m else None
+        flags = {"residential_proxy": flag(r"residential proxy"),
+                 "vpn": flag(r"\bvpn\b"), "tor": flag(r"\btor\b"),
+                 "datacenter": flag(r"datacenter|data center")}
+        return {"fraud": int(fraud.group(1)) if fraud else None, "flags": flags,
+                "note": "parsed" if fraud else "unparsed: needs manual check"}
     except Exception as e:
-        return {"fraud": None, "note": f"query failed: {str(e)[:80]}"}
+        return {"fraud": None, "flags": {}, "note": f"query failed: {str(e)[:80]}"}
 
 def score_candidate(cc, ia, p0, sc):
-    """Return (qualified, rank_tuple, reasons). Lower rank = cleaner."""
+    """Return (hard_ok, fully_verified, rank_tuple, reasons). Lower rank = cleaner.
+
+    hard_ok: residential basics pass. fully_verified: hard_ok plus both score
+    sources actually parsed, fraud <=25, no scam flags, not mobile.
+    Unparsed scores never count as safe."""
     reasons = []
-    if ia.get("status") != "success": return False, (9,), ["ip-api failed"]
+    if ia.get("status") != "success": return False, False, (9,), ["ip-api failed"]
     if ia.get("countryCode") != cc: reasons.append(f"country {ia.get('countryCode')} != {cc}")
     if ia.get("hosting"): reasons.append("hosting=true")
     if ia.get("proxy"): reasons.append("proxy=true")
     isp = (ia.get("isp") or "") + " " + (ia.get("org") or "") + " " + (ia.get("as") or "")
     if any(h in isp.lower() for h in DATACENTER_HINTS): reasons.append(f"datacenter-ish ISP: {isp[:60]}")
-    if sc.get("residential_proxy") or sc.get("vpn") or sc.get("tor") or sc.get("datacenter"):
+    flags = sc.get("flags") or {}
+    if any(flags.get(k) for k in ("residential_proxy", "vpn", "tor", "datacenter")):
         reasons.append("scamalytics flag")
     fraud = sc.get("fraud"); shared = p0.get("shared"); risk = p0.get("risk")
     mobile = bool(ia.get("mobile"))
-    qualified = not reasons and (fraud is None or fraud <= 25)
-    rank = (0 if (fraud is not None and fraud <= 10) else 1,
+    if fraud is not None and fraud > 25: reasons.append(f"fraud {fraud} > 25")
+    hard_ok = not reasons
+    fully = hard_ok and fraud is not None and (shared is not None or risk is not None) and not mobile
+    rank = (0 if fully else 1,
+            0 if (fraud is not None and fraud <= 10) else 1,
             0 if (shared is not None and 1 <= shared <= 10) else 1,
             1 if mobile else 0,
             fraud if fraud is not None else 50,
             shared if shared is not None else 50,
             risk if risk is not None else 50)
-    return qualified, rank, reasons
+    return hard_ok, fully, rank, reasons
 
 def speed_test(proxy_url):
     t0 = time.time()
     try:
-        out = subprocess.run(["curl", "-s", "--max-time", "30", "-x", proxy_url,
+        out = subprocess.run(["curl", "-s", "--proxy-insecure", "--max-time", "30", "-x", proxy_url,
                               "-o", "/dev/null", "-w", "%{http_code} %{size_download} %{time_total}",
                               "https://speed.cloudflare.com/__down?bytes=1000000"],
                              capture_output=True, text=True)
@@ -159,60 +209,97 @@ def speed_test(proxy_url):
     except Exception as e:
         return {"error": str(e)[:120]}
 
+def test_provider(cc, p):
+    rec = {"client_id": p["client_id"], "location": p.get("location")}
+    pc_id = None
+    try:
+        pc, pc_id = create_proxy(p["client_id"])
+        rec["proxy_id"] = pc.get("proxy_id")
+        url = pc.get("https_proxy_url", "")
+        if not url:
+            rec["verdict"] = "reject: no https_proxy_url"
+            return rec
+        time.sleep(3)
+        ips = exit_tests(url, 3)
+        rec["exit_ips"] = ips
+        uniq = sorted(set(i for i in ips if i))
+        if len(uniq) != 1:
+            rec["verdict"] = "reject: exit unstable/timeout"
+            return rec
+        ip = uniq[0]; rec["exit_ip"] = ip
+        ia = ip_api(ip); rec["ip_api"] = ia
+        p0 = ping0(ip); sc = scamalytics(ip)
+        rec["ping0"] = p0; rec["scamalytics"] = sc
+        hard_ok, fully, rank, reasons = score_candidate(cc, ia, p0, sc)
+        rec["hard_ok"] = hard_ok; rec["fully_verified"] = fully
+        rec["rank"] = list(rank); rec["reasons"] = reasons
+        rec["verdict"] = "candidate" if hard_ok else "reject: " + "; ".join(reasons or ["fraud>25"])
+        return rec
+    except Exception as e:
+        rec["verdict"] = f"reject: {str(e)[:160]}"
+        return rec
+    finally:
+        # always free the single free-plan slot; winner is rebuilt later
+        delete_proxy(pc_id)
+
+def bind_winner(cc, cand):
+    """Rebuild the winning proxy and retest. Returns (status, winner_rec)."""
+    pc, pc_id = create_proxy(cand["client_id"])
+    url = pc.get("https_proxy_url", "")
+    rec = dict(cand)
+    rec["proxy_id"] = pc.get("proxy_id")
+    rec["proxy_client_id"] = pc_id
+    if not url:
+        delete_proxy(pc_id)
+        return "bound_but_retest_failed", rec
+    time.sleep(3)
+    rec["retest_immediate"] = exit_tests(url, 3)
+    uniq = sorted(set(i for i in rec["retest_immediate"] if i))
+    if len(uniq) != 1:
+        delete_proxy(pc_id)
+        return "bound_but_retest_failed", rec
+    rec["exit_ip"] = uniq[0]
+    ia = ip_api(uniq[0]); rec["ip_api"] = ia
+    p0 = ping0(uniq[0]); sc = scamalytics(uniq[0])
+    rec["ping0"] = p0; rec["scamalytics"] = sc
+    hard_ok, fully, rank, reasons = score_candidate(cc, ia, p0, sc)
+    rec["hard_ok"] = hard_ok; rec["fully_verified"] = fully; rec["reasons"] = reasons
+    if not hard_ok:
+        delete_proxy(pc_id)
+        return "bound_but_retest_failed", rec
+    print("waiting 600s for retest...")
+    time.sleep(600)
+    rec["retest_10min"] = exit_tests(url, 3)
+    uniq2 = sorted(set(i for i in rec["retest_10min"] if i))
+    rec["speed"] = speed_test(url)
+    if uniq2 != [uniq[0]]:
+        delete_proxy(pc_id)
+        return "bound_but_retest_failed", rec
+    return ("bound" if fully else "bound_unverified_scores"), rec
+
 def screen(cc):
+    # clear leftovers from earlier runs so the free slot is free
+    for row in list_proxies():
+        print("clearing pre-existing proxy", proxy_client_id_of(row))
+        delete_proxy(proxy_client_id_of(row))
     provs = enumerate_providers(cc)
     print(f"{cc}: {len(provs)} providers")
-    results, kept = [], None
+    results = []
     for p in provs:
-        rec = {"client_id": p["client_id"], "location": p["location"]}
-        try:
-            created = create_proxy(p["client_id"])
-            rec["proxy_id"] = created.get("proxy_id") or created.get("id")
-            url = created.get("https_proxy_url", "")
-            if not url:
-                rec["verdict"] = "reject: no https_proxy_url"
-            else:
-                ips = exit_tests(url, 3)
-                rec["exit_ips"] = ips
-                uniq = sorted(set(i for i in ips if i))
-                if len(uniq) != 1:
-                    rec["verdict"] = "reject: exit unstable/timeout"
-                else:
-                    ip = uniq[0]; rec["exit_ip"] = ip
-                    ia = ip_api(ip); rec["ip_api"] = ia
-                    p0 = ping0(ip); sc = scamalytics(ip)
-                    rec["ping0"] = p0; rec["scamalytics"] = sc
-                    qualified, rank, reasons = score_candidate(cc, ia, p0, sc)
-                    rec["qualified"] = qualified; rec["rank"] = list(rank); rec["reasons"] = reasons
-                    rec["verdict"] = "candidate" if qualified else "reject: " + "; ".join(reasons or ["fraud>25"])
-                    if qualified:
-                        rec["_url"] = url
-                        if kept is None or rank < kept[0]:
-                            if kept: delete_proxy(kept[1]["proxy_id"])
-                            kept = (rank, rec)
-                        else:
-                            delete_proxy(rec["proxy_id"]); rec.pop("_url", None)
-                    else:
-                        delete_proxy(rec["proxy_id"])
-        except Exception as e:
-            rec["verdict"] = f"reject: {str(e)[:140]}"
-        print(json.dumps({k: v for k, v in rec.items() if k != "_url"}, ensure_ascii=False)[:300])
+        rec = test_provider(cc, p)
+        print(json.dumps(rec, ensure_ascii=False)[:300])
         results.append(rec)
     final = {"country": cc, "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
              "providers_tested": len(results), "candidates": results}
-    if kept:
-        rank, rec = kept
-        url = rec.pop("_url")
-        rec["retest_immediate"] = exit_tests(url, 3)
-        print("waiting 600s for retest...")
-        time.sleep(600)
-        rec["retest_10min"] = exit_tests(url, 3)
-        rec["speed"] = speed_test(url)
-        rec["https_ok"] = bool(rec["retest_10min"] and all(rec["retest_10min"]))
-        final["winner"] = {k: v for k, v in rec.items()}
-        final["status"] = "bound" if rec["https_ok"] else "bound_but_retest_failed"
-    else:
-        final["status"] = "no_qualified_candidate"
+    cands = sorted([r for r in results if r.get("hard_ok")], key=lambda r: r["rank"])
+    final["status"] = "no_qualified_candidate"
+    for cand in cands[:3]:
+        status, winner = bind_winner(cc, cand)
+        winner.pop("proxy_client_id", None)
+        final["winner"] = winner
+        final["status"] = status
+        if status in ("bound", "bound_unverified_scores"):
+            break
     with open(f"results-{cc}.json", "w") as f:
         json.dump(final, f, ensure_ascii=False, indent=1)
     print("status:", final["status"])
@@ -224,13 +311,11 @@ def monitor(cc):
         status["status"] = "no_proxy_rescreen"
         print(json.dumps(status)); screen(cc); return
     p = proxies[0]
-    cfg = p.get("proxy_config_result") or p.get("proxy_config") or {}
-    url = cfg.get("https_proxy_url") or p.get("https_proxy_url") or ""
-    pid = p.get("proxy_id") or p.get("id") or cfg.get("proxy_id")
+    url = proxy_url_of(p)
+    pc_id = proxy_client_id_of(p)
     if not url:
         status["status"] = "no_url_rescreen"; print(json.dumps(status))
-        if pid: delete_proxy(pid)
-        screen(cc); return
+        delete_proxy(pc_id); screen(cc); return
     ips = exit_tests(url, 3)
     uniq = sorted(set(i for i in ips if i))
     ok = len(uniq) == 1
@@ -238,6 +323,11 @@ def monitor(cc):
     if ok:
         ia = ip_api(uniq[0]); detail["ip_api"] = ia
         ok = ia.get("countryCode") == cc and not ia.get("hosting") and not ia.get("proxy")
+    if ok:
+        sc = scamalytics(uniq[0]); detail["scamalytics"] = sc
+        flags = sc.get("flags") or {}
+        if (sc.get("fraud") is not None and sc["fraud"] > 25) or any(flags.get(k) for k in ("residential_proxy", "vpn", "tor", "datacenter")):
+            ok = False; detail["dirty"] = True
     status.update(detail)
     if ok:
         status["status"] = "healthy"; status["exit_ip"] = uniq[0]
@@ -245,7 +335,7 @@ def monitor(cc):
         print(json.dumps(status)[:400])
     else:
         status["status"] = "failed_rescreen"; print(json.dumps(status)[:400])
-        if pid: delete_proxy(pid)
+        delete_proxy(pc_id)
         screen(cc)
 
 if __name__ == "__main__":
