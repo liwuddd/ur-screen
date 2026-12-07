@@ -1,0 +1,28 @@
+name: ur-monitor
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Monitor PH
+        env:
+          UR_KEY: ${{ secrets.UR_KEY_PH }}
+        run: python3 ur_actions.py monitor PH
+      - name: Monitor JP
+        env:
+          UR_KEY: ${{ secrets.UR_KEY_JP }}
+        run: python3 ur_actions.py monitor JP
+      - name: Commit results
+        run: |
+          git config user.name "ur-screen-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add results-*.json || true
+          git commit -m "monitor results" || echo "nothing to commit"
+          git push
