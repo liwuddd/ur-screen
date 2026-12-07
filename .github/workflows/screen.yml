@@ -23,10 +23,28 @@ jobs:
         env:
           UR_KEY: ${{ secrets.UR_KEY_JP }}
         run: python3 ur_actions.py screen JP
+      - name: Build Clash subscription
+        env:
+          UR_KEY_PH: ${{ secrets.UR_KEY_PH }}
+          UR_KEY_JP: ${{ secrets.UR_KEY_JP }}
+        run: python3 ur_actions.py clash
+      - name: Push subscription to gist
+        env:
+          GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
+          GIST_ID: ${{ secrets.GIST_ID }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          content = open('ur-clash.yaml').read()
+          payload = json.dumps({'files': {'ur-clash.yaml': {'content': content}}}).encode()
+          req = urllib.request.Request('https://api.github.com/gists/' + os.environ['GIST_ID'], data=payload, method='PATCH', headers={'Authorization': 'Bearer ' + os.environ['GIST_TOKEN'], 'Content-Type': 'application/json'})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              print('gist updated', r.status)
+          PY
       - name: Commit results
         run: |
           git config user.name "ur-screen-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add results-*.json || true
+          git add results-*.json ur-clash.yaml || true
           git commit -m "screen results" || echo "nothing to commit"
           git push
