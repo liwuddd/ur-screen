@@ -22,7 +22,7 @@ the single free-plan slot; the winner is rebuilt and retested at the end.
 import json, os, re, subprocess, sys, time, urllib.request
 
 API = "https://api.bringyour.com"
-KEY = os.environ["UR_KEY"]
+KEY = os.environ.get("UR_KEY", "")
 CREATE_MIN_INTERVAL = 13
 
 COUNTRIES = {
@@ -338,6 +338,50 @@ def monitor(cc):
         delete_proxy(pc_id)
         screen(cc)
 
+def clash():
+    """Build combined Clash subscription (all countries in one file)."""
+    labels = {"PH": "UR-PH", "JP": "UR-JP"}
+    nodes = []
+    for cc in ("PH", "JP"):
+        key = os.environ.get(f"UR_KEY_{cc}")
+        if not key:
+            continue
+        req = urllib.request.Request(API + "/network/proxies", headers={"Authorization": "Bearer " + key})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            clients = json.loads(r.read().decode()).get("clients", [])
+        for c in clients:
+            pc = c.get("proxy_client") or {}
+            host, port, token = pc.get("proxy_host"), pc.get("https_proxy_port"), pc.get("auth_token")
+            if host and port:
+                nodes.append((labels[cc], host, port, token or ""))
+    lines = ["proxies:"]
+    for label, host, port, token in nodes:
+        lines.append(f'  - name: "{label}"')
+        lines.append("    type: http")
+        lines.append(f"    server: {host}")
+        lines.append(f"    port: {port}")
+        if token:
+            lines.append(f'    username: "{token}"')
+            lines.append('    password: ""')
+        lines.append("    tls: true")
+    lines.append("")
+    lines.append("proxy-groups:")
+    lines.append('  - name: "UR-住宅"')
+    lines.append("    type: select")
+    lines.append("    proxies:")
+    for label, _, _, _ in nodes:
+        lines.append(f'      - "{label}"')
+    lines.append("")
+    lines.append("rules:")
+    lines.append("  - MATCH,UR-住宅")
+    with open("ur-clash.yaml", "w") as f:
+        f.write("\n".join(lines) + "\n")
+    print(f"ur-clash.yaml nodes: {len(nodes)}")
+
 if __name__ == "__main__":
-    mode, cc = sys.argv[1], sys.argv[2].upper()
-    (screen if mode == "screen" else monitor)(cc)
+    mode = sys.argv[1]
+    if mode == "clash":
+        clash()
+    else:
+        cc = sys.argv[2].upper()
+        (screen if mode == "screen" else monitor)(cc)
