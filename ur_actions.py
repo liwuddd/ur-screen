@@ -356,13 +356,14 @@ def clash():
                 nodes.append((labels[cc], host, port, token or ""))
     lines = ["proxies:"]
     for label, host, port, token in nodes:
+        # UR edges route by the token subdomain (https_proxy_url form:
+        # https://<token>.<edge-host>:<port>); bare-host Basic auth is
+        # rejected by the edge, so use the subdomain form with no userinfo.
+        server = f"{token}.{host}" if token else host
         lines.append(f'  - name: "{label}"')
         lines.append("    type: http")
-        lines.append(f"    server: {host}")
+        lines.append(f"    server: {server}")
         lines.append(f"    port: {port}")
-        if token:
-            lines.append(f'    username: "{token}"')
-            lines.append('    password: ""')
         lines.append("    tls: true")
     lines.append("")
     lines.append("proxy-groups:")
