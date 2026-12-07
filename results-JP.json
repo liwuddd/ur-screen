@@ -1,34 +1,131 @@
 {
  "country": "JP",
- "checked_at": "2026-12-07T11:01:13Z",
+ "checked_at": "2026-12-07T14:36:42Z",
  "providers_tested": 3,
  "candidates": [
   {
+   "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
+   "location": "Sapporo",
+   "proxy_id": "01a250ea-d4f5-0b31-bd69-70893b026588",
+   "exit_ips": [
+    "120.75.187.71",
+    "120.75.187.71",
+    "120.75.187.71"
+   ],
+   "exit_ip": "120.75.187.71",
+   "ip_api": {
+    "status": "success",
+    "country": "Japan",
+    "countryCode": "JP",
+    "city": "Sapporo",
+    "isp": "Sony Network Communications Inc.",
+    "org": "Sony Network Communications Inc.",
+    "as": "AS2527 Sony Network Communications Inc.",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 4,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    4,
+    50,
+    50,
+    1,
+    0
+   ],
+   "reasons": [],
+   "verdict": "candidate",
+   "exit_provider_count": 1,
+   "proxycheck": {
+    "verdict": "no",
+    "type": "Business",
+    "risk": 0,
+    "provider": "Sony Network Communications Inc.",
+    "note": "parsed"
+   }
+  },
+  {
    "client_id": "01a1e957-9162-1835-27b9-3760b384e9cf",
    "location": "Tokyo",
-   "proxy_id": "01a25020-4cb9-f30a-2f87-04bdcf2c8705",
+   "proxy_id": "01a250eb-2013-ce92-e37b-683c0e512309",
    "exit_ips": [
-    "",
-    "",
-    ""
+    "69.5.174.24",
+    "69.5.174.24",
+    "69.5.174.24"
    ],
-   "verdict": "reject: exit unstable/timeout"
+   "exit_ip": "69.5.174.24",
+   "ip_api": {
+    "status": "success",
+    "country": "Japan",
+    "countryCode": "JP",
+    "city": "Tokyo",
+    "isp": "Hydra Communications Ltd",
+    "org": "Hydra Communications Ltd",
+    "as": "AS58325 Hydra Communications Ltd",
+    "mobile": false,
+    "proxy": true,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 50,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": false,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    50,
+    50,
+    50,
+    1
+   ],
+   "reasons": [
+    "proxy=true",
+    "fraud 50 > 25"
+   ],
+   "verdict": "reject: proxy=true; fraud 50 > 25",
+   "exit_provider_count": 1
   },
   {
-   "client_id": "01a1918d-d49e-fa73-6e83-295598caf2dd",
-   "location": "Hyakuninchō",
-   "proxy_id": "01a25023-a92b-7d00-09cc-c6c9548f3853",
-   "exit_ips": [
-    "",
-    "",
-    ""
-   ],
-   "verdict": "reject: exit unstable/timeout"
-  },
-  {
-   "client_id": "01a1ea18-c726-a0f0-de58-5771832a8321",
-   "location": "Tokyo",
-   "proxy_id": "01a25026-d84c-5757-07ec-0aa6ba889c18",
+   "client_id": "01a1c4e2-b41c-0194-04d6-9ec5bde027da",
+   "location": "Chichibu",
+   "proxy_id": "01a250ec-1cc0-9773-7e47-39043d01cb6e",
    "exit_ips": [
     "",
     "",
@@ -37,5 +134,81 @@
    "verdict": "reject: exit unstable/timeout"
   }
  ],
- "status": "no_qualified_candidate"
+ "status": "bound_unverified_scores",
+ "winner": {
+  "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
+  "location": "Sapporo",
+  "proxy_id": "01a250ef-7d09-0a58-291b-1652c465280f",
+  "exit_ips": [
+   "120.75.187.71",
+   "120.75.187.71",
+   "120.75.187.71"
+  ],
+  "exit_ip": "120.75.187.71",
+  "ip_api": {
+   "status": "success",
+   "country": "Japan",
+   "countryCode": "JP",
+   "city": "Sapporo",
+   "isp": "Sony Network Communications Inc.",
+   "org": "Sony Network Communications Inc.",
+   "as": "AS2527 Sony Network Communications Inc.",
+   "mobile": false,
+   "proxy": false,
+   "hosting": false
+  },
+  "ping0": {
+   "risk": null,
+   "shared": null,
+   "note": "unparsed: query failed or blocked, needs manual check"
+  },
+  "scamalytics": {
+   "fraud": 4,
+   "flags": {
+    "residential_proxy": null,
+    "vpn": null,
+    "tor": false,
+    "datacenter": false
+   },
+   "note": "parsed"
+  },
+  "hard_ok": true,
+  "fully_verified": false,
+  "rank": [
+   1,
+   0,
+   1,
+   0,
+   0,
+   4,
+   50,
+   50,
+   1,
+   0
+  ],
+  "reasons": [],
+  "verdict": "candidate",
+  "exit_provider_count": 1,
+  "proxycheck": {
+   "verdict": "no",
+   "type": "Business",
+   "risk": 0,
+   "provider": "Sony Network Communications Inc.",
+   "note": "parsed"
+  },
+  "retest_immediate": [
+   "120.75.187.71",
+   "120.75.187.71",
+   "120.75.187.71"
+  ],
+  "retest_10min": [
+   "120.75.187.71",
+   "120.75.187.71",
+   "120.75.187.71"
+  ],
+  "speed": {
+   "result": "200 1000000 21.844522",
+   "wall_s": 21.85
+  }
+ }
 }
