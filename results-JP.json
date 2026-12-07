@@ -1,12 +1,12 @@
 {
  "country": "JP",
- "checked_at": "2026-12-07T08:41:14Z",
- "providers_tested": 8,
+ "checked_at": "2026-12-07T09:43:13Z",
+ "providers_tested": 4,
  "candidates": [
   {
    "client_id": "01996512-a531-4a9f-a863-f2ae492e16a2",
    "location": "Shima",
-   "proxy_id": "01a24f95-0af3-4257-c83b-ed8bb99705dd",
+   "proxy_id": "01a24fd9-549f-2895-2dde-82c2274b4603",
    "exit_ips": [
     "",
     "",
@@ -15,25 +15,25 @@
    "verdict": "reject: exit unstable/timeout"
   },
   {
-   "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
-   "location": "Sapporo",
-   "proxy_id": "01a24f98-63fa-cc38-38bf-b6a150d86b5c",
+   "client_id": "01a19185-0615-86d7-6916-bb6ea585d8b5",
+   "location": "Yaraichō",
+   "proxy_id": "01a24fdc-b40b-5c9b-a4a3-55b5d59d4bbb",
    "exit_ips": [
-    "120.75.187.71",
-    "120.75.187.71",
-    "120.75.187.71"
+    "216.23.81.129",
+    "216.23.81.129",
+    ""
    ],
-   "exit_ip": "120.75.187.71",
+   "exit_ip": "216.23.81.129",
    "ip_api": {
     "status": "success",
     "country": "Japan",
     "countryCode": "JP",
-    "city": "Sapporo",
-    "isp": "Sony Network Communications Inc.",
-    "org": "Sony Network Communications Inc.",
-    "as": "AS2527 Sony Network Communications Inc.",
+    "city": "Tokyo",
+    "isp": "Zouter Limited",
+    "org": "Zouter Tokyo",
+    "as": "AS205548 ZOUTER LIMITED",
     "mobile": false,
-    "proxy": false,
+    "proxy": true,
     "hosting": false
    },
    "ping0": {
@@ -42,58 +42,7 @@
     "note": "unparsed: query failed or blocked, needs manual check"
    },
    "scamalytics": {
-    "fraud": 4,
-    "flags": {
-     "residential_proxy": null,
-     "vpn": null,
-     "tor": false,
-     "datacenter": false
-    },
-    "note": "parsed"
-   },
-   "hard_ok": true,
-   "fully_verified": false,
-   "rank": [
-    1,
-    0,
-    1,
-    0,
-    4,
-    50,
-    50
-   ],
-   "reasons": [],
-   "verdict": "candidate"
-  },
-  {
-   "client_id": "01a1ef20-8db1-450c-c4d0-e430b290e695",
-   "location": "Inzai",
-   "proxy_id": "01a24f98-9ca6-6c06-1020-d259a0cb4476",
-   "exit_ips": [
-    "158.179.189.204",
-    "158.179.189.204",
-    "158.179.189.204"
-   ],
-   "exit_ip": "158.179.189.204",
-   "ip_api": {
-    "status": "success",
-    "country": "Japan",
-    "countryCode": "JP",
-    "city": "Tokyo",
-    "isp": "Oracle Corporation",
-    "org": "Oracle Cloud Infrastructure (ap-tokyo-1)",
-    "as": "AS31898 Oracle Corporation",
-    "mobile": false,
-    "proxy": true,
-    "hosting": true
-   },
-   "ping0": {
-    "risk": null,
-    "shared": null,
-    "note": "unparsed: query failed or blocked, needs manual check"
-   },
-   "scamalytics": {
-    "fraud": 2,
+    "fraud": 0,
     "flags": {
      "residential_proxy": null,
      "vpn": null,
@@ -109,137 +58,81 @@
     0,
     1,
     0,
-    2,
+    0,
+    50,
+    50
+   ],
+   "reasons": [
+    "proxy=true"
+   ],
+   "verdict": "reject: proxy=true"
+  },
+  {
+   "client_id": "01a24f60-ce8c-3f3b-0090-b2931366d2c9",
+   "location": "Japan",
+   "proxy_id": "01a24fdd-d35d-4d78-ee11-41668b94c50c",
+   "exit_ips": [
+    "",
+    "",
+    ""
+   ],
+   "verdict": "reject: exit unstable/timeout"
+  },
+  {
+   "client_id": "01a24f6d-dfb4-2db6-36bd-dd2c66a503f7",
+   "location": "Tokyo",
+   "proxy_id": "01a24fe1-6141-4ac4-dbba-3ee0d0266645",
+   "exit_ips": [
+    "101.36.104.239",
+    "101.36.104.239",
+    "101.36.104.239"
+   ],
+   "exit_ip": "101.36.104.239",
+   "ip_api": {
+    "status": "success",
+    "country": "Japan",
+    "countryCode": "JP",
+    "city": "Tokyo",
+    "isp": "UCLOUD INFORMATION TECHNOLOGY (HK) LIMITED",
+    "org": "Ucloud Information Technology",
+    "as": "AS135377 UCLOUD INFORMATION TECHNOLOGY (HK) LIMITED",
+    "mobile": false,
+    "proxy": true,
+    "hosting": true
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
     50,
     50
    ],
    "reasons": [
     "hosting=true",
     "proxy=true",
-    "datacenter-ish ISP: Oracle Corporation Oracle Cloud Infrastructure (ap-tokyo-1) "
+    "datacenter-ish ISP: UCLOUD INFORMATION TECHNOLOGY (HK) LIMITED Ucloud Informatio"
    ],
-   "verdict": "reject: hosting=true; proxy=true; datacenter-ish ISP: Oracle Corporation Oracle Cloud Infrastructure (ap-tokyo-1) "
-  },
-  {
-   "client_id": "01a19189-f2ec-6c76-c5dd-7564ce21691f",
-   "location": "Shinjuku",
-   "proxy_id": "01a24f99-0498-aa4c-b95f-f4ad5d31e8c8",
-   "exit_ips": [
-    "",
-    "",
-    ""
-   ],
-   "verdict": "reject: exit unstable/timeout"
-  },
-  {
-   "client_id": "01a1918b-c5f8-ded5-a139-ce2e5bd91054",
-   "location": "Haramachi",
-   "proxy_id": "01a24f9c-a90e-08d2-859b-12d8f00629a6",
-   "exit_ips": [
-    "",
-    "",
-    ""
-   ],
-   "verdict": "reject: exit unstable/timeout"
-  },
-  {
-   "client_id": "01a1918a-eac3-4c67-9b6f-06604faf97d2",
-   "location": "Hakusan",
-   "proxy_id": "01a24fa0-01c9-496b-5b72-0bdfa5e06405",
-   "exit_ips": [
-    "",
-    "",
-    ""
-   ],
-   "verdict": "reject: exit unstable/timeout"
-  },
-  {
-   "client_id": "01a17807-b7dd-b16b-7e21-0ec26ec54148",
-   "location": "Inzai",
-   "proxy_id": "01a24fa3-5a6a-51f7-3bd1-4b63372fff10",
-   "exit_ips": [
-    "",
-    "",
-    ""
-   ],
-   "verdict": "reject: exit unstable/timeout"
-  },
-  {
-   "client_id": "01a1ea18-c9a2-aa93-e53e-ae527a67ba81",
-   "location": "Tokyo",
-   "proxy_id": "01a24fa6-b3e6-733a-7257-96bc3482240e",
-   "exit_ips": [
-    "",
-    "",
-    ""
-   ],
-   "verdict": "reject: exit unstable/timeout"
+   "verdict": "reject: hosting=true; proxy=true; datacenter-ish ISP: UCLOUD INFORMATION TECHNOLOGY (HK) LIMITED Ucloud Informatio"
   }
  ],
- "status": "bound_unverified_scores",
- "winner": {
-  "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
-  "location": "Sapporo",
-  "proxy_id": "01a24faa-0ca8-9cce-7fab-6a0ef8857361",
-  "exit_ips": [
-   "120.75.187.71",
-   "120.75.187.71",
-   "120.75.187.71"
-  ],
-  "exit_ip": "120.75.187.71",
-  "ip_api": {
-   "status": "success",
-   "country": "Japan",
-   "countryCode": "JP",
-   "city": "Sapporo",
-   "isp": "Sony Network Communications Inc.",
-   "org": "Sony Network Communications Inc.",
-   "as": "AS2527 Sony Network Communications Inc.",
-   "mobile": false,
-   "proxy": false,
-   "hosting": false
-  },
-  "ping0": {
-   "risk": null,
-   "shared": null,
-   "note": "unparsed: query failed or blocked, needs manual check"
-  },
-  "scamalytics": {
-   "fraud": 4,
-   "flags": {
-    "residential_proxy": null,
-    "vpn": null,
-    "tor": false,
-    "datacenter": false
-   },
-   "note": "parsed"
-  },
-  "hard_ok": true,
-  "fully_verified": false,
-  "rank": [
-   1,
-   0,
-   1,
-   0,
-   4,
-   50,
-   50
-  ],
-  "reasons": [],
-  "verdict": "candidate",
-  "retest_immediate": [
-   "120.75.187.71",
-   "120.75.187.71",
-   "120.75.187.71"
-  ],
-  "retest_10min": [
-   "120.75.187.71",
-   "120.75.187.71",
-   "120.75.187.71"
-  ],
-  "speed": {
-   "result": "200 1000000 7.594600",
-   "wall_s": 7.6
-  }
- }
+ "status": "no_qualified_candidate"
 }
