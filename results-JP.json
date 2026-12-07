@@ -1,137 +1,40 @@
 {
  "country": "JP",
- "checked_at": "2026-12-07T09:43:13Z",
- "providers_tested": 4,
+ "checked_at": "2026-12-07T11:01:13Z",
+ "providers_tested": 3,
  "candidates": [
   {
-   "client_id": "01996512-a531-4a9f-a863-f2ae492e16a2",
-   "location": "Shima",
-   "proxy_id": "01a24fd9-549f-2895-2dde-82c2274b4603",
-   "exit_ips": [
-    "",
-    "",
-    ""
-   ],
-   "verdict": "reject: exit unstable/timeout"
-  },
-  {
-   "client_id": "01a19185-0615-86d7-6916-bb6ea585d8b5",
-   "location": "Yaraichō",
-   "proxy_id": "01a24fdc-b40b-5c9b-a4a3-55b5d59d4bbb",
-   "exit_ips": [
-    "216.23.81.129",
-    "216.23.81.129",
-    ""
-   ],
-   "exit_ip": "216.23.81.129",
-   "ip_api": {
-    "status": "success",
-    "country": "Japan",
-    "countryCode": "JP",
-    "city": "Tokyo",
-    "isp": "Zouter Limited",
-    "org": "Zouter Tokyo",
-    "as": "AS205548 ZOUTER LIMITED",
-    "mobile": false,
-    "proxy": true,
-    "hosting": false
-   },
-   "ping0": {
-    "risk": null,
-    "shared": null,
-    "note": "unparsed: query failed or blocked, needs manual check"
-   },
-   "scamalytics": {
-    "fraud": 0,
-    "flags": {
-     "residential_proxy": null,
-     "vpn": null,
-     "tor": false,
-     "datacenter": false
-    },
-    "note": "parsed"
-   },
-   "hard_ok": false,
-   "fully_verified": false,
-   "rank": [
-    1,
-    0,
-    1,
-    0,
-    0,
-    50,
-    50
-   ],
-   "reasons": [
-    "proxy=true"
-   ],
-   "verdict": "reject: proxy=true"
-  },
-  {
-   "client_id": "01a24f60-ce8c-3f3b-0090-b2931366d2c9",
-   "location": "Japan",
-   "proxy_id": "01a24fdd-d35d-4d78-ee11-41668b94c50c",
-   "exit_ips": [
-    "",
-    "",
-    ""
-   ],
-   "verdict": "reject: exit unstable/timeout"
-  },
-  {
-   "client_id": "01a24f6d-dfb4-2db6-36bd-dd2c66a503f7",
+   "client_id": "01a1e957-9162-1835-27b9-3760b384e9cf",
    "location": "Tokyo",
-   "proxy_id": "01a24fe1-6141-4ac4-dbba-3ee0d0266645",
+   "proxy_id": "01a25020-4cb9-f30a-2f87-04bdcf2c8705",
    "exit_ips": [
-    "101.36.104.239",
-    "101.36.104.239",
-    "101.36.104.239"
+    "",
+    "",
+    ""
    ],
-   "exit_ip": "101.36.104.239",
-   "ip_api": {
-    "status": "success",
-    "country": "Japan",
-    "countryCode": "JP",
-    "city": "Tokyo",
-    "isp": "UCLOUD INFORMATION TECHNOLOGY (HK) LIMITED",
-    "org": "Ucloud Information Technology",
-    "as": "AS135377 UCLOUD INFORMATION TECHNOLOGY (HK) LIMITED",
-    "mobile": false,
-    "proxy": true,
-    "hosting": true
-   },
-   "ping0": {
-    "risk": null,
-    "shared": null,
-    "note": "unparsed: query failed or blocked, needs manual check"
-   },
-   "scamalytics": {
-    "fraud": 0,
-    "flags": {
-     "residential_proxy": null,
-     "vpn": null,
-     "tor": false,
-     "datacenter": false
-    },
-    "note": "parsed"
-   },
-   "hard_ok": false,
-   "fully_verified": false,
-   "rank": [
-    1,
-    0,
-    1,
-    0,
-    0,
-    50,
-    50
+   "verdict": "reject: exit unstable/timeout"
+  },
+  {
+   "client_id": "01a1918d-d49e-fa73-6e83-295598caf2dd",
+   "location": "Hyakuninchō",
+   "proxy_id": "01a25023-a92b-7d00-09cc-c6c9548f3853",
+   "exit_ips": [
+    "",
+    "",
+    ""
    ],
-   "reasons": [
-    "hosting=true",
-    "proxy=true",
-    "datacenter-ish ISP: UCLOUD INFORMATION TECHNOLOGY (HK) LIMITED Ucloud Informatio"
+   "verdict": "reject: exit unstable/timeout"
+  },
+  {
+   "client_id": "01a1ea18-c726-a0f0-de58-5771832a8321",
+   "location": "Tokyo",
+   "proxy_id": "01a25026-d84c-5757-07ec-0aa6ba889c18",
+   "exit_ips": [
+    "",
+    "",
+    ""
    ],
-   "verdict": "reject: hosting=true; proxy=true; datacenter-ish ISP: UCLOUD INFORMATION TECHNOLOGY (HK) LIMITED Ucloud Informatio"
+   "verdict": "reject: exit unstable/timeout"
   }
  ],
  "status": "no_qualified_candidate"

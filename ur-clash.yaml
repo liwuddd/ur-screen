@@ -1,10 +1,8 @@
 proxies:
   - name: "UR-PH"
     type: http
-    server: by-us-fmt-5-edge-4.bringyour.com
+    server: 06H505LE6ALSVFAVSQR9IB5T1HKK8BMU4MQHOKEII9E8DFE60I4JJL1QTC.by-us-fmt-5-edge-7.bringyour.com
     port: 7173
-    username: "06H4V2RINQ6FCQKHD785J6R2M74TNJKMVST7E5AOE0RMBKBO1DTM2T4EPS"
-    password: ""
     tls: true
 
 proxy-groups:
