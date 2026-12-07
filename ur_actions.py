@@ -181,6 +181,11 @@ def score_candidate(cc, ia, p0, sc):
     if ia.get("proxy"): reasons.append("proxy=true")
     isp = (ia.get("isp") or "") + " " + (ia.get("org") or "") + " " + (ia.get("as") or "")
     if any(h in isp.lower() for h in DATACENTER_HINTS): reasons.append(f"datacenter-ish ISP: {isp[:60]}")
+    # ASNs flagged datacenter/broadcast by third-party intel despite
+    # ip-api hosting=false (AS984 Octopus/Ztnet: IP score 32, "active proxy").
+    asn = (ia.get("as") or "").split()[0].upper() if ia.get("as") else ""
+    if asn in {"AS984"}: reasons.append(f"excluded ASN {asn}")
+    if any(k in isp.lower() for k in ("ztnet", "octopus")): reasons.append("excluded org (hosting-like)")
     flags = sc.get("flags") or {}
     if any(flags.get(k) for k in ("residential_proxy", "vpn", "tor", "datacenter")):
         reasons.append("scamalytics flag")
@@ -323,6 +328,10 @@ def monitor(cc):
     if ok:
         ia = ip_api(uniq[0]); detail["ip_api"] = ia
         ok = ia.get("countryCode") == cc and not ia.get("hosting") and not ia.get("proxy")
+        _asn = (ia.get("as") or "").split()[0].upper() if ia.get("as") else ""
+        _org = ((ia.get("isp") or "") + " " + (ia.get("org") or "")).lower()
+        if _asn in {"AS984"} or any(k in _org for k in ("ztnet", "octopus")):
+            ok = False
     if ok:
         sc = scamalytics(uniq[0]); detail["scamalytics"] = sc
         flags = sc.get("flags") or {}
