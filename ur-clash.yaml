@@ -6,8 +6,8 @@ proxies:
     tls: true
   - name: "UR-JP"
     type: http
-    server: 06H5DDE4JAUJGFNJ0KBKP4D7U7S955D4UNVGCQGTPAVFOTKN44LHD8BCJK.by-us-fmt-5-edge-3.bringyour.com
-    port: 7155
+    server: 06H5DGAB2L5MO5C81L1TDO1VOGRTEQP8BAQI58N6ST17FIV9R5BGMPFTN0.by-us-fmt-5-edge-0.bringyour.com
+    port: 7131
     tls: true
 
 proxy-groups:
