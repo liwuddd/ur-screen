@@ -1,29 +1,19 @@
 {
  "country": "JP",
- "checked_at": "2026-12-08T03:36:57Z",
- "providers_tested": 4,
+ "checked_at": "2026-12-08T05:31:31Z",
+ "providers_tested": 3,
+ "providers_enumerated": 3,
+ "early_stopped": false,
  "candidates": [
-  {
-   "client_id": "01a1e20e-493b-7c6f-ce0d-0f138f7dfed2",
-   "location": "Yokohama",
-   "proxy_id": "01a253ae-e582-f25c-32f2-66b011fddcd9",
-   "exit_ips": [
-    "",
-    "",
-    ""
-   ],
-   "verdict": "reject: exit unstable/timeout"
-  },
   {
    "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
    "location": "Sapporo",
-   "proxy_id": "01a253b2-444f-a821-d4b2-73bf8dd123b2",
+   "proxy_id": "01a25421-7904-14b4-4ef5-fed3783bd112",
    "exit_ips": [
     "120.75.187.71",
     "120.75.187.71",
     "120.75.187.71"
    ],
-   "exit_ip": "120.75.187.71",
    "ip_api": {
     "status": "success",
     "country": "Japan",
@@ -36,6 +26,7 @@
     "proxy": false,
     "hosting": false
    },
+   "exit_ip": "120.75.187.71",
    "ping0": {
     "risk": null,
     "shared": null,
@@ -94,85 +85,30 @@
    "ipinfo_level": 3
   },
   {
-   "client_id": "01a1918a-eac3-4c67-9b6f-06604faf97d2",
-   "location": "Hakusan",
-   "proxy_id": "01a253b3-23f5-ba43-be0e-4bf12b527e22",
+   "client_id": "01a19185-0615-86d7-6916-bb6ea585d8b5",
+   "location": "Yaraichō",
+   "proxy_id": "01a25421-abc8-3bea-d1ec-0d5f5cf81636",
    "exit_ips": [
-    "",
-    "",
     ""
    ],
    "verdict": "reject: exit unstable/timeout"
   },
   {
-   "client_id": "01a210ab-e093-9038-dfcb-0827afe5cf76",
+   "client_id": "01a191b9-7c99-77a5-fee8-7ccba09e0e02",
    "location": "Tokyo",
-   "proxy_id": "01a253b6-828c-6e86-e206-13648e0c5d28",
-   "exit_ips": [
-    "",
-    "",
-    "8.211.160.70"
-   ],
-   "exit_ip": "8.211.160.70",
-   "ip_api": {
-    "status": "success",
-    "country": "Japan",
-    "countryCode": "JP",
-    "city": "Tokyo",
-    "isp": "Alibaba (US) Technology Co., Ltd.",
-    "org": "Alibaba.com Singapore E-Commerce Private Limited",
-    "as": "AS45102 Alibaba (US) Technology Co., Ltd.",
-    "mobile": false,
-    "proxy": false,
-    "hosting": true
-   },
-   "ping0": {
-    "risk": null,
-    "shared": null,
-    "note": "unparsed: query failed or blocked, needs manual check"
-   },
-   "scamalytics": {
-    "fraud": 0,
-    "flags": {
-     "residential_proxy": null,
-     "vpn": null,
-     "tor": false,
-     "datacenter": false
-    },
-    "note": "parsed"
-   },
-   "hard_ok": false,
-   "fully_verified": false,
-   "rank": [
-    1,
-    0,
-    1,
-    0,
-    1,
-    0,
-    50,
-    50,
-    1
-   ],
-   "reasons": [
-    "hosting=true",
-    "datacenter-ish ISP: Alibaba (US) Technology Co., Ltd. Alibaba.com Singapore E-Co"
-   ],
-   "verdict": "reject: hosting=true; datacenter-ish ISP: Alibaba (US) Technology Co., Ltd. Alibaba.com Singapore E-Co",
-   "exit_provider_count": 1
+   "verdict": "reject: {'client_limit_exceeded': True, 'upgrade_required': True, 'message': \"Your plan's limit of 1 active proxy is reached. Remove proxies you no longer use at https:"
   }
  ],
  "status": "bound_unverified_scores",
  "winner": {
   "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
   "location": "Sapporo",
-  "proxy_id": "01a253b9-d6a0-15d7-f706-cf3153a8771f",
+  "proxy_id": "01a25422-b81d-0e56-dec1-9844f55521ea",
   "exit_ips": [
    "120.75.187.71",
    "120.75.187.71",
    "120.75.187.71"
   ],
-  "exit_ip": "120.75.187.71",
   "ip_api": {
    "status": "success",
    "country": "Japan",
@@ -185,6 +121,7 @@
    "proxy": false,
    "hosting": false
   },
+  "exit_ip": "120.75.187.71",
   "ping0": {
    "risk": null,
    "shared": null,
@@ -246,14 +183,20 @@
    "120.75.187.71",
    "120.75.187.71"
   ],
+  "retest_wait_s": 180,
+  "retest_3min": [
+   "120.75.187.71",
+   "120.75.187.71",
+   "120.75.187.71"
+  ],
   "retest_10min": [
    "120.75.187.71",
    "120.75.187.71",
    "120.75.187.71"
   ],
   "speed": {
-   "result": "200 1000000 6.786554",
-   "wall_s": 6.79
+   "result": "200 1000000 7.492528",
+   "wall_s": 7.5
   }
  }
 }
