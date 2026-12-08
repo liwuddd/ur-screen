@@ -31,7 +31,7 @@ screen reports no_strict_jp_candidate with the closest trade-offs and
 re-binds the previous provider instead of settling for a flagged exit.
 JP tests the full enumerated pool (no early stop; the pool is small).
 
-v3.1 (2026-12-08, speed): same v3 rules and output format, faster wall
+v3.3 (2026-12-08, lock preservation): monitor preserves the screen winner record; JP screen identifies the locked provider from results or the live proxy and aborts before clearing if it cannot; probe mode enumerates without touching the bound proxy. v3.1 (2026-12-08, speed): same v3 rules and output format, faster wall
 clock. Providers are tested in parallel batches (proxy creation stays
 rate-limited to the free-plan 5/min cap, live test proxies are bounded
 by a slot semaphore); each provider gets a 1-reading quick filter
@@ -209,7 +209,8 @@ def _enumerate_paginated(loc_ids, max_total, page=JP_ENUM_PAGE):
             break
     stats = {"mode": "per-location-paginated", "page_size": page,
              "max_total": max_total, "locations": per_loc,
-             "total": len(provs[:max_total])}
+             "total": len(provs[:max_total]),
+             "client_ids": sorted(seen)}
     return provs[:max_total], stats
 
 def enumerate_providers(cc, max_total=80):
@@ -235,7 +236,8 @@ def enumerate_providers(cc, max_total=80):
         if new == 0 or len(provs) >= max_total:
             break
     ENUM_STATS.clear()
-    ENUM_STATS.update({"mode": "combined-specs", "total": len(provs[:max_total])})
+    ENUM_STATS.update({"mode": "combined-specs", "total": len(provs[:max_total]),
+                       "client_ids": sorted(seen)})
     return provs[:max_total]
 
 class RateLimiter:
@@ -896,18 +898,63 @@ def bind_winner(cc, cand):
         return "bound_but_retest_failed", rec
     return ("bound" if fully else "bound_unverified_scores"), rec
 
-def _previous_winner(cc):
-    """Previous bound provider from results-<CC>.json (for JP restore)."""
+def _load_prior(cc):
     try:
         with open(f"results-{cc}.json") as f:
-            prior = json.load(f)
-        w = prior.get("winner") or {}
-        if w.get("client_id"):
-            return {"client_id": w["client_id"], "exit_ip": w.get("exit_ip"),
-                    "ipinfo": w.get("ipinfo") or prior.get("ipinfo"),
-                    "ipinfo_level": w.get("ipinfo_level", prior.get("ipinfo_level"))}
+            return json.load(f)
     except Exception:
-        pass
+        return {}
+
+def _previous_winner(cc):
+    """Previous bound provider from results-<CC>.json (for JP restore).
+
+    v3.3: accept every shape the results file can take. A healthy
+    monitor run rewrites results-<CC>.json as a status record; the
+    winner record must survive that rewrite (monitor now preserves
+    it), and restore/screen records nest the provider id in
+    different places. Losing this id means a JP screen cannot
+    restore the locked provider and would leave JP unbound."""
+    prior = _load_prior(cc)
+    w = prior.get("winner") or {}
+    restore = prior.get("restore") or {}
+    strict_prev = ((prior.get("strict_jp") or {}).get("previous") or {})
+    cid = (w.get("client_id") or prior.get("client_id")
+           or restore.get("client_id") or strict_prev.get("client_id"))
+    if not cid:
+        return None
+    return {"client_id": cid,
+            "exit_ip": w.get("exit_ip") or prior.get("exit_ip") or restore.get("exit_ip"),
+            "ipinfo": w.get("ipinfo") or prior.get("ipinfo") or restore.get("ipinfo"),
+            "ipinfo_level": w.get("ipinfo_level", prior.get("ipinfo_level", restore.get("ipinfo_level")))}
+
+def _provider_client_id_of(row):
+    """Provider (device) client_id a bound proxy is pinned to, if the
+    proxy row exposes it (proxy_config ... connect_location_id)."""
+    found = []
+    def walk(x):
+        if isinstance(x, dict):
+            cl = x.get("connect_location_id")
+            if isinstance(cl, dict) and cl.get("client_id"):
+                found.append(cl["client_id"])
+            for val in x.values():
+                walk(val)
+        elif isinstance(x, list):
+            for val in x:
+                walk(val)
+    walk(row)
+    return found[0] if found else None
+
+def _prev_from_current_proxy(cc):
+    """Fallback: identify the locked provider from the live bound
+    proxy itself, for results files written before v3.3 preserved
+    the winner record."""
+    prior = _load_prior(cc)
+    for row in list_proxies():
+        cid = _provider_client_id_of(row)
+        if cid:
+            return {"client_id": cid, "exit_ip": prior.get("exit_ip"),
+                    "ipinfo": prior.get("ipinfo"),
+                    "ipinfo_level": prior.get("ipinfo_level")}
     return None
 
 def _restore_previous_jp(prev):
@@ -949,6 +996,23 @@ def screen(cc):
     # JP strict: remember the currently bound provider before clearing,
     # so it can be restored if no pristine candidate is found.
     prev_jp = _previous_winner(cc) if jp_strict else None
+    if jp_strict and prev_jp is None:
+        prev_jp = _prev_from_current_proxy(cc)
+    if jp_strict and prev_jp is None and list_proxies():
+        # A JP proxy is bound (locked) but its provider cannot be
+        # identified, so a screen could not restore it if no pristine
+        # candidate appears. Never dismantle the lock blind: abort
+        # before clearing anything and report for a human decision.
+        final = {"country": cc,
+                 "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                 "status": "jp_prev_unknown_abort",
+                 "note": "bound JP proxy exists but previous provider id "
+                         "unavailable; screen aborted before clearing, "
+                         "current JP node untouched"}
+        with open(f"results-{cc}.json", "w") as f:
+            json.dump(final, f, ensure_ascii=False, indent=1)
+        print(json.dumps(final)[:400])
+        return
     # clear leftovers from earlier runs so the free slot is free
     for row in list_proxies():
         print("clearing pre-existing proxy", proxy_client_id_of(row))
@@ -1100,12 +1164,64 @@ def monitor(cc):
     status.update(detail)
     if ok:
         status["status"] = "healthy"; status["exit_ip"] = uniq[0]
+        # v3.3: preserve the screen winner record. Overwriting it
+        # would erase the locked provider id a later JP screen needs
+        # to restore the current exit (and the sync comparison base).
+        prior = _load_prior(cc)
+        for k in ("winner", "enumeration", "strict_jp", "candidates",
+                  "closest", "providers_tested", "providers_enumerated",
+                  "early_stopped"):
+            if k in prior:
+                status[k] = prior[k]
+        w = prior.get("winner") or {}
+        if w.get("client_id"):
+            status["client_id"] = w["client_id"]
+        status["preserved_winner"] = bool(w)
         with open(f"results-{cc}.json", "w") as f: json.dump(status, f, ensure_ascii=False, indent=1)
         print(json.dumps(status)[:400])
     else:
         status["status"] = "failed_rescreen"; print(json.dumps(status)[:400])
         delete_proxy(pc_id)
         screen(cc)
+
+def probe(cc):
+    """Non-destructive pool check (v3.3): enumerate providers only.
+
+    Creates no proxies and deletes nothing, so the locked bound
+    proxy is untouched. Compares the enumerated provider set with
+    the set recorded by the last screen (enumeration.client_ids,
+    falling back to the prior tested/winner/closest ids). A night
+    run uses this first: only when new provider ids appear is a
+    destructive screen (which rebuilds the bound proxy and changes
+    the subscription credential) worth running."""
+    provs = enumerate_providers(cc)
+    cur = sorted(p["client_id"] for p in provs if p.get("client_id"))
+    prior = _load_prior(cc)
+    prior_ids = set((prior.get("enumeration") or {}).get("client_ids") or [])
+    if not prior_ids:
+        for r in (prior.get("candidates") or []):
+            if r.get("client_id"):
+                prior_ids.add(r["client_id"])
+        for r in (prior.get("closest") or []):
+            if r.get("client_id"):
+                prior_ids.add(r["client_id"])
+        w = prior.get("winner") or {}
+        if w.get("client_id"):
+            prior_ids.add(w["client_id"])
+    new = sorted(set(cur) - prior_ids)
+    gone = sorted(prior_ids - set(cur))
+    out = {"country": cc,
+           "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+           "status": "new_providers" if new else "pool_unchanged",
+           "enumerated": len(cur), "prior_known": len(prior_ids),
+           "new_client_ids": new, "gone_client_ids": gone,
+           "enumeration": dict(ENUM_STATS)}
+    with open(f"probe-{cc}.json", "w") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    print(json.dumps({k: out[k] for k in
+          ("country", "status", "enumerated", "prior_known")})[:400])
+    return out
+
 
 def clash():
     """Build combined Clash subscription (all countries in one file)."""
@@ -1154,4 +1270,4 @@ if __name__ == "__main__":
         clash()
     else:
         cc = sys.argv[2].upper()
-        (screen if mode == "screen" else monitor)(cc)
+        {"screen": screen, "monitor": monitor, "probe": probe}[mode](cc)
