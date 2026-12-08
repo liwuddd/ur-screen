@@ -1,13 +1,13 @@
 proxies:
   - name: "UR-PH"
     type: http
-    server: 06H505LE6ALSVFAVSQR9IB5T1HKK8BMU4MQHOKEII9E8DFE60I4JJL1QTC.by-us-fmt-5-edge-7.bringyour.com
-    port: 7173
+    server: 06H56LM8RV8289JL0RHPCJE898EMNGHPJCUNLMQAKATFHTBPP23VCF7FGO.by-us-fmt-5-edge-0.bringyour.com
+    port: 7149
     tls: true
   - name: "UR-JP"
     type: http
-    server: 06H51RRT1455GA8R2P9C8P981VQL8GMHP7E4SLTKR645FT070SG1PBF5V4.by-us-fmt-5-edge-1.bringyour.com
-    port: 7137
+    server: 06H56PJJNISUBRR656VQFAKFQCA7SRH5Q3QKS28JUG3V8HUU9NAO3K43AO.by-us-fmt-5-edge-1.bringyour.com
+    port: 7119
     tls: true
 
 proxy-groups:

@@ -1,40 +1,3183 @@
 {
  "country": "PH",
- "checked_at": "2026-12-07T14:31:24Z",
- "exit_ips": [
-  "49.151.209.1",
-  "49.151.209.1",
-  "49.151.209.1"
- ],
- "ip_api": {
-  "status": "success",
-  "country": "Philippines",
-  "countryCode": "PH",
-  "city": "Concepcion",
-  "isp": "Philippine Long Distance Telephone Co.",
-  "org": "Philippine Long Distance Telephone Company",
-  "as": "AS9299 Philippine Long Distance Telephone Company",
-  "mobile": false,
-  "proxy": false,
-  "hosting": false
- },
- "scamalytics": {
-  "fraud": 4,
-  "flags": {
-   "residential_proxy": null,
-   "vpn": null,
-   "tor": false,
-   "datacenter": false
+ "checked_at": "2026-12-08T01:48:46Z",
+ "providers_tested": 56,
+ "candidates": [
+  {
+   "client_id": "01a1f9fa-d214-1768-8290-ff21de4aa740",
+   "location": "Concepcion",
+   "proxy_id": "01a2533e-2079-59c9-791e-57276cff18ab",
+   "exit_ips": [
+    "49.151.209.1",
+    "49.151.209.1",
+    "49.151.209.1"
+   ],
+   "exit_ip": "49.151.209.1",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Concepcion",
+    "isp": "Philippine Long Distance Telephone Co.",
+    "org": "Philippine Long Distance Telephone Company",
+    "as": "AS9299 Philippine Long Distance Telephone Company",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 4,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    4,
+    50,
+    50,
+    2,
+    0
+   ],
+   "reasons": [],
+   "verdict": "candidate",
+   "exit_provider_count": 2,
+   "proxycheck": {
+    "verdict": "no",
+    "type": "Residential",
+    "risk": 0,
+    "provider": "Philippine Long Distance Telephone Co.",
+    "note": "parsed"
+   }
   },
-  "note": "parsed"
- },
- "proxycheck": {
-  "verdict": "no",
-  "type": "Residential",
-  "risk": 0,
-  "provider": "Philippine Long Distance Telephone Co.",
-  "note": "parsed"
- },
- "status": "healthy",
- "exit_ip": "49.151.209.1"
+  {
+   "client_id": "01a1fa0f-0bc1-2dc1-082e-9ecd4ee4ea0a",
+   "location": "Concepcion",
+   "proxy_id": "01a2533e-7733-67aa-f0e1-f90d89b9d953",
+   "exit_ips": [
+    "49.151.209.1",
+    "49.151.209.1",
+    "49.151.209.1"
+   ],
+   "exit_ip": "49.151.209.1",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Concepcion",
+    "isp": "Philippine Long Distance Telephone Co.",
+    "org": "Philippine Long Distance Telephone Company",
+    "as": "AS9299 Philippine Long Distance Telephone Company",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 4,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    4,
+    50,
+    50,
+    2,
+    0
+   ],
+   "reasons": [],
+   "verdict": "candidate",
+   "exit_provider_count": 2,
+   "proxycheck": {
+    "verdict": "no",
+    "type": "Residential",
+    "risk": 0,
+    "provider": "Philippine Long Distance Telephone Co.",
+    "note": "parsed"
+   }
+  },
+  {
+   "client_id": "01a19b21-6b44-a008-3870-5f1ad3591913",
+   "location": "Makati City",
+   "proxy_id": "01a2533e-adda-5c8c-08da-ecbc080da60e",
+   "exit_ips": [
+    "112.208.187.65",
+    "112.208.187.65",
+    "112.208.187.65"
+   ],
+   "exit_ip": "112.208.187.65",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Makati City",
+    "isp": "Philippine Long Distance Telephone Co.",
+    "org": "Philippine Long Distance Telephone Company",
+    "as": "AS9299 Philippine Long Distance Telephone Company",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 4,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    4,
+    50,
+    50,
+    1,
+    0
+   ],
+   "reasons": [],
+   "verdict": "candidate",
+   "exit_provider_count": 1,
+   "proxycheck": {
+    "verdict": "no",
+    "type": "Residential",
+    "risk": 0,
+    "provider": "Philippine Long Distance Telephone Co.",
+    "note": "parsed"
+   }
+  },
+  {
+   "client_id": "01a2024d-f4ea-e4db-0255-ac071df74f47",
+   "location": "Calamba",
+   "proxy_id": "01a2533e-e7a6-df6b-b990-2f6b046af398",
+   "exit_ips": [
+    "136.158.78.248",
+    "136.158.78.248",
+    "136.158.78.248"
+   ],
+   "exit_ip": "136.158.78.248",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Calamba",
+    "isp": "ComClark Network & Technology Corp",
+    "org": "Convergeict",
+    "as": "AS17639 Converge ICT Solutions Inc.",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 7,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    7,
+    50,
+    50,
+    1,
+    0
+   ],
+   "reasons": [],
+   "verdict": "candidate",
+   "exit_provider_count": 1,
+   "proxycheck": {
+    "verdict": "no",
+    "type": "Business",
+    "risk": 0,
+    "provider": "ComClark Network & Technology Corp",
+    "note": "parsed"
+   }
+  },
+  {
+   "client_id": "01a2184f-3245-05c9-d5dd-e35853108a65",
+   "location": "Inabanga",
+   "proxy_id": "01a2533f-2322-c544-5b32-d307f9dd7aa8",
+   "exit_ips": [
+    "119.93.136.53",
+    "119.93.136.53",
+    "119.93.136.53"
+   ],
+   "exit_ip": "119.93.136.53",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Makati City",
+    "isp": "Philippine Long Distance Telephone Co.",
+    "org": "Philippine Long Distance Telephone Company",
+    "as": "AS9299 Philippine Long Distance Telephone Company",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 4,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    4,
+    50,
+    50,
+    2,
+    0
+   ],
+   "reasons": [],
+   "verdict": "candidate",
+   "exit_provider_count": 2,
+   "proxycheck": {
+    "verdict": "no",
+    "type": "Residential",
+    "risk": 0,
+    "provider": "Philippine Long Distance Telephone Co.",
+    "note": "parsed"
+   }
+  },
+  {
+   "client_id": "01a21845-36af-3289-bdf5-04d4844777e4",
+   "location": "Tibigan",
+   "proxy_id": "01a2533f-5c99-760d-932c-5e5ae57c45f0",
+   "exit_ips": [
+    "119.93.136.53",
+    "119.93.136.53",
+    "119.93.136.53"
+   ],
+   "exit_ip": "119.93.136.53",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Makati City",
+    "isp": "Philippine Long Distance Telephone Co.",
+    "org": "Philippine Long Distance Telephone Company",
+    "as": "AS9299 Philippine Long Distance Telephone Company",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 4,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    4,
+    50,
+    50,
+    2,
+    0
+   ],
+   "reasons": [],
+   "verdict": "candidate",
+   "exit_provider_count": 2,
+   "proxycheck": {
+    "verdict": "no",
+    "type": "Residential",
+    "risk": 0,
+    "provider": "Philippine Long Distance Telephone Co.",
+    "note": "parsed"
+   }
+  },
+  {
+   "client_id": "01a17335-46ca-5351-a34f-73a4a25078e6",
+   "location": "Quezon City",
+   "proxy_id": "01a2533f-9601-23f1-c6ac-4b57cf2993cf",
+   "exit_ips": [
+    "138.84.140.216",
+    "138.84.140.216",
+    "138.84.140.216"
+   ],
+   "exit_ip": "138.84.140.216",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Quezon City",
+    "isp": "Globe Telecom",
+    "org": "Globe Telecom",
+    "as": "AS4775 Globe Telecoms",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 9,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    9,
+    50,
+    50,
+    1,
+    0
+   ],
+   "reasons": [],
+   "verdict": "candidate",
+   "exit_provider_count": 1,
+   "proxycheck": {
+    "verdict": "no",
+    "type": "Business",
+    "risk": 0,
+    "provider": "Globe Telecom (GMCR,INC)",
+    "note": "parsed"
+   }
+  },
+  {
+   "client_id": "01a1fa0f-d7bb-8e1e-b806-f24cca48d7c6",
+   "location": "Rodriguez",
+   "proxy_id": "01a25340-4f20-09c1-ab45-c8e704b6814b",
+   "exit_ips": [
+    "150.228.157.28",
+    "150.228.157.28",
+    "150.228.157.28"
+   ],
+   "exit_ip": "150.228.157.28",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Space Exploration Technologies Corporation",
+    "org": "SpaceX Starlink",
+    "as": "AS14593 Space Exploration Technologies Corporation",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 17,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    17,
+    50,
+    50,
+    2
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Space Exploration Technologies Corporation SpaceX Starlink A",
+    "excluded ASN AS14593"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Space Exploration Technologies Corporation SpaceX Starlink A; excluded ASN AS14593",
+   "exit_provider_count": 2
+  },
+  {
+   "client_id": "01a2024d-0692-b7a7-5e94-c2de55cb7ce7",
+   "location": "Tunasan",
+   "proxy_id": "01a25340-8a5a-31a4-2411-9b739828ccf0",
+   "exit_ips": [
+    "180.191.72.117",
+    "180.191.72.117",
+    "180.191.72.117"
+   ],
+   "exit_ip": "180.191.72.117",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "City of Muntinlupa",
+    "isp": "Globe Telecom",
+    "org": "",
+    "as": "AS4775 Globe Telecoms",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 4,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    4,
+    50,
+    50,
+    1,
+    0
+   ],
+   "reasons": [],
+   "verdict": "candidate",
+   "exit_provider_count": 1,
+   "proxycheck": {
+    "verdict": "no",
+    "type": "Business",
+    "risk": 0,
+    "provider": "Globe Telecom (GMCR,INC)",
+    "note": "parsed"
+   }
+  },
+  {
+   "client_id": "01a1f9fe-3d13-d316-ca38-bde4060d8145",
+   "location": "Rodriguez",
+   "proxy_id": "01a25340-c2db-85a8-23fc-32a9ed9ed42c",
+   "exit_ips": [
+    "150.228.157.28",
+    "150.228.157.28",
+    "150.228.157.28"
+   ],
+   "exit_ip": "150.228.157.28",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Space Exploration Technologies Corporation",
+    "org": "SpaceX Starlink",
+    "as": "AS14593 Space Exploration Technologies Corporation",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 17,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    1,
+    1,
+    0,
+    1,
+    17,
+    50,
+    50,
+    2
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Space Exploration Technologies Corporation SpaceX Starlink A",
+    "excluded ASN AS14593"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Space Exploration Technologies Corporation SpaceX Starlink A; excluded ASN AS14593",
+   "exit_provider_count": 2
+  },
+  {
+   "client_id": "01a0c69e-a42f-4d1b-041e-3a2958cf6e15",
+   "location": "Makati City",
+   "proxy_id": "01a25340-fe20-cf97-c7ba-b18b40eb5d92",
+   "exit_ips": [
+    "138.84.137.142",
+    "138.84.137.142",
+    "138.84.137.142"
+   ],
+   "exit_ip": "138.84.137.142",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Makati City",
+    "isp": "Globe Telecom",
+    "org": "Globe Telecom",
+    "as": "AS4775 Globe Telecoms",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 9,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    9,
+    50,
+    50,
+    1,
+    0
+   ],
+   "reasons": [],
+   "verdict": "candidate",
+   "exit_provider_count": 1,
+   "proxycheck": {
+    "verdict": "no",
+    "type": "Business",
+    "risk": 0,
+    "provider": "Globe Telecom (GMCR,INC)",
+    "note": "parsed"
+   }
+  },
+  {
+   "client_id": "01a1ef36-9eb7-3e1b-adba-11f2cf7b8792",
+   "location": "Paco",
+   "proxy_id": "01a25341-3b4d-2e2f-eca0-791f156f45d1",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-ef33-ab95-a052-a94b09e2125c",
+   "location": "Paco",
+   "proxy_id": "01a25341-779e-1ab1-9408-e61bafd72f0d",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-df4d-cd4c-9493-075869a89bfe",
+   "location": "Quiapo District",
+   "proxy_id": "01a25341-b2d2-3d54-2341-ec881e8fccb1",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-f4ab-cdd9-8364-093ada5afd86",
+   "location": "Paco",
+   "proxy_id": "01a25341-ed98-deda-29ab-d3e4632af575",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-cdba-3670-29d1-b67962fe2222",
+   "location": "Paco",
+   "proxy_id": "01a25342-2928-7c8b-6b7e-336a1d7b0e0a",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-c966-d1a9-b4ec-ed3f303fba9a",
+   "location": "Paco",
+   "proxy_id": "01a25342-64b8-d4cc-625e-b1d861d1ec26",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-dad1-0404-17cd-b3542500d681",
+   "location": "Paco",
+   "proxy_id": "01a25342-9f93-a4ac-ce29-927ed10ec116",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-fdd5-6eab-a141-0ebe74155095",
+   "location": "Paco",
+   "proxy_id": "01a25342-da9d-474c-2d90-531137c47569",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-e8af-3b1d-7839-c5bddb81b08a",
+   "location": "Paco",
+   "proxy_id": "01a25343-15e7-7b04-ee8a-e7b6b3d79633",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef37-0c30-a458-a6c7-3a6ff345519a",
+   "location": "Paco",
+   "proxy_id": "01a25343-4fd3-ef80-970c-789144ed1e71",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-8d54-604c-5e21-0ebec69438da",
+   "location": "Carmona",
+   "proxy_id": "01a25343-8ade-f134-522d-964aae51ef0f",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-ea78-8e0b-9ef4-cbbb6f44d4d5",
+   "location": "Paco",
+   "proxy_id": "01a25343-c687-726a-bbb3-253aec36a192",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-ce35-453d-5f7d-3994b0618608",
+   "location": "Paco",
+   "proxy_id": "01a25344-01db-3192-f47c-47e0c34229e2",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef37-20ae-1cf9-0608-1f85fce60d39",
+   "location": "Paco",
+   "proxy_id": "01a25344-3b08-5759-5ca1-5b74600e03cf",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef37-288f-5e73-fa01-dfe4169ab390",
+   "location": "Paco",
+   "proxy_id": "01a25344-7585-bde7-3a71-8d83db4cff2c",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-eac9-7db7-d3a5-402b3c78a9e3",
+   "location": "Paco",
+   "proxy_id": "01a25344-b00c-d8bb-5eea-c1962d009c3a",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef37-4724-12e0-03af-4f7da919be07",
+   "location": "Paco",
+   "proxy_id": "01a25344-eb1c-4522-9fd4-a04eacd82bfc",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-8fc0-4f07-c688-a27e204746ec",
+   "location": "Quiapo District",
+   "proxy_id": "01a25345-2701-f40a-4bfe-601b6f3eeda7",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-f09c-48ce-089e-8eb319e18230",
+   "location": "Paco",
+   "proxy_id": "01a25345-60c8-9a4f-3bb3-5615b0700aab",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-ee66-0ef6-a691-96b08b72a129",
+   "location": "Paco",
+   "proxy_id": "01a25345-9b02-e009-9aa5-222b2eda6a95",
+   "exit_ips": [
+    "",
+    "",
+    ""
+   ],
+   "verdict": "reject: exit unstable/timeout"
+  },
+  {
+   "client_id": "01a1ef36-b52f-ef01-bee3-ecf4f15f68d3",
+   "location": "Quiapo District",
+   "proxy_id": "01a25348-f6b2-f4c8-aada-40c7bb41d9ec",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-923f-49f3-3e35-4eee678e04ea",
+   "location": "Paco",
+   "proxy_id": "01a25349-324d-5078-3f55-a0b8b2fdeef2",
+   "exit_ips": [
+    "",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef37-076a-aed5-e132-07cb3a045227",
+   "location": "Paco",
+   "proxy_id": "01a2534a-e115-ce45-9338-ec64a23feac6",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-c423-7e33-2544-6d74a3d81746",
+   "location": "Paco",
+   "proxy_id": "01a2534b-1d85-87b0-9bf7-fb09b0973f98",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-8e85-a2d2-0b34-9449ffd67b98",
+   "location": "Carmona",
+   "proxy_id": "01a2534b-5fd1-798b-1c8a-9030419c4e11",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-d8fc-4254-5f45-03ef75468423",
+   "location": "Paco",
+   "proxy_id": "01a2534b-9ad5-947c-9d10-36e8e0dd6332",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-b12d-a59f-7f27-b6c34b8819eb",
+   "location": "Paco",
+   "proxy_id": "01a2534b-d74d-6e24-cba0-90a86ae26426",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-f664-1242-dd0d-3853fad7f0b0",
+   "location": "Paco",
+   "proxy_id": "01a2534c-173a-619c-68a6-e84cee48e42a",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-94da-72f2-5af1-10464efa3756",
+   "location": "Paco",
+   "proxy_id": "01a2534c-54d9-b726-5f97-48cb8572aef2",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-c14c-81e8-c61a-7852bdd7b60d",
+   "location": "Paco",
+   "proxy_id": "01a2534c-90fa-d7f4-5e29-73146566d579",
+   "exit_ips": [
+    "",
+    "",
+    ""
+   ],
+   "verdict": "reject: exit unstable/timeout"
+  },
+  {
+   "client_id": "01a1ef36-8db7-747e-79fc-b0af0f84ca31",
+   "location": "Paco",
+   "proxy_id": "01a2534f-ec01-937d-8b47-2c649ee9ab7b",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-f655-fcf6-42f2-258c8f2481ec",
+   "location": "Paco",
+   "proxy_id": "01a25350-2863-04b6-3e6f-58cae3aff7f2",
+   "exit_ips": [
+    "",
+    "",
+    ""
+   ],
+   "verdict": "reject: exit unstable/timeout"
+  },
+  {
+   "client_id": "01a1ef36-b929-08de-1e42-35ae00fe451b",
+   "location": "Paco",
+   "proxy_id": "01a25353-83c6-3ab6-4ab9-d550dac29cbd",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef37-0f49-735e-4cab-9f77b9b15b1a",
+   "location": "Paco",
+   "proxy_id": "01a25353-c07b-d160-a8e6-58e5b28959d5",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-ef8a-d3f5-bc69-2a69b2d14044",
+   "location": "Paco",
+   "proxy_id": "01a25353-fd1a-c599-4b96-f45419ea6b38",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-da6e-ca2d-20ef-e4d9893afd51",
+   "location": "Paco",
+   "proxy_id": "01a25354-392d-e551-9c8b-8d49cbf2c8af",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-d92d-38cf-19ca-9504eaa4f798",
+   "location": "Paco",
+   "proxy_id": "01a25354-7972-033c-745b-31bc6f922c96",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-b3f1-c07c-eadc-e2fddda7502e",
+   "location": "Paco",
+   "proxy_id": "01a25354-b687-95be-5df4-7dc1e1248be0",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-b476-db5f-0e38-900352005030",
+   "location": "Paco",
+   "proxy_id": "01a25354-f2fe-5db2-8e8e-75e78fd5cc0e",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef37-5bbb-575e-4ee7-8422698e99ec",
+   "location": "Paco",
+   "proxy_id": "01a25355-2f9a-25b1-71c2-1e3f9d202c27",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef37-2a59-6dd3-9d8c-eedb23efeed2",
+   "location": "Paco",
+   "proxy_id": "01a25355-6f6f-83e0-047e-1118f9078c60",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef37-65e7-45f4-830c-f0e86d264b34",
+   "location": "Paco",
+   "proxy_id": "01a25355-ac3d-c0ec-a73d-50f5e1ddb4cb",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-cbb5-1c66-f4df-ca0045b18540",
+   "location": "Paco",
+   "proxy_id": "01a25355-ec53-c955-83cf-841ed370012f",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef36-fbeb-9422-28ad-10a92184c580",
+   "location": "Paco",
+   "proxy_id": "01a25356-2927-4d86-14c4-9cefbff55ccb",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  },
+  {
+   "client_id": "01a1ef37-561f-a4c2-63d2-c0279f890bd7",
+   "location": "Paco",
+   "proxy_id": "01a25356-6764-d96d-c879-7d0f4f91fd30",
+   "exit_ips": [
+    "195.86.134.2",
+    "195.86.134.2",
+    "195.86.134.2"
+   ],
+   "exit_ip": "195.86.134.2",
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    42
+   ],
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "exit_provider_count": 42
+  }
+ ],
+ "status": "bound_unverified_scores",
+ "winner": {
+  "client_id": "01a19b21-6b44-a008-3870-5f1ad3591913",
+  "location": "Makati City",
+  "proxy_id": "01a25356-c8df-d024-2675-06e3964dc84a",
+  "exit_ips": [
+   "112.208.187.65",
+   "112.208.187.65",
+   "112.208.187.65"
+  ],
+  "exit_ip": "112.208.187.65",
+  "ip_api": {
+   "status": "success",
+   "country": "Philippines",
+   "countryCode": "PH",
+   "city": "Makati City",
+   "isp": "Philippine Long Distance Telephone Co.",
+   "org": "Philippine Long Distance Telephone Company",
+   "as": "AS9299 Philippine Long Distance Telephone Company",
+   "mobile": false,
+   "proxy": false,
+   "hosting": false
+  },
+  "ping0": {
+   "risk": null,
+   "shared": null,
+   "note": "unparsed: query failed or blocked, needs manual check"
+  },
+  "scamalytics": {
+   "fraud": 4,
+   "flags": {
+    "residential_proxy": null,
+    "vpn": null,
+    "tor": false,
+    "datacenter": false
+   },
+   "note": "parsed"
+  },
+  "hard_ok": true,
+  "fully_verified": false,
+  "rank": [
+   1,
+   0,
+   1,
+   0,
+   0,
+   4,
+   50,
+   50,
+   1,
+   0
+  ],
+  "reasons": [],
+  "verdict": "candidate",
+  "exit_provider_count": 1,
+  "proxycheck": {
+   "verdict": "no",
+   "type": "Residential",
+   "risk": 0,
+   "provider": "Philippine Long Distance Telephone Co.",
+   "note": "parsed"
+  },
+  "retest_immediate": [
+   "112.208.187.65",
+   "112.208.187.65",
+   "112.208.187.65"
+  ],
+  "retest_10min": [
+   "112.208.187.65",
+   "112.208.187.65",
+   "112.208.187.65"
+  ],
+  "speed": {
+   "result": "200 1000000 1.893125",
+   "wall_s": 1.9
+  }
+ }
 }

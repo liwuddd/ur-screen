@@ -1,12 +1,12 @@
 {
  "country": "JP",
- "checked_at": "2026-12-07T14:36:42Z",
- "providers_tested": 3,
+ "checked_at": "2026-12-08T02:05:52Z",
+ "providers_tested": 4,
  "candidates": [
   {
    "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
    "location": "Sapporo",
-   "proxy_id": "01a250ea-d4f5-0b31-bd69-70893b026588",
+   "proxy_id": "01a25360-5b97-85a4-c80e-beb98e28440e",
    "exit_ips": [
     "120.75.187.71",
     "120.75.187.71",
@@ -66,26 +66,26 @@
    }
   },
   {
-   "client_id": "01a1e957-9162-1835-27b9-3760b384e9cf",
-   "location": "Tokyo",
-   "proxy_id": "01a250eb-2013-ce92-e37b-683c0e512309",
+   "client_id": "01a1ef20-8db1-450c-c4d0-e430b290e695",
+   "location": "Inzai",
+   "proxy_id": "01a25360-9033-96f5-afa8-9819e2b08bf7",
    "exit_ips": [
-    "69.5.174.24",
-    "69.5.174.24",
-    "69.5.174.24"
+    "158.179.189.204",
+    "",
+    ""
    ],
-   "exit_ip": "69.5.174.24",
+   "exit_ip": "158.179.189.204",
    "ip_api": {
     "status": "success",
     "country": "Japan",
     "countryCode": "JP",
     "city": "Tokyo",
-    "isp": "Hydra Communications Ltd",
-    "org": "Hydra Communications Ltd",
-    "as": "AS58325 Hydra Communications Ltd",
+    "isp": "Oracle Corporation",
+    "org": "Oracle Cloud Infrastructure (ap-tokyo-1)",
+    "as": "AS31898 Oracle Corporation",
     "mobile": false,
     "proxy": true,
-    "hosting": false
+    "hosting": true
    },
    "ping0": {
     "risk": null,
@@ -93,10 +93,10 @@
     "note": "unparsed: query failed or blocked, needs manual check"
    },
    "scamalytics": {
-    "fraud": 50,
+    "fraud": 2,
     "flags": {
      "residential_proxy": null,
-     "vpn": false,
+     "vpn": null,
      "tor": false,
      "datacenter": false
     },
@@ -106,26 +106,85 @@
    "fully_verified": false,
    "rank": [
     1,
-    1,
+    0,
     1,
     0,
     1,
-    50,
+    2,
     50,
     50,
     1
    ],
    "reasons": [
+    "hosting=true",
     "proxy=true",
-    "fraud 50 > 25"
+    "datacenter-ish ISP: Oracle Corporation Oracle Cloud Infrastructure (ap-tokyo-1) "
    ],
-   "verdict": "reject: proxy=true; fraud 50 > 25",
+   "verdict": "reject: hosting=true; proxy=true; datacenter-ish ISP: Oracle Corporation Oracle Cloud Infrastructure (ap-tokyo-1) ",
    "exit_provider_count": 1
   },
   {
-   "client_id": "01a1c4e2-b41c-0194-04d6-9ec5bde027da",
-   "location": "Chichibu",
-   "proxy_id": "01a250ec-1cc0-9773-7e47-39043d01cb6e",
+   "client_id": "01a17807-b7dd-b16b-7e21-0ec26ec54148",
+   "location": "Inzai",
+   "proxy_id": "01a25362-d7b0-1009-d2cf-3b97968af583",
+   "exit_ips": [
+    "158.179.189.37",
+    "158.179.189.37",
+    "158.179.189.37"
+   ],
+   "exit_ip": "158.179.189.37",
+   "ip_api": {
+    "status": "success",
+    "country": "Japan",
+    "countryCode": "JP",
+    "city": "Tokyo",
+    "isp": "Oracle Corporation",
+    "org": "Oracle Cloud Infrastructure (ap-tokyo-1)",
+    "as": "AS31898 Oracle Corporation",
+    "mobile": false,
+    "proxy": true,
+    "hosting": true
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 2,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    2,
+    50,
+    50,
+    1
+   ],
+   "reasons": [
+    "hosting=true",
+    "proxy=true",
+    "datacenter-ish ISP: Oracle Corporation Oracle Cloud Infrastructure (ap-tokyo-1) "
+   ],
+   "verdict": "reject: hosting=true; proxy=true; datacenter-ish ISP: Oracle Corporation Oracle Cloud Infrastructure (ap-tokyo-1) ",
+   "exit_provider_count": 1
+  },
+  {
+   "client_id": "01a1ea18-c9a2-aa93-e53e-ae527a67ba81",
+   "location": "Tokyo",
+   "proxy_id": "01a25363-13f6-ca80-5787-13d035770bc3",
    "exit_ips": [
     "",
     "",
@@ -138,7 +197,7 @@
  "winner": {
   "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
   "location": "Sapporo",
-  "proxy_id": "01a250ef-7d09-0a58-291b-1652c465280f",
+  "proxy_id": "01a25366-73bc-b9e5-ef66-29bfa7aa8fd3",
   "exit_ips": [
    "120.75.187.71",
    "120.75.187.71",
@@ -207,8 +266,8 @@
    "120.75.187.71"
   ],
   "speed": {
-   "result": "200 1000000 21.844522",
-   "wall_s": 21.85
+   "result": "200 1000000 16.742055",
+   "wall_s": 16.75
   }
  }
 }
