@@ -108,7 +108,8 @@ jobs:
           git config user.name "ur-screen"
           git config user.email "ur-screen@users.noreply.github.com"
           if [ "${{ inputs.mode }}" = "probe" ]; then
-            git add probe-PH.json probe-JP.json 2>/dev/null || true
+            git add probe-PH.json 2>/dev/null || true
+            git add probe-JP.json 2>/dev/null || true
             MSG="probe results"
           else
             git add results-PH.json results-JP.json ur-clash.yaml
