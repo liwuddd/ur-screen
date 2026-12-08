@@ -1,14 +1,14 @@
 {
  "country": "JP",
- "checked_at": "2026-12-08T05:31:31Z",
- "providers_tested": 3,
- "providers_enumerated": 3,
+ "checked_at": "2026-12-08T06:42:29Z",
+ "providers_tested": 4,
+ "providers_enumerated": 4,
  "early_stopped": false,
  "candidates": [
   {
    "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
    "location": "Sapporo",
-   "proxy_id": "01a25421-7904-14b4-4ef5-fed3783bd112",
+   "proxy_id": "01a25462-409c-7767-22c5-e6beccb993aa",
    "exit_ips": [
     "120.75.187.71",
     "120.75.187.71",
@@ -42,6 +42,8 @@
     },
     "note": "parsed"
    },
+   "hostname": "fp784bbb47.hkdm204.ap.nuro.jp",
+   "hostname_bonus": 0,
    "hard_ok": true,
    "fully_verified": false,
    "rank": [
@@ -56,6 +58,7 @@
     50,
     50,
     1,
+    0,
     1,
     0
    ],
@@ -85,85 +88,92 @@
    "ipinfo_level": 3
   },
   {
-   "client_id": "01a19185-0615-86d7-6916-bb6ea585d8b5",
-   "location": "Yaraichō",
-   "proxy_id": "01a25421-abc8-3bea-d1ec-0d5f5cf81636",
+   "client_id": "01a19186-85ef-122f-0305-5b7875060adf",
+   "location": "Tokyo",
+   "verdict": "reject: {'client_limit_exceeded': True, 'upgrade_required': True, 'message': \"Your plan's limit of 1 active proxy is reached. Remove proxies you no longer use at https:"
+  },
+  {
+   "client_id": "01a191b9-7c99-77a5-fee8-7ccba09e0e02",
+   "location": "Tokyo",
+   "proxy_id": "01a25462-a63e-6cba-a29c-1792ca45c390",
    "exit_ips": [
     ""
    ],
    "verdict": "reject: exit unstable/timeout"
   },
   {
-   "client_id": "01a191b9-7c99-77a5-fee8-7ccba09e0e02",
+   "client_id": "01a1ea18-c726-a0f0-de58-5771832a8321",
    "location": "Tokyo",
    "verdict": "reject: {'client_limit_exceeded': True, 'upgrade_required': True, 'message': \"Your plan's limit of 1 active proxy is reached. Remove proxies you no longer use at https:"
   }
  ],
- "status": "bound_unverified_scores",
- "winner": {
-  "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
-  "location": "Sapporo",
-  "proxy_id": "01a25422-b81d-0e56-dec1-9844f55521ea",
-  "exit_ips": [
-   "120.75.187.71",
-   "120.75.187.71",
-   "120.75.187.71"
-  ],
-  "ip_api": {
-   "status": "success",
-   "country": "Japan",
-   "countryCode": "JP",
-   "city": "Sapporo",
-   "isp": "Sony Network Communications Inc.",
-   "org": "Sony Network Communications Inc.",
-   "as": "AS2527 Sony Network Communications Inc.",
-   "mobile": false,
-   "proxy": false,
-   "hosting": false
-  },
-  "exit_ip": "120.75.187.71",
-  "ping0": {
-   "risk": null,
-   "shared": null,
-   "note": "unparsed: query failed or blocked, needs manual check"
-  },
-  "scamalytics": {
-   "fraud": 4,
-   "flags": {
-    "residential_proxy": null,
-    "vpn": null,
-    "tor": false,
-    "datacenter": false
+ "enumeration": {
+  "mode": "per-location-paginated",
+  "page_size": 200,
+  "max_total": 200,
+  "locations": {
+   "019729b1-9587-a58e-5203-a7ea75cbc256": {
+    "providers": 1,
+    "pages": 2
    },
-   "note": "parsed"
+   "019729b1-9598-1481-3232-141338da2992": {
+    "providers": 0,
+    "pages": 1
+   },
+   "018c9623-c920-03c6-2c87-d9cdaf49fb51": {
+    "providers": 3,
+    "pages": 2
+   },
+   "018bab1d-602c-3952-cc71-7573a687fe34": {
+    "providers": 0,
+    "pages": 1
+   },
+   "018c9623-c89b-0122-5875-190e62605802": {
+    "providers": 0,
+    "pages": 1
+   }
   },
-  "hard_ok": true,
-  "fully_verified": false,
-  "rank": [
-   3,
-   57,
-   3,
-   57,
-   1,
-   0,
-   1,
-   0,
-   0,
-   4,
-   1,
-   1,
-   0
-  ],
-  "reasons": [],
-  "verdict": "candidate",
-  "exit_provider_count": 1,
-  "proxycheck": {
-   "verdict": "no",
-   "type": "Business",
-   "risk": 0,
-   "provider": "Sony Network Communications Inc.",
-   "note": "parsed"
-  },
+  "total": 4
+ },
+ "status": "no_strict_jp_candidate",
+ "strict_jp": {
+  "criteria": "ipinfo level 0 + fraud<=10 + blacklists clean + JP residential carrier ISP",
+  "qualified": 0,
+  "previous": {
+   "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
+   "exit_ip": "120.75.187.71",
+   "ipinfo": {
+    "vpn": true,
+    "proxy": false,
+    "tor": false,
+    "relay": false,
+    "hosting": false,
+    "service": "URnetwork",
+    "is_anonymous": true,
+    "first_seen": "2026-10-12",
+    "last_seen": "2026-11-21",
+    "verified": true,
+    "note": "parsed"
+   },
+   "ipinfo_level": 3
+  }
+ },
+ "closest": [
+  {
+   "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
+   "exit_ip": "120.75.187.71",
+   "ipinfo_level": 3,
+   "fraud": 4,
+   "hostname": "fp784bbb47.hkdm204.ap.nuro.jp",
+   "gaps": [
+    "ipinfo level 3 != 0"
+   ]
+  }
+ ],
+ "restored_previous": true,
+ "restore": {
+  "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
+  "previous_exit_ip": "120.75.187.71",
   "ipinfo": {
    "vpn": true,
    "proxy": false,
@@ -178,25 +188,39 @@
    "note": "parsed"
   },
   "ipinfo_level": 3,
-  "retest_immediate": [
+  "proxy_id": "01a25463-d6d6-26c0-eff0-3fca4a745902",
+  "restore_exit_ips": [
    "120.75.187.71",
    "120.75.187.71",
    "120.75.187.71"
   ],
-  "retest_wait_s": 180,
-  "retest_3min": [
+  "exit_ip": "120.75.187.71",
+  "exit_matches_previous": true
+ },
+ "winner": {
+  "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
+  "previous_exit_ip": "120.75.187.71",
+  "ipinfo": {
+   "vpn": true,
+   "proxy": false,
+   "tor": false,
+   "relay": false,
+   "hosting": false,
+   "service": "URnetwork",
+   "is_anonymous": true,
+   "first_seen": "2026-10-12",
+   "last_seen": "2026-11-21",
+   "verified": true,
+   "note": "parsed"
+  },
+  "ipinfo_level": 3,
+  "proxy_id": "01a25463-d6d6-26c0-eff0-3fca4a745902",
+  "restore_exit_ips": [
    "120.75.187.71",
    "120.75.187.71",
    "120.75.187.71"
   ],
-  "retest_10min": [
-   "120.75.187.71",
-   "120.75.187.71",
-   "120.75.187.71"
-  ],
-  "speed": {
-   "result": "200 1000000 7.492528",
-   "wall_s": 7.5
-  }
+  "exit_ip": "120.75.187.71",
+  "exit_matches_previous": true
  }
 }
