@@ -1,9 +1,133 @@
 {
  "country": "JP",
- "checked_at": "2026-12-08T06:42:29Z",
- "providers_tested": 4,
- "providers_enumerated": 4,
- "early_stopped": false,
+ "checked_at": "2026-12-08T07:01:48Z",
+ "exit_ips": [
+  "120.75.187.71",
+  "120.75.187.71",
+  "120.75.187.71"
+ ],
+ "ip_api": {
+  "status": "success",
+  "country": "Japan",
+  "countryCode": "JP",
+  "city": "Sapporo",
+  "isp": "Sony Network Communications Inc.",
+  "org": "Sony Network Communications Inc.",
+  "as": "AS2527 Sony Network Communications Inc.",
+  "mobile": false,
+  "proxy": false,
+  "hosting": false
+ },
+ "scamalytics": {
+  "fraud": 4,
+  "flags": {
+   "residential_proxy": null,
+   "vpn": null,
+   "tor": false,
+   "datacenter": false
+  },
+  "note": "parsed"
+ },
+ "proxycheck": {
+  "verdict": "no",
+  "type": "Business",
+  "risk": 0,
+  "provider": "Sony Network Communications Inc.",
+  "note": "parsed"
+ },
+ "ipinfo": {
+  "vpn": true,
+  "proxy": false,
+  "tor": false,
+  "relay": false,
+  "hosting": false,
+  "service": "URnetwork",
+  "is_anonymous": true,
+  "first_seen": "2026-10-12",
+  "last_seen": "2026-11-21",
+  "verified": true,
+  "note": "parsed"
+ },
+ "ipinfo_level": 3,
+ "ipinfo_prior_level": 3,
+ "status": "healthy",
+ "exit_ip": "120.75.187.71",
+ "winner": {
+  "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
+  "previous_exit_ip": "120.75.187.71",
+  "ipinfo": {
+   "vpn": true,
+   "proxy": false,
+   "tor": false,
+   "relay": false,
+   "hosting": false,
+   "service": "URnetwork",
+   "is_anonymous": true,
+   "first_seen": "2026-10-12",
+   "last_seen": "2026-11-21",
+   "verified": true,
+   "note": "parsed"
+  },
+  "ipinfo_level": 3,
+  "proxy_id": "01a25463-d6d6-26c0-eff0-3fca4a745902",
+  "restore_exit_ips": [
+   "120.75.187.71",
+   "120.75.187.71",
+   "120.75.187.71"
+  ],
+  "exit_ip": "120.75.187.71",
+  "exit_matches_previous": true
+ },
+ "enumeration": {
+  "mode": "per-location-paginated",
+  "page_size": 200,
+  "max_total": 200,
+  "locations": {
+   "019729b1-9587-a58e-5203-a7ea75cbc256": {
+    "providers": 1,
+    "pages": 2
+   },
+   "019729b1-9598-1481-3232-141338da2992": {
+    "providers": 0,
+    "pages": 1
+   },
+   "018c9623-c920-03c6-2c87-d9cdaf49fb51": {
+    "providers": 3,
+    "pages": 2
+   },
+   "018bab1d-602c-3952-cc71-7573a687fe34": {
+    "providers": 0,
+    "pages": 1
+   },
+   "018c9623-c89b-0122-5875-190e62605802": {
+    "providers": 0,
+    "pages": 1
+   }
+  },
+  "total": 4
+ },
+ "strict_jp": {
+  "criteria": "ipinfo level 0 + fraud<=10 + blacklists clean + JP residential carrier ISP",
+  "qualified": 0,
+  "previous": {
+   "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
+   "exit_ip": "120.75.187.71",
+   "ipinfo": {
+    "vpn": true,
+    "proxy": false,
+    "tor": false,
+    "relay": false,
+    "hosting": false,
+    "service": "URnetwork",
+    "is_anonymous": true,
+    "first_seen": "2026-10-12",
+    "last_seen": "2026-11-21",
+    "verified": true,
+    "note": "parsed"
+   },
+   "ipinfo_level": 3
+  }
+ },
  "candidates": [
   {
    "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
@@ -107,57 +231,6 @@
    "verdict": "reject: {'client_limit_exceeded': True, 'upgrade_required': True, 'message': \"Your plan's limit of 1 active proxy is reached. Remove proxies you no longer use at https:"
   }
  ],
- "enumeration": {
-  "mode": "per-location-paginated",
-  "page_size": 200,
-  "max_total": 200,
-  "locations": {
-   "019729b1-9587-a58e-5203-a7ea75cbc256": {
-    "providers": 1,
-    "pages": 2
-   },
-   "019729b1-9598-1481-3232-141338da2992": {
-    "providers": 0,
-    "pages": 1
-   },
-   "018c9623-c920-03c6-2c87-d9cdaf49fb51": {
-    "providers": 3,
-    "pages": 2
-   },
-   "018bab1d-602c-3952-cc71-7573a687fe34": {
-    "providers": 0,
-    "pages": 1
-   },
-   "018c9623-c89b-0122-5875-190e62605802": {
-    "providers": 0,
-    "pages": 1
-   }
-  },
-  "total": 4
- },
- "status": "no_strict_jp_candidate",
- "strict_jp": {
-  "criteria": "ipinfo level 0 + fraud<=10 + blacklists clean + JP residential carrier ISP",
-  "qualified": 0,
-  "previous": {
-   "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
-   "exit_ip": "120.75.187.71",
-   "ipinfo": {
-    "vpn": true,
-    "proxy": false,
-    "tor": false,
-    "relay": false,
-    "hosting": false,
-    "service": "URnetwork",
-    "is_anonymous": true,
-    "first_seen": "2026-10-12",
-    "last_seen": "2026-11-21",
-    "verified": true,
-    "note": "parsed"
-   },
-   "ipinfo_level": 3
-  }
- },
  "closest": [
   {
    "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
@@ -170,57 +243,9 @@
    ]
   }
  ],
- "restored_previous": true,
- "restore": {
-  "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
-  "previous_exit_ip": "120.75.187.71",
-  "ipinfo": {
-   "vpn": true,
-   "proxy": false,
-   "tor": false,
-   "relay": false,
-   "hosting": false,
-   "service": "URnetwork",
-   "is_anonymous": true,
-   "first_seen": "2026-10-12",
-   "last_seen": "2026-11-21",
-   "verified": true,
-   "note": "parsed"
-  },
-  "ipinfo_level": 3,
-  "proxy_id": "01a25463-d6d6-26c0-eff0-3fca4a745902",
-  "restore_exit_ips": [
-   "120.75.187.71",
-   "120.75.187.71",
-   "120.75.187.71"
-  ],
-  "exit_ip": "120.75.187.71",
-  "exit_matches_previous": true
- },
- "winner": {
-  "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
-  "previous_exit_ip": "120.75.187.71",
-  "ipinfo": {
-   "vpn": true,
-   "proxy": false,
-   "tor": false,
-   "relay": false,
-   "hosting": false,
-   "service": "URnetwork",
-   "is_anonymous": true,
-   "first_seen": "2026-10-12",
-   "last_seen": "2026-11-21",
-   "verified": true,
-   "note": "parsed"
-  },
-  "ipinfo_level": 3,
-  "proxy_id": "01a25463-d6d6-26c0-eff0-3fca4a745902",
-  "restore_exit_ips": [
-   "120.75.187.71",
-   "120.75.187.71",
-   "120.75.187.71"
-  ],
-  "exit_ip": "120.75.187.71",
-  "exit_matches_previous": true
- }
+ "providers_tested": 4,
+ "providers_enumerated": 4,
+ "early_stopped": false,
+ "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
+ "preserved_winner": true
 }

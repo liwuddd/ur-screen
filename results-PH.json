@@ -1,9 +1,155 @@
 {
  "country": "PH",
- "checked_at": "2026-12-08T05:34:50Z",
- "providers_tested": 20,
- "providers_enumerated": 80,
- "early_stopped": true,
+ "checked_at": "2026-12-08T07:01:38Z",
+ "exit_ips": [
+  "180.190.145.144",
+  "180.190.145.144",
+  "180.190.145.144"
+ ],
+ "ip_api": {
+  "status": "success",
+  "country": "Philippines",
+  "countryCode": "PH",
+  "city": "Cabanatuan City",
+  "isp": "Globe Telecom",
+  "org": "",
+  "as": "AS132199 Globe Telecom Inc.",
+  "mobile": false,
+  "proxy": false,
+  "hosting": false
+ },
+ "scamalytics": {
+  "fraud": 4,
+  "flags": {
+   "residential_proxy": null,
+   "vpn": null,
+   "tor": false,
+   "datacenter": false
+  },
+  "note": "parsed"
+ },
+ "proxycheck": {
+  "verdict": "no",
+  "type": "Wireless",
+  "risk": 0,
+  "provider": "Globe Telecom Inc.",
+  "note": "parsed"
+ },
+ "ipinfo": {
+  "vpn": false,
+  "proxy": false,
+  "tor": false,
+  "relay": false,
+  "hosting": false,
+  "service": null,
+  "is_anonymous": false,
+  "first_seen": null,
+  "last_seen": null,
+  "verified": true,
+  "note": "parsed"
+ },
+ "ipinfo_level": 0,
+ "status": "healthy",
+ "exit_ip": "180.190.145.144",
+ "winner": {
+  "client_id": "01a2088d-faac-d8ce-4e5a-1ca5eea8cc10",
+  "location": "Cabanatuan City",
+  "proxy_id": "01a25425-d9ac-3915-dc1e-8e6a3de37803",
+  "exit_ips": [
+   "180.190.145.144",
+   "180.190.145.144",
+   "180.190.145.144"
+  ],
+  "ip_api": {
+   "status": "success",
+   "country": "Philippines",
+   "countryCode": "PH",
+   "city": "Cabanatuan City",
+   "isp": "Globe Telecom",
+   "org": "",
+   "as": "AS132199 Globe Telecom Inc.",
+   "mobile": false,
+   "proxy": false,
+   "hosting": false
+  },
+  "exit_ip": "180.190.145.144",
+  "ping0": {
+   "risk": null,
+   "shared": null,
+   "note": "unparsed: query failed or blocked, needs manual check"
+  },
+  "scamalytics": {
+   "fraud": 4,
+   "flags": {
+    "residential_proxy": null,
+    "vpn": null,
+    "tor": false,
+    "datacenter": false
+   },
+   "note": "parsed"
+  },
+  "hard_ok": true,
+  "fully_verified": false,
+  "rank": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   4,
+   1,
+   0,
+   0
+  ],
+  "reasons": [],
+  "verdict": "candidate",
+  "exit_provider_count": 1,
+  "proxycheck": {
+   "verdict": "no",
+   "type": "Wireless",
+   "risk": 0,
+   "provider": "Globe Telecom Inc.",
+   "note": "parsed"
+  },
+  "ipinfo": {
+   "vpn": false,
+   "proxy": false,
+   "tor": false,
+   "relay": false,
+   "hosting": false,
+   "service": null,
+   "is_anonymous": false,
+   "first_seen": null,
+   "last_seen": null,
+   "verified": true,
+   "note": "parsed"
+  },
+  "ipinfo_level": 0,
+  "retest_immediate": [
+   "180.190.145.144",
+   "180.190.145.144",
+   "180.190.145.144"
+  ],
+  "retest_wait_s": 180,
+  "retest_3min": [
+   "180.190.145.144",
+   "180.190.145.144",
+   "180.190.145.144"
+  ],
+  "retest_10min": [
+   "180.190.145.144",
+   "180.190.145.144",
+   "180.190.145.144"
+  ],
+  "speed": {
+   "result": "200 1000000 1.651109",
+   "wall_s": 1.66
+  }
+ },
  "candidates": [
   {
    "client_id": "01a1f9fa-d214-1768-8290-ff21de4aa740",
@@ -1096,104 +1242,9 @@
    "exit_provider_count": 8
   }
  ],
- "status": "bound_unverified_scores",
- "winner": {
-  "client_id": "01a2088d-faac-d8ce-4e5a-1ca5eea8cc10",
-  "location": "Cabanatuan City",
-  "proxy_id": "01a25425-d9ac-3915-dc1e-8e6a3de37803",
-  "exit_ips": [
-   "180.190.145.144",
-   "180.190.145.144",
-   "180.190.145.144"
-  ],
-  "ip_api": {
-   "status": "success",
-   "country": "Philippines",
-   "countryCode": "PH",
-   "city": "Cabanatuan City",
-   "isp": "Globe Telecom",
-   "org": "",
-   "as": "AS132199 Globe Telecom Inc.",
-   "mobile": false,
-   "proxy": false,
-   "hosting": false
-  },
-  "exit_ip": "180.190.145.144",
-  "ping0": {
-   "risk": null,
-   "shared": null,
-   "note": "unparsed: query failed or blocked, needs manual check"
-  },
-  "scamalytics": {
-   "fraud": 4,
-   "flags": {
-    "residential_proxy": null,
-    "vpn": null,
-    "tor": false,
-    "datacenter": false
-   },
-   "note": "parsed"
-  },
-  "hard_ok": true,
-  "fully_verified": false,
-  "rank": [
-   0,
-   0,
-   0,
-   0,
-   1,
-   0,
-   1,
-   0,
-   0,
-   4,
-   1,
-   0,
-   0
-  ],
-  "reasons": [],
-  "verdict": "candidate",
-  "exit_provider_count": 1,
-  "proxycheck": {
-   "verdict": "no",
-   "type": "Wireless",
-   "risk": 0,
-   "provider": "Globe Telecom Inc.",
-   "note": "parsed"
-  },
-  "ipinfo": {
-   "vpn": false,
-   "proxy": false,
-   "tor": false,
-   "relay": false,
-   "hosting": false,
-   "service": null,
-   "is_anonymous": false,
-   "first_seen": null,
-   "last_seen": null,
-   "verified": true,
-   "note": "parsed"
-  },
-  "ipinfo_level": 0,
-  "retest_immediate": [
-   "180.190.145.144",
-   "180.190.145.144",
-   "180.190.145.144"
-  ],
-  "retest_wait_s": 180,
-  "retest_3min": [
-   "180.190.145.144",
-   "180.190.145.144",
-   "180.190.145.144"
-  ],
-  "retest_10min": [
-   "180.190.145.144",
-   "180.190.145.144",
-   "180.190.145.144"
-  ],
-  "speed": {
-   "result": "200 1000000 1.651109",
-   "wall_s": 1.66
-  }
- }
+ "providers_tested": 20,
+ "providers_enumerated": 80,
+ "early_stopped": true,
+ "client_id": "01a2088d-faac-d8ce-4e5a-1ca5eea8cc10",
+ "preserved_winner": true
 }
