@@ -1,0 +1,64 @@
+{
+ "country": "JP",
+ "checked_at": "2026-12-08T17:39:35Z",
+ "status": "new_providers",
+ "enumerated": 4,
+ "prior_known": 5,
+ "new_client_ids": [
+  "01a20fbf-058e-16dd-f504-27e7a8231e74"
+ ],
+ "gone_client_ids": [
+  "01a191b9-7c99-77a5-fee8-7ccba09e0e02",
+  "01a21323-42eb-3902-bbf1-d0cf894f67af"
+ ],
+ "enumeration": {
+  "mode": "per-location-paginated",
+  "page_size": 200,
+  "max_total": 200,
+  "locations": {
+   "0193d518-f2c0-00f0-7643-a5b495f2363e": {
+    "providers": 1,
+    "pages": 2
+   },
+   "018c9623-c920-03c6-2c87-d9cdaf49fb51": {
+    "providers": 1,
+    "pages": 2
+   },
+   "019729b1-9598-1481-3232-141338da2992": {
+    "providers": 1,
+    "pages": 2
+   },
+   "018c9623-c89b-0122-5875-190e62605802": {
+    "providers": 0,
+    "pages": 1
+   },
+   "0196ab2d-260c-1061-dd0c-2953795a2c46": {
+    "providers": 1,
+    "pages": 2
+   },
+   "019ad8df-b948-aecc-ccc3-8b4340da923d": {
+    "providers": 0,
+    "pages": 1
+   },
+   "01913a27-5598-c5da-3524-c9ce7ced5ac2": {
+    "providers": 0,
+    "pages": 1
+   },
+   "019729b1-9587-a58e-5203-a7ea75cbc256": {
+    "providers": 0,
+    "pages": 1
+   },
+   "018bab1d-602c-3952-cc71-7573a687fe34": {
+    "providers": 0,
+    "pages": 1
+   }
+  },
+  "total": 4,
+  "client_ids": [
+   "01a17807-b7dd-b16b-7e21-0ec26ec54148",
+   "01a1ea18-c726-a0f0-de58-5771832a8321",
+   "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
+   "01a20fbf-058e-16dd-f504-27e7a8231e74"
+  ]
+ }
+}
