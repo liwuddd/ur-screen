@@ -1,31 +1,75 @@
 name: ur-screen
+
+# v3.1 (2026-12-08): PH and JP screen as parallel matrix jobs; a single
+# publish job then builds the Clash subscription, pushes the Gist, and
+# commits results once. Screen jobs never push to the repo themselves
+# (they hand results over as artifacts), so the two countries cannot
+# race each other on git push. The workflow-level concurrency group
+# (shared with ur-monitor) still serializes whole runs.
+
 on:
   workflow_dispatch:
     inputs:
       country:
-        description: PH or JP or ALL
-        default: ALL
-permissions:
-  contents: write
+        description: "PH, JP or ALL"
+        required: true
+        default: "ALL"
+
 concurrency:
   group: ur-screen-repo
   cancel-in-progress: false
+
 jobs:
-  screen:
+  setup:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        run: |
+          case "${{ inputs.country }}" in
+            PH) echo 'matrix=["PH"]' >> "$GITHUB_OUTPUT" ;;
+            JP) echo 'matrix=["JP"]' >> "$GITHUB_OUTPUT" ;;
+            *)  echo 'matrix=["PH","JP"]' >> "$GITHUB_OUTPUT" ;;
+          esac
+
+  screen:
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        cc: ${{ fromJSON(needs.setup.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
-      - name: Screen PH
-        if: inputs.country == 'ALL' || inputs.country == 'PH'
+      - name: Screen ${{ matrix.cc }}
         env:
-          UR_KEY: ${{ secrets.UR_KEY_PH }}
-        run: python3 ur_actions.py screen PH
-      - name: Screen JP
-        if: inputs.country == 'ALL' || inputs.country == 'JP'
-        env:
-          UR_KEY: ${{ secrets.UR_KEY_JP }}
-        run: python3 ur_actions.py screen JP
+          UR_KEY: ${{ matrix.cc == 'PH' && secrets.UR_KEY_PH || secrets.UR_KEY_JP }}
+          IPINFO_TOKEN: ${{ secrets.IPINFO_TOKEN }}
+          PROXYCHECK_KEY: ${{ secrets.PROXYCHECK_KEY }}
+        run: python3 ur_actions.py screen ${{ matrix.cc }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ matrix.cc }}
+          path: results-${{ matrix.cc }}.json
+          if-no-files-found: error
+
+  publish:
+    needs: screen
+    # Publish even if one country job failed: the other country's fresh
+    # results and the API-built Clash file should still go out. A failed
+    # country simply keeps its previous results file from the repo.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download screen results
+        uses: actions/download-artifact@v4
+        with:
+          pattern: results-*
+          merge-multiple: true
       - name: Build Clash subscription
         env:
           UR_KEY_PH: ${{ secrets.UR_KEY_PH }}
@@ -38,17 +82,26 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os, urllib.request
-          content = open('ur-clash.yaml').read()
-          payload = json.dumps({'files': {'ur-clash.yaml': {'content': content}}}).encode()
-          req = urllib.request.Request('https://api.github.com/gists/' + os.environ['GIST_ID'], data=payload, method='PATCH', headers={'Authorization': 'Bearer ' + os.environ['GIST_TOKEN'], 'Content-Type': 'application/json'})
+          content = open("ur-clash.yaml").read()
+          body = json.dumps({"files": {"ur-clash.yaml": {"content": content}}}).encode()
+          req = urllib.request.Request(
+              "https://api.github.com/gists/" + os.environ["GIST_ID"],
+              data=body, method="PATCH",
+              headers={"Authorization": "Bearer " + os.environ["GIST_TOKEN"],
+                       "Accept": "application/vnd.github+json",
+                       "Content-Type": "application/json"})
           with urllib.request.urlopen(req, timeout=30) as r:
-              print('gist updated', r.status)
+              print("gist updated:", r.status)
           PY
       - name: Commit results
         run: |
-          git config user.name "ur-screen-bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add results-*.json ur-clash.yaml || true
-          git commit -m "screen results" || echo "nothing to commit"
+          git config user.name "ur-screen"
+          git config user.email "ur-screen@users.noreply.github.com"
+          git add results-PH.json results-JP.json ur-clash.yaml
+          if git diff --cached --quiet; then
+            echo "no changes to commit"
+            exit 0
+          fi
+          git commit -m "screen results"
           git pull --rebase origin main
           git push
