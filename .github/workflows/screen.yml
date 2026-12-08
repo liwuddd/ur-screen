@@ -1,6 +1,6 @@
 name: ur-screen
 
-# v3.1 (2026-12-08): PH and JP screen as parallel matrix jobs; a single
+# v3.3 (2026-12-08): mode=probe enumerates providers only (no proxy create/delete, no gist push); publish commits probe-*.json. v3.1 (2026-12-08): PH and JP screen as parallel matrix jobs; a single
 # publish job then builds the Clash subscription, pushes the Gist, and
 # commits results once. Screen jobs never push to the repo themselves
 # (they hand results over as artifacts), so the two countries cannot
@@ -14,6 +14,10 @@ on:
         description: "PH, JP or ALL"
         required: true
         default: "ALL"
+      mode:
+        description: "screen or probe (probe only enumerates providers; it creates and deletes no proxies)"
+        required: true
+        default: "screen"
 
 concurrency:
   group: ur-screen-repo
@@ -48,12 +52,14 @@ jobs:
           UR_KEY: ${{ matrix.cc == 'PH' && secrets.UR_KEY_PH || secrets.UR_KEY_JP }}
           IPINFO_TOKEN: ${{ secrets.IPINFO_TOKEN }}
           PROXYCHECK_KEY: ${{ secrets.PROXYCHECK_KEY }}
-        run: python3 ur_actions.py screen ${{ matrix.cc }}
+        run: python3 ur_actions.py ${{ inputs.mode }} ${{ matrix.cc }}
       - uses: actions/upload-artifact@v4
         with:
           name: results-${{ matrix.cc }}
-          path: results-${{ matrix.cc }}.json
-          if-no-files-found: error
+          path: |
+            results-${{ matrix.cc }}.json
+            probe-${{ matrix.cc }}.json
+          if-no-files-found: warn
 
   publish:
     needs: screen
@@ -64,7 +70,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-          contents: write
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - name: Download screen results
@@ -73,11 +79,13 @@ jobs:
           pattern: results-*
           merge-multiple: true
       - name: Build Clash subscription
+        if: ${{ inputs.mode == 'screen' }}
         env:
           UR_KEY_PH: ${{ secrets.UR_KEY_PH }}
           UR_KEY_JP: ${{ secrets.UR_KEY_JP }}
         run: python3 ur_actions.py clash
       - name: Push subscription to gist
+        if: ${{ inputs.mode == 'screen' }}
         env:
           GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
           GIST_ID: ${{ secrets.GIST_ID }}
@@ -99,11 +107,17 @@ jobs:
         run: |
           git config user.name "ur-screen"
           git config user.email "ur-screen@users.noreply.github.com"
-          git add results-PH.json results-JP.json ur-clash.yaml
+          if [ "${{ inputs.mode }}" = "probe" ]; then
+            git add probe-PH.json probe-JP.json 2>/dev/null || true
+            MSG="probe results"
+          else
+            git add results-PH.json results-JP.json ur-clash.yaml
+            MSG="screen results"
+          fi
           if git diff --cached --quiet; then
             echo "no changes to commit"
             exit 0
           fi
-          git commit -m "screen results"
+          git commit -m "$MSG"
           git pull --rebase origin main
           git push
