@@ -1,138 +1,45 @@
 {
  "country": "JP",
- "checked_at": "2026-12-08T07:01:48Z",
- "exit_ips": [
-  "120.75.187.71",
-  "120.75.187.71",
-  "120.75.187.71"
- ],
- "ip_api": {
-  "status": "success",
-  "country": "Japan",
-  "countryCode": "JP",
-  "city": "Sapporo",
-  "isp": "Sony Network Communications Inc.",
-  "org": "Sony Network Communications Inc.",
-  "as": "AS2527 Sony Network Communications Inc.",
-  "mobile": false,
-  "proxy": false,
-  "hosting": false
- },
- "scamalytics": {
-  "fraud": 4,
-  "flags": {
-   "residential_proxy": null,
-   "vpn": null,
-   "tor": false,
-   "datacenter": false
-  },
-  "note": "parsed"
- },
- "proxycheck": {
-  "verdict": "no",
-  "type": "Business",
-  "risk": 0,
-  "provider": "Sony Network Communications Inc.",
-  "note": "parsed"
- },
- "ipinfo": {
-  "vpn": true,
-  "proxy": false,
-  "tor": false,
-  "relay": false,
-  "hosting": false,
-  "service": "URnetwork",
-  "is_anonymous": true,
-  "first_seen": "2026-10-12",
-  "last_seen": "2026-11-21",
-  "verified": true,
-  "note": "parsed"
- },
- "ipinfo_level": 3,
- "ipinfo_prior_level": 3,
- "status": "healthy",
- "exit_ip": "120.75.187.71",
- "winner": {
-  "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
-  "previous_exit_ip": "120.75.187.71",
-  "ipinfo": {
-   "vpn": true,
-   "proxy": false,
-   "tor": false,
-   "relay": false,
-   "hosting": false,
-   "service": "URnetwork",
-   "is_anonymous": true,
-   "first_seen": "2026-10-12",
-   "last_seen": "2026-11-21",
-   "verified": true,
-   "note": "parsed"
-  },
-  "ipinfo_level": 3,
-  "proxy_id": "01a25463-d6d6-26c0-eff0-3fca4a745902",
-  "restore_exit_ips": [
-   "120.75.187.71",
-   "120.75.187.71",
-   "120.75.187.71"
-  ],
-  "exit_ip": "120.75.187.71",
-  "exit_matches_previous": true
- },
- "enumeration": {
-  "mode": "per-location-paginated",
-  "page_size": 200,
-  "max_total": 200,
-  "locations": {
-   "019729b1-9587-a58e-5203-a7ea75cbc256": {
-    "providers": 1,
-    "pages": 2
-   },
-   "019729b1-9598-1481-3232-141338da2992": {
-    "providers": 0,
-    "pages": 1
-   },
-   "018c9623-c920-03c6-2c87-d9cdaf49fb51": {
-    "providers": 3,
-    "pages": 2
-   },
-   "018bab1d-602c-3952-cc71-7573a687fe34": {
-    "providers": 0,
-    "pages": 1
-   },
-   "018c9623-c89b-0122-5875-190e62605802": {
-    "providers": 0,
-    "pages": 1
-   }
-  },
-  "total": 4
- },
- "strict_jp": {
-  "criteria": "ipinfo level 0 + fraud<=10 + blacklists clean + JP residential carrier ISP",
-  "qualified": 0,
-  "previous": {
-   "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
-   "exit_ip": "120.75.187.71",
-   "ipinfo": {
-    "vpn": true,
-    "proxy": false,
-    "tor": false,
-    "relay": false,
-    "hosting": false,
-    "service": "URnetwork",
-    "is_anonymous": true,
-    "first_seen": "2026-10-12",
-    "last_seen": "2026-11-21",
-    "verified": true,
-    "note": "parsed"
-   },
-   "ipinfo_level": 3
-  }
- },
+ "checked_at": "2026-12-08T17:31:12Z",
+ "providers_tested": 5,
+ "providers_enumerated": 5,
+ "early_stopped": false,
  "candidates": [
+  {
+   "client_id": "01a17807-b7dd-b16b-7e21-0ec26ec54148",
+   "location": "Inzai",
+   "proxy_id": "01a256b3-fb93-396e-46df-d284a2ce7bab",
+   "exit_ips": [
+    "158.179.189.37"
+   ],
+   "ip_api": {
+    "status": "success",
+    "country": "Japan",
+    "countryCode": "JP",
+    "city": "Tokyo",
+    "isp": "Oracle Corporation",
+    "org": "Oracle Cloud Infrastructure (ap-tokyo-1)",
+    "as": "AS31898 Oracle Corporation",
+    "mobile": false,
+    "proxy": true,
+    "hosting": true
+   },
+   "exit_ip": "158.179.189.37",
+   "hard_ok": false,
+   "fully_verified": false,
+   "reasons": [
+    "hosting=true",
+    "proxy=true",
+    "datacenter-ish ISP: Oracle Corporation Oracle Cloud Infrastructure (ap-tokyo-1) "
+   ],
+   "verdict": "reject: hosting=true; proxy=true; datacenter-ish ISP: Oracle Corporation Oracle Cloud Infrastructure (ap-tokyo-1) ",
+   "quick_reject": true,
+   "exit_provider_count": 1
+  },
   {
    "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
    "location": "Sapporo",
-   "proxy_id": "01a25462-409c-7767-22c5-e6beccb993aa",
+   "proxy_id": "01a256b4-2e5b-ec64-260e-eba10a363f80",
    "exit_ips": [
     "120.75.187.71",
     "120.75.187.71",
@@ -212,14 +119,14 @@
    "ipinfo_level": 3
   },
   {
-   "client_id": "01a19186-85ef-122f-0305-5b7875060adf",
+   "client_id": "01a191b9-7c99-77a5-fee8-7ccba09e0e02",
    "location": "Tokyo",
    "verdict": "reject: {'client_limit_exceeded': True, 'upgrade_required': True, 'message': \"Your plan's limit of 1 active proxy is reached. Remove proxies you no longer use at https:"
   },
   {
-   "client_id": "01a191b9-7c99-77a5-fee8-7ccba09e0e02",
+   "client_id": "01a21323-42eb-3902-bbf1-d0cf894f67af",
    "location": "Tokyo",
-   "proxy_id": "01a25462-a63e-6cba-a29c-1792ca45c390",
+   "proxy_id": "01a256b4-93ee-0651-63d3-8c926df80886",
    "exit_ips": [
     ""
    ],
@@ -231,6 +138,72 @@
    "verdict": "reject: {'client_limit_exceeded': True, 'upgrade_required': True, 'message': \"Your plan's limit of 1 active proxy is reached. Remove proxies you no longer use at https:"
   }
  ],
+ "enumeration": {
+  "mode": "per-location-paginated",
+  "page_size": 200,
+  "max_total": 200,
+  "locations": {
+   "01913a27-5598-c5da-3524-c9ce7ced5ac2": {
+    "providers": 1,
+    "pages": 2
+   },
+   "0196ab2d-260c-1061-dd0c-2953795a2c46": {
+    "providers": 0,
+    "pages": 1
+   },
+   "019729b1-9598-1481-3232-141338da2992": {
+    "providers": 1,
+    "pages": 2
+   },
+   "018c9623-c920-03c6-2c87-d9cdaf49fb51": {
+    "providers": 3,
+    "pages": 2
+   },
+   "018bab1d-602c-3952-cc71-7573a687fe34": {
+    "providers": 0,
+    "pages": 1
+   },
+   "018c9623-c89b-0122-5875-190e62605802": {
+    "providers": 0,
+    "pages": 1
+   },
+   "019729b1-9587-a58e-5203-a7ea75cbc256": {
+    "providers": 0,
+    "pages": 1
+   }
+  },
+  "total": 5,
+  "client_ids": [
+   "01a17807-b7dd-b16b-7e21-0ec26ec54148",
+   "01a191b9-7c99-77a5-fee8-7ccba09e0e02",
+   "01a1ea18-c726-a0f0-de58-5771832a8321",
+   "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
+   "01a21323-42eb-3902-bbf1-d0cf894f67af"
+  ]
+ },
+ "status": "no_strict_jp_candidate",
+ "strict_jp": {
+  "criteria": "ipinfo level 0 + fraud<=10 + blacklists clean + JP residential carrier ISP",
+  "qualified": 0,
+  "previous": {
+   "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
+   "exit_ip": "120.75.187.71",
+   "ipinfo": {
+    "vpn": true,
+    "proxy": false,
+    "tor": false,
+    "relay": false,
+    "hosting": false,
+    "service": "URnetwork",
+    "is_anonymous": true,
+    "first_seen": "2026-10-12",
+    "last_seen": "2026-11-21",
+    "verified": true,
+    "note": "parsed"
+   },
+   "ipinfo_level": 3
+  }
+ },
  "closest": [
   {
    "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
@@ -243,9 +216,57 @@
    ]
   }
  ],
- "providers_tested": 4,
- "providers_enumerated": 4,
- "early_stopped": false,
- "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
- "preserved_winner": true
+ "restored_previous": true,
+ "restore": {
+  "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
+  "previous_exit_ip": "120.75.187.71",
+  "ipinfo": {
+   "vpn": true,
+   "proxy": false,
+   "tor": false,
+   "relay": false,
+   "hosting": false,
+   "service": "URnetwork",
+   "is_anonymous": true,
+   "first_seen": "2026-10-12",
+   "last_seen": "2026-11-21",
+   "verified": true,
+   "note": "parsed"
+  },
+  "ipinfo_level": 3,
+  "proxy_id": "01a256b5-c49a-bd38-3ef3-05174c91a7f1",
+  "restore_exit_ips": [
+   "120.75.187.71",
+   "120.75.187.71",
+   "120.75.187.71"
+  ],
+  "exit_ip": "120.75.187.71",
+  "exit_matches_previous": true
+ },
+ "winner": {
+  "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
+  "previous_exit_ip": "120.75.187.71",
+  "ipinfo": {
+   "vpn": true,
+   "proxy": false,
+   "tor": false,
+   "relay": false,
+   "hosting": false,
+   "service": "URnetwork",
+   "is_anonymous": true,
+   "first_seen": "2026-10-12",
+   "last_seen": "2026-11-21",
+   "verified": true,
+   "note": "parsed"
+  },
+  "ipinfo_level": 3,
+  "proxy_id": "01a256b5-c49a-bd38-3ef3-05174c91a7f1",
+  "restore_exit_ips": [
+   "120.75.187.71",
+   "120.75.187.71",
+   "120.75.187.71"
+  ],
+  "exit_ip": "120.75.187.71",
+  "exit_matches_previous": true
+ }
 }
