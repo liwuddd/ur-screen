@@ -5,6 +5,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: ur-screen-repo
+  cancel-in-progress: false
 jobs:
   monitor:
     runs-on: ubuntu-latest
@@ -43,4 +46,5 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add results-*.json ur-clash.yaml || true
           git commit -m "monitor results" || echo "nothing to commit"
+          git pull --rebase origin main
           git push
