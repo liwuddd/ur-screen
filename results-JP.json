@@ -1,12 +1,23 @@
 {
  "country": "JP",
- "checked_at": "2026-12-08T02:05:52Z",
+ "checked_at": "2026-12-08T03:36:57Z",
  "providers_tested": 4,
  "candidates": [
   {
+   "client_id": "01a1e20e-493b-7c6f-ce0d-0f138f7dfed2",
+   "location": "Yokohama",
+   "proxy_id": "01a253ae-e582-f25c-32f2-66b011fddcd9",
+   "exit_ips": [
+    "",
+    "",
+    ""
+   ],
+   "verdict": "reject: exit unstable/timeout"
+  },
+  {
    "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
    "location": "Sapporo",
-   "proxy_id": "01a25360-5b97-85a4-c80e-beb98e28440e",
+   "proxy_id": "01a253b2-444f-a821-d4b2-73bf8dd123b2",
    "exit_ips": [
     "120.75.187.71",
     "120.75.187.71",
@@ -43,6 +54,8 @@
    "hard_ok": true,
    "fully_verified": false,
    "rank": [
+    3,
+    57,
     1,
     0,
     1,
@@ -51,6 +64,7 @@
     4,
     50,
     50,
+    1,
     1,
     0
    ],
@@ -63,141 +77,96 @@
     "risk": 0,
     "provider": "Sony Network Communications Inc.",
     "note": "parsed"
-   }
-  },
-  {
-   "client_id": "01a1ef20-8db1-450c-c4d0-e430b290e695",
-   "location": "Inzai",
-   "proxy_id": "01a25360-9033-96f5-afa8-9819e2b08bf7",
-   "exit_ips": [
-    "158.179.189.204",
-    "",
-    ""
-   ],
-   "exit_ip": "158.179.189.204",
-   "ip_api": {
-    "status": "success",
-    "country": "Japan",
-    "countryCode": "JP",
-    "city": "Tokyo",
-    "isp": "Oracle Corporation",
-    "org": "Oracle Cloud Infrastructure (ap-tokyo-1)",
-    "as": "AS31898 Oracle Corporation",
-    "mobile": false,
-    "proxy": true,
-    "hosting": true
    },
-   "ping0": {
-    "risk": null,
-    "shared": null,
-    "note": "unparsed: query failed or blocked, needs manual check"
-   },
-   "scamalytics": {
-    "fraud": 2,
-    "flags": {
-     "residential_proxy": null,
-     "vpn": null,
-     "tor": false,
-     "datacenter": false
-    },
+   "ipinfo": {
+    "vpn": true,
+    "proxy": false,
+    "tor": false,
+    "relay": false,
+    "hosting": false,
+    "service": "URnetwork",
+    "is_anonymous": true,
+    "first_seen": "2026-10-12",
+    "last_seen": "2026-11-21",
+    "verified": true,
     "note": "parsed"
    },
-   "hard_ok": false,
-   "fully_verified": false,
-   "rank": [
-    1,
-    0,
-    1,
-    0,
-    1,
-    2,
-    50,
-    50,
-    1
-   ],
-   "reasons": [
-    "hosting=true",
-    "proxy=true",
-    "datacenter-ish ISP: Oracle Corporation Oracle Cloud Infrastructure (ap-tokyo-1) "
-   ],
-   "verdict": "reject: hosting=true; proxy=true; datacenter-ish ISP: Oracle Corporation Oracle Cloud Infrastructure (ap-tokyo-1) ",
-   "exit_provider_count": 1
+   "ipinfo_level": 3
   },
   {
-   "client_id": "01a17807-b7dd-b16b-7e21-0ec26ec54148",
-   "location": "Inzai",
-   "proxy_id": "01a25362-d7b0-1009-d2cf-3b97968af583",
-   "exit_ips": [
-    "158.179.189.37",
-    "158.179.189.37",
-    "158.179.189.37"
-   ],
-   "exit_ip": "158.179.189.37",
-   "ip_api": {
-    "status": "success",
-    "country": "Japan",
-    "countryCode": "JP",
-    "city": "Tokyo",
-    "isp": "Oracle Corporation",
-    "org": "Oracle Cloud Infrastructure (ap-tokyo-1)",
-    "as": "AS31898 Oracle Corporation",
-    "mobile": false,
-    "proxy": true,
-    "hosting": true
-   },
-   "ping0": {
-    "risk": null,
-    "shared": null,
-    "note": "unparsed: query failed or blocked, needs manual check"
-   },
-   "scamalytics": {
-    "fraud": 2,
-    "flags": {
-     "residential_proxy": null,
-     "vpn": null,
-     "tor": false,
-     "datacenter": false
-    },
-    "note": "parsed"
-   },
-   "hard_ok": false,
-   "fully_verified": false,
-   "rank": [
-    1,
-    0,
-    1,
-    0,
-    1,
-    2,
-    50,
-    50,
-    1
-   ],
-   "reasons": [
-    "hosting=true",
-    "proxy=true",
-    "datacenter-ish ISP: Oracle Corporation Oracle Cloud Infrastructure (ap-tokyo-1) "
-   ],
-   "verdict": "reject: hosting=true; proxy=true; datacenter-ish ISP: Oracle Corporation Oracle Cloud Infrastructure (ap-tokyo-1) ",
-   "exit_provider_count": 1
-  },
-  {
-   "client_id": "01a1ea18-c9a2-aa93-e53e-ae527a67ba81",
-   "location": "Tokyo",
-   "proxy_id": "01a25363-13f6-ca80-5787-13d035770bc3",
+   "client_id": "01a1918a-eac3-4c67-9b6f-06604faf97d2",
+   "location": "Hakusan",
+   "proxy_id": "01a253b3-23f5-ba43-be0e-4bf12b527e22",
    "exit_ips": [
     "",
     "",
     ""
    ],
    "verdict": "reject: exit unstable/timeout"
+  },
+  {
+   "client_id": "01a210ab-e093-9038-dfcb-0827afe5cf76",
+   "location": "Tokyo",
+   "proxy_id": "01a253b6-828c-6e86-e206-13648e0c5d28",
+   "exit_ips": [
+    "",
+    "",
+    "8.211.160.70"
+   ],
+   "exit_ip": "8.211.160.70",
+   "ip_api": {
+    "status": "success",
+    "country": "Japan",
+    "countryCode": "JP",
+    "city": "Tokyo",
+    "isp": "Alibaba (US) Technology Co., Ltd.",
+    "org": "Alibaba.com Singapore E-Commerce Private Limited",
+    "as": "AS45102 Alibaba (US) Technology Co., Ltd.",
+    "mobile": false,
+    "proxy": false,
+    "hosting": true
+   },
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 0,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": false,
+   "fully_verified": false,
+   "rank": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    50,
+    50,
+    1
+   ],
+   "reasons": [
+    "hosting=true",
+    "datacenter-ish ISP: Alibaba (US) Technology Co., Ltd. Alibaba.com Singapore E-Co"
+   ],
+   "verdict": "reject: hosting=true; datacenter-ish ISP: Alibaba (US) Technology Co., Ltd. Alibaba.com Singapore E-Co",
+   "exit_provider_count": 1
   }
  ],
  "status": "bound_unverified_scores",
  "winner": {
   "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
   "location": "Sapporo",
-  "proxy_id": "01a25366-73bc-b9e5-ef66-29bfa7aa8fd3",
+  "proxy_id": "01a253b9-d6a0-15d7-f706-cf3153a8771f",
   "exit_ips": [
    "120.75.187.71",
    "120.75.187.71",
@@ -234,14 +203,17 @@
   "hard_ok": true,
   "fully_verified": false,
   "rank": [
+   3,
+   57,
+   3,
+   57,
    1,
    0,
    1,
    0,
    0,
    4,
-   50,
-   50,
+   1,
    1,
    0
   ],
@@ -255,6 +227,20 @@
    "provider": "Sony Network Communications Inc.",
    "note": "parsed"
   },
+  "ipinfo": {
+   "vpn": true,
+   "proxy": false,
+   "tor": false,
+   "relay": false,
+   "hosting": false,
+   "service": "URnetwork",
+   "is_anonymous": true,
+   "first_seen": "2026-10-12",
+   "last_seen": "2026-11-21",
+   "verified": true,
+   "note": "parsed"
+  },
+  "ipinfo_level": 3,
   "retest_immediate": [
    "120.75.187.71",
    "120.75.187.71",
@@ -266,8 +252,8 @@
    "120.75.187.71"
   ],
   "speed": {
-   "result": "200 1000000 16.742055",
-   "wall_s": 16.75
+   "result": "200 1000000 6.786554",
+   "wall_s": 6.79
   }
  }
 }
