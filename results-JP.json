@@ -1,6 +1,6 @@
 {
  "country": "JP",
- "checked_at": "2026-12-09T17:37:01Z",
+ "checked_at": "2026-12-09T17:46:38Z",
  "providers_tested": 3,
  "providers_enumerated": 3,
  "early_stopped": false,
@@ -8,25 +8,46 @@
   {
    "client_id": "01a1918d-d49e-fa73-6e83-295598caf2dd",
    "location": "Nishigokenchō",
-   "proxy_id": "01a25bdf-104b-5e3e-ff62-57b156871f10",
+   "proxy_id": "01a25be8-7e93-2d69-9567-6450ff34252e",
    "exit_ips": [
     ""
    ],
    "verdict": "reject: exit unstable/timeout"
   },
   {
-   "client_id": "01a19191-36b9-c070-3f90-5e2205a7b49a",
-   "location": "Batō",
+   "client_id": "01a191b9-7c99-77a5-fee8-7ccba09e0e02",
+   "location": "Ōta",
    "verdict": "reject: {'client_limit_exceeded': True, 'upgrade_required': True, 'message': \"Your plan's limit of 1 active proxy is reached. Remove proxies you no longer use at https:"
   },
   {
    "client_id": "01a1ea18-c9a2-aa93-e53e-ae527a67ba81",
    "location": "Tokyo",
-   "proxy_id": "01a25be0-40f5-64f2-95d6-acc396234ba4",
+   "proxy_id": "01a25be9-af4a-f9e4-8f15-72c0f5838361",
    "exit_ips": [
-    ""
+    "85.121.50.104"
    ],
-   "verdict": "reject: exit unstable/timeout"
+   "ip_api": {
+    "status": "success",
+    "country": "Japan",
+    "countryCode": "JP",
+    "city": "Chiyoda City",
+    "isp": "M247 Europe SRL",
+    "org": "Urban Network Solutions SRL",
+    "as": "AS9009 M247 Europe SRL",
+    "mobile": false,
+    "proxy": true,
+    "hosting": true
+   },
+   "exit_ip": "85.121.50.104",
+   "hard_ok": false,
+   "fully_verified": false,
+   "reasons": [
+    "hosting=true",
+    "proxy=true"
+   ],
+   "verdict": "reject: hosting=true; proxy=true",
+   "quick_reject": true,
+   "exit_provider_count": 1
   }
  ],
  "enumeration": {
@@ -38,11 +59,7 @@
     "providers": 3,
     "pages": 2
    },
-   "01a1c976-09ec-1d4e-9bcf-7402c2a0be50": {
-    "providers": 0,
-    "pages": 1
-   },
-   "018c9623-c920-03c6-2c87-d9cdaf49fb51": {
+   "019831c4-6001-6d41-42b9-293693cc1be0": {
     "providers": 0,
     "pages": 1
    },
@@ -50,11 +67,7 @@
     "providers": 0,
     "pages": 1
    },
-   "01a25a27-fca8-17f8-ce79-38613bdb84b8": {
-    "providers": 0,
-    "pages": 1
-   },
-   "019728fd-b355-edfc-d44e-ba93863f04f7": {
+   "01a1c976-09ec-1d4e-9bcf-7402c2a0be50": {
     "providers": 0,
     "pages": 1
    }
@@ -62,7 +75,7 @@
   "total": 3,
   "client_ids": [
    "01a1918d-d49e-fa73-6e83-295598caf2dd",
-   "01a19191-36b9-c070-3f90-5e2205a7b49a",
+   "01a191b9-7c99-77a5-fee8-7ccba09e0e02",
    "01a1ea18-c9a2-aa93-e53e-ae527a67ba81"
   ]
  },
@@ -72,7 +85,7 @@
   "qualified": 0,
   "previous": {
    "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
-   "exit_ip": "120.75.187.71",
+   "exit_ip": null,
    "ipinfo": {
     "vpn": true,
     "proxy": false,
@@ -93,7 +106,7 @@
  "restored_previous": false,
  "restore": {
   "client_id": "01a1fb9d-0e54-572a-3b98-3efeb5d54355",
-  "previous_exit_ip": "120.75.187.71",
+  "previous_exit_ip": null,
   "ipinfo": {
    "vpn": true,
    "proxy": false,
@@ -108,7 +121,7 @@
    "note": "parsed"
   },
   "ipinfo_level": 3,
-  "proxy_id": "01a25be1-4d95-f599-9726-36443128c71e",
+  "proxy_id": "01a25bea-1b8f-cbfa-0b1b-b92cc5254bdf",
   "restore_exit_ips": [
    "",
    "",
