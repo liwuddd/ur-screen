@@ -1,10 +1,10 @@
 {
  "country": "PH",
- "checked_at": "2026-12-08T18:44:27Z",
+ "checked_at": "2026-12-09T04:46:15Z",
  "exit_ips": [
-  "180.190.145.144",
-  "180.190.145.144",
-  "180.190.145.144"
+  "180.190.143.77",
+  "180.190.143.77",
+  "180.190.143.77"
  ],
  "ip_api": {
   "status": "success",
@@ -50,7 +50,7 @@
  },
  "ipinfo_level": 0,
  "status": "healthy",
- "exit_ip": "180.190.145.144",
+ "exit_ip": "180.190.143.77",
  "winner": {
   "client_id": "01a2088d-faac-d8ce-4e5a-1ca5eea8cc10",
   "location": "Cabanatuan City",
