@@ -1,31 +1,45 @@
 name: ur-monitor
+
+# v3.4 (2026-12-10): JP step replaced by US (account 2 now runs US strict
+# screening; UR_KEY_JP secret reused). Monitor re-verifies the bound exit
+# every 6 hours and re-screens on failure/new dirt/strict-criteria loss.
+# NOTE: reconstructed locally (repo original not in local files); diff
+# against the repo monitor.yml before upload and keep its structure,
+# applying only the JP -> US step change if it differs.
+
 on:
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch:
-permissions:
-  contents: write
+
 concurrency:
   group: ur-screen-repo
   cancel-in-progress: false
+
 jobs:
   monitor:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 90
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - name: Monitor PH
         env:
           UR_KEY: ${{ secrets.UR_KEY_PH }}
+          IPINFO_TOKEN: ${{ secrets.IPINFO_TOKEN }}
+          PROXYCHECK_KEY: ${{ secrets.PROXYCHECK_KEY }}
         run: python3 ur_actions.py monitor PH
-      - name: Monitor JP
+      - name: Monitor US
         env:
           UR_KEY: ${{ secrets.UR_KEY_JP }}
-        run: python3 ur_actions.py monitor JP
+          IPINFO_TOKEN: ${{ secrets.IPINFO_TOKEN }}
+          PROXYCHECK_KEY: ${{ secrets.PROXYCHECK_KEY }}
+        run: python3 ur_actions.py monitor US
       - name: Build Clash subscription
         env:
           UR_KEY_PH: ${{ secrets.UR_KEY_PH }}
-          UR_KEY_JP: ${{ secrets.UR_KEY_JP }}
+          UR_KEY_US: ${{ secrets.UR_KEY_JP }}
         run: python3 ur_actions.py clash
       - name: Push subscription to gist
         env:
@@ -34,17 +48,26 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os, urllib.request
-          content = open('ur-clash.yaml').read()
-          payload = json.dumps({'files': {'ur-clash.yaml': {'content': content}}}).encode()
-          req = urllib.request.Request('https://api.github.com/gists/' + os.environ['GIST_ID'], data=payload, method='PATCH', headers={'Authorization': 'Bearer ' + os.environ['GIST_TOKEN'], 'Content-Type': 'application/json'})
+          content = open("ur-clash.yaml").read()
+          body = json.dumps({"files": {"ur-clash.yaml": {"content": content}}}).encode()
+          req = urllib.request.Request(
+              "https://api.github.com/gists/" + os.environ["GIST_ID"],
+              data=body, method="PATCH",
+              headers={"Authorization": "Bearer " + os.environ["GIST_TOKEN"],
+                       "Accept": "application/vnd.github+json",
+                       "Content-Type": "application/json"})
           with urllib.request.urlopen(req, timeout=30) as r:
-              print('gist updated', r.status)
+              print("gist updated:", r.status)
           PY
       - name: Commit results
         run: |
-          git config user.name "ur-screen-bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add results-*.json ur-clash.yaml || true
-          git commit -m "monitor results" || echo "nothing to commit"
+          git config user.name "ur-screen"
+          git config user.email "ur-screen@users.noreply.github.com"
+          git add results-PH.json results-US.json ur-clash.yaml
+          if git diff --cached --quiet; then
+            echo "no changes to commit"
+            exit 0
+          fi
+          git commit -m "monitor results"
           git pull --rebase origin main
           git push

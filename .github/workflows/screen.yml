@@ -1,6 +1,6 @@
 name: ur-screen
 
-# v3.3 (2026-12-08): mode=probe enumerates providers only (no proxy create/delete, no gist push); publish commits probe-*.json. v3.1 (2026-12-08): PH and JP screen as parallel matrix jobs; a single
+# v3.4 (2026-12-10): US strict screening on account 2 (UR_KEY_JP secret reused for US; JP retired). country=US runs only the US matrix job; ALL stays PH,JP for compat and is not used for US. Screen timeout raised to 90 min for the deep US pool. Publish adds UR_KEY_US and commits results-US.json / probe-US.json. v3.3 (2026-12-08): mode=probe enumerates providers only (no proxy create/delete, no gist push); publish commits probe-*.json. v3.1 (2026-12-08): PH and JP screen as parallel matrix jobs; a single
 # publish job then builds the Clash subscription, pushes the Gist, and
 # commits results once. Screen jobs never push to the repo themselves
 # (they hand results over as artifacts), so the two countries cannot
@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       country:
-        description: "PH, JP or ALL"
+        description: "PH, JP, US or ALL (ALL = PH,JP; US runs alone on account 2)"
         required: true
         default: "ALL"
       mode:
@@ -34,13 +34,14 @@ jobs:
           case "${{ inputs.country }}" in
             PH) echo 'matrix=["PH"]' >> "$GITHUB_OUTPUT" ;;
             JP) echo 'matrix=["JP"]' >> "$GITHUB_OUTPUT" ;;
+            US) echo 'matrix=["US"]' >> "$GITHUB_OUTPUT" ;;
             *)  echo 'matrix=["PH","JP"]' >> "$GITHUB_OUTPUT" ;;
           esac
 
   screen:
     needs: setup
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -49,7 +50,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Screen ${{ matrix.cc }}
         env:
-          UR_KEY: ${{ matrix.cc == 'PH' && secrets.UR_KEY_PH || secrets.UR_KEY_JP }}
+          # US reuses account 2's secret (UR_KEY_JP); JP retired in v3.4.
+          UR_KEY: ${{ matrix.cc == 'PH' && secrets.UR_KEY_PH || (matrix.cc == 'US' && secrets.UR_KEY_JP || secrets.UR_KEY_JP) }}
           IPINFO_TOKEN: ${{ secrets.IPINFO_TOKEN }}
           PROXYCHECK_KEY: ${{ secrets.PROXYCHECK_KEY }}
         run: python3 ur_actions.py ${{ inputs.mode }} ${{ matrix.cc }}
@@ -83,6 +85,7 @@ jobs:
         env:
           UR_KEY_PH: ${{ secrets.UR_KEY_PH }}
           UR_KEY_JP: ${{ secrets.UR_KEY_JP }}
+          UR_KEY_US: ${{ secrets.UR_KEY_JP }}
         run: python3 ur_actions.py clash
       - name: Push subscription to gist
         if: ${{ inputs.mode == 'screen' }}
@@ -108,11 +111,10 @@ jobs:
           git config user.name "ur-screen"
           git config user.email "ur-screen@users.noreply.github.com"
           if [ "${{ inputs.mode }}" = "probe" ]; then
-            git add probe-PH.json 2>/dev/null || true
-            git add probe-JP.json 2>/dev/null || true
+            git add probe-PH.json probe-JP.json probe-US.json 2>/dev/null || true
             MSG="probe results"
           else
-            git add results-PH.json results-JP.json ur-clash.yaml
+            git add results-PH.json results-JP.json results-US.json ur-clash.yaml
             MSG="screen results"
           fi
           if git diff --cached --quiet; then
