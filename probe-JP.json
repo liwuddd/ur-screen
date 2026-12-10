@@ -1,37 +1,43 @@
 {
  "country": "JP",
- "checked_at": "2026-12-09T17:43:43Z",
+ "checked_at": "2026-12-10T01:07:50Z",
  "status": "new_providers",
  "enumerated": 3,
  "prior_known": 3,
  "new_client_ids": [
-  "01a191b9-7c99-77a5-fee8-7ccba09e0e02"
+  "01a19191-36b9-c070-3f90-5e2205a7b49a",
+  "01a1e957-9162-1835-27b9-3760b384e9cf"
  ],
  "gone_client_ids": [
-  "01a19191-36b9-c070-3f90-5e2205a7b49a"
+  "01a191b9-7c99-77a5-fee8-7ccba09e0e02",
+  "01a1ea18-c9a2-aa93-e53e-ae527a67ba81"
  ],
  "enumeration": {
   "mode": "per-location-paginated",
   "page_size": 200,
   "max_total": 200,
   "locations": {
-   "01a1c976-09ec-1d4e-9bcf-7402c2a0be50": {
+   "018c9623-c920-03c6-2c87-d9cdaf49fb51": {
     "providers": 1,
     "pages": 2
    },
-   "018c9623-c89b-0122-5875-190e62605802": {
-    "providers": 2,
+   "01972a0e-ae78-e925-4926-abeb6fea6f8c": {
+    "providers": 1,
+    "pages": 2
+   },
+   "01a18efa-7d56-8033-f672-5d47ec13ebd8": {
+    "providers": 1,
     "pages": 2
    },
    "018bab1d-602c-3952-cc71-7573a687fe34": {
     "providers": 0,
     "pages": 1
    },
-   "018c9623-c920-03c6-2c87-d9cdaf49fb51": {
+   "018c9623-c89b-0122-5875-190e62605802": {
     "providers": 0,
     "pages": 1
    },
-   "019831c4-6001-6d41-42b9-293693cc1be0": {
+   "01a25be0-1c7d-be83-a018-ba0ec429622f": {
     "providers": 0,
     "pages": 1
    }
@@ -39,8 +45,8 @@
   "total": 3,
   "client_ids": [
    "01a1918d-d49e-fa73-6e83-295598caf2dd",
-   "01a191b9-7c99-77a5-fee8-7ccba09e0e02",
-   "01a1ea18-c9a2-aa93-e53e-ae527a67ba81"
+   "01a19191-36b9-c070-3f90-5e2205a7b49a",
+   "01a1e957-9162-1835-27b9-3760b384e9cf"
   ]
  }
 }
