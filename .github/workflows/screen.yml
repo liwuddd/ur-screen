@@ -1,6 +1,6 @@
 name: ur-screen
 
-# v3.4 (2026-12-10): US strict screening on account 2 (UR_KEY_JP secret reused for US; JP retired). country=US runs only the US matrix job; ALL stays PH,JP for compat and is not used for US. Screen timeout raised to 90 min for the deep US pool. Publish adds UR_KEY_US and commits results-US.json / probe-US.json. v3.3 (2026-12-08): mode=probe enumerates providers only (no proxy create/delete, no gist push); publish commits probe-*.json. v3.1 (2026-12-08): PH and JP screen as parallel matrix jobs; a single
+# v3.5 (2026-12-11): US round-2 deep screen (dispersed multi-location sampling to 800, ip-api prescreen, wall-clock budget + per-batch checkpoint in ur_actions.py). Workflow fixes: artifact upload runs even when the screen step times out (if: always()) so checkpointed partial results survive; publish git add is per-file tolerant (a missing probe-PH.json previously failed the whole git add line and probe-US.json never committed). v3.4 (2026-12-10): US strict screening on account 2 (UR_KEY_JP secret reused for US; JP retired). country=US runs only the US matrix job; ALL stays PH,JP for compat and is not used for US. Screen timeout raised to 90 min for the deep US pool. Publish adds UR_KEY_US and commits results-US.json / probe-US.json. v3.3 (2026-12-08): mode=probe enumerates providers only (no proxy create/delete, no gist push); publish commits probe-*.json. v3.1 (2026-12-08): PH and JP screen as parallel matrix jobs; a single
 # publish job then builds the Clash subscription, pushes the Gist, and
 # commits results once. Screen jobs never push to the repo themselves
 # (they hand results over as artifacts), so the two countries cannot
@@ -56,6 +56,10 @@ jobs:
           PROXYCHECK_KEY: ${{ secrets.PROXYCHECK_KEY }}
         run: python3 ur_actions.py ${{ inputs.mode }} ${{ matrix.cc }}
       - uses: actions/upload-artifact@v4
+        # v3.5: upload even if the screen step timed out/failed; the
+        # script checkpoints results-<CC>.json after every batch, so
+        # a partial round still reaches publish instead of vanishing.
+        if: always()
         with:
           name: results-${{ matrix.cc }}
           path: |
@@ -110,11 +114,19 @@ jobs:
         run: |
           git config user.name "ur-screen"
           git config user.email "ur-screen@users.noreply.github.com"
+          # v3.5: per-file tolerant add. A single `git add a b c`
+          # fails wholesale when one pathspec is missing (e.g.
+          # probe-PH.json on a US-only probe), silently committing
+          # nothing; add each existing file individually instead.
           if [ "${{ inputs.mode }}" = "probe" ]; then
-            git add probe-PH.json probe-JP.json probe-US.json 2>/dev/null || true
+            for f in probe-PH.json probe-JP.json probe-US.json; do
+              [ -f "$f" ] && git add "$f"
+            done
             MSG="probe results"
           else
-            git add results-PH.json results-JP.json results-US.json ur-clash.yaml
+            for f in results-PH.json results-JP.json results-US.json ur-clash.yaml; do
+              [ -f "$f" ] && git add "$f"
+            done
             MSG="screen results"
           fi
           if git diff --cached --quiet; then

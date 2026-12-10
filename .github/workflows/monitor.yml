@@ -1,6 +1,8 @@
 name: ur-monitor
 
-# v3.4 (2026-12-10): JP step replaced by US (account 2 now runs US strict
+# v3.5 (2026-12-11): per-file tolerant git add in the commit step
+# (same fix as screen.yml). workflow_dispatch kept so the schedule
+# can be verified with a manual run. v3.4 (2026-12-10): JP step replaced by US (account 2 now runs US strict
 # screening; UR_KEY_JP secret reused). Monitor re-verifies the bound exit
 # every 6 hours and re-screens on failure/new dirt/strict-criteria loss.
 # NOTE: reconstructed locally (repo original not in local files); diff
@@ -63,7 +65,9 @@ jobs:
         run: |
           git config user.name "ur-screen"
           git config user.email "ur-screen@users.noreply.github.com"
-          git add results-PH.json results-US.json ur-clash.yaml
+          for f in results-PH.json results-US.json ur-clash.yaml; do
+            [ -f "$f" ] && git add "$f"
+          done
           if git diff --cached --quiet; then
             echo "no changes to commit"
             exit 0
