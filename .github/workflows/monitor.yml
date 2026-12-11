@@ -65,7 +65,7 @@ jobs:
         run: |
           git config user.name "ur-screen"
           git config user.email "ur-screen@users.noreply.github.com"
-          for f in results-PH.json results-US.json ur-clash.yaml; do
+          for f in results-PH.json results-US.json tested-US.json ur-clash.yaml; do
             [ -f "$f" ] && git add "$f"
           done
           if git diff --cached --quiet; then

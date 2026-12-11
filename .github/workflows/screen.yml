@@ -1,6 +1,6 @@
 name: ur-screen
 
-# v3.5 (2026-12-11): US round-2 deep screen (dispersed multi-location sampling to 800, ip-api prescreen, wall-clock budget + per-batch checkpoint in ur_actions.py). Workflow fixes: artifact upload runs even when the screen step times out (if: always()) so checkpointed partial results survive; publish git add is per-file tolerant (a missing probe-PH.json previously failed the whole git add line and probe-US.json never committed). v3.4 (2026-12-10): US strict screening on account 2 (UR_KEY_JP secret reused for US; JP retired). country=US runs only the US matrix job; ALL stays PH,JP for compat and is not used for US. Screen timeout raised to 90 min for the deep US pool. Publish adds UR_KEY_US and commits results-US.json / probe-US.json. v3.3 (2026-12-08): mode=probe enumerates providers only (no proxy create/delete, no gist push); publish commits probe-*.json. v3.1 (2026-12-08): PH and JP screen as parallel matrix jobs; a single
+# v3.7 (2026-12-11): bind mode (mode=bind, country=US, client_id input) tests+binds one named provider directly and falls back to screen inside the script; tested-<CC>.json artifact/commit added so the tested-provider memory persists across runs. v3.5 (2026-12-11): US round-2 deep screen (dispersed multi-location sampling to 800, ip-api prescreen, wall-clock budget + per-batch checkpoint in ur_actions.py). Workflow fixes: artifact upload runs even when the screen step times out (if: always()) so checkpointed partial results survive; publish git add is per-file tolerant (a missing probe-PH.json previously failed the whole git add line and probe-US.json never committed). v3.4 (2026-12-10): US strict screening on account 2 (UR_KEY_JP secret reused for US; JP retired). country=US runs only the US matrix job; ALL stays PH,JP for compat and is not used for US. Screen timeout raised to 90 min for the deep US pool. Publish adds UR_KEY_US and commits results-US.json / probe-US.json. v3.3 (2026-12-08): mode=probe enumerates providers only (no proxy create/delete, no gist push); publish commits probe-*.json. v3.1 (2026-12-08): PH and JP screen as parallel matrix jobs; a single
 # publish job then builds the Clash subscription, pushes the Gist, and
 # commits results once. Screen jobs never push to the repo themselves
 # (they hand results over as artifacts), so the two countries cannot
@@ -15,9 +15,13 @@ on:
         required: true
         default: "ALL"
       mode:
-        description: "screen or probe (probe only enumerates providers; it creates and deletes no proxies)"
+        description: "screen, probe or bind (probe only enumerates; bind tests+binds the client_id provider, falling back to screen)"
         required: true
         default: "screen"
+      client_id:
+        description: "bind mode only: provider client_id to bind (or auto)"
+        required: false
+        default: "auto"
 
 concurrency:
   group: ur-screen-repo
@@ -54,7 +58,12 @@ jobs:
           UR_KEY: ${{ matrix.cc == 'PH' && secrets.UR_KEY_PH || (matrix.cc == 'US' && secrets.UR_KEY_JP || secrets.UR_KEY_JP) }}
           IPINFO_TOKEN: ${{ secrets.IPINFO_TOKEN }}
           PROXYCHECK_KEY: ${{ secrets.PROXYCHECK_KEY }}
-        run: python3 ur_actions.py ${{ inputs.mode }} ${{ matrix.cc }}
+        run: |
+          if [ "${{ inputs.mode }}" = "bind" ]; then
+            python3 ur_actions.py bind ${{ matrix.cc }} "${{ inputs.client_id }}"
+          else
+            python3 ur_actions.py ${{ inputs.mode }} ${{ matrix.cc }}
+          fi
       - uses: actions/upload-artifact@v4
         # v3.5: upload even if the screen step timed out/failed; the
         # script checkpoints results-<CC>.json after every batch, so
@@ -65,6 +74,7 @@ jobs:
           path: |
             results-${{ matrix.cc }}.json
             probe-${{ matrix.cc }}.json
+            tested-${{ matrix.cc }}.json
           if-no-files-found: warn
 
   publish:
@@ -85,14 +95,14 @@ jobs:
           pattern: results-*
           merge-multiple: true
       - name: Build Clash subscription
-        if: ${{ inputs.mode == 'screen' }}
+        if: ${{ inputs.mode != 'probe' }}
         env:
           UR_KEY_PH: ${{ secrets.UR_KEY_PH }}
           UR_KEY_JP: ${{ secrets.UR_KEY_JP }}
           UR_KEY_US: ${{ secrets.UR_KEY_JP }}
         run: python3 ur_actions.py clash
       - name: Push subscription to gist
-        if: ${{ inputs.mode == 'screen' }}
+        if: ${{ inputs.mode != 'probe' }}
         env:
           GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
           GIST_ID: ${{ secrets.GIST_ID }}
@@ -124,7 +134,7 @@ jobs:
             done
             MSG="probe results"
           else
-            for f in results-PH.json results-JP.json results-US.json ur-clash.yaml; do
+            for f in results-PH.json results-JP.json results-US.json tested-US.json ur-clash.yaml; do
               [ -f "$f" ] && git add "$f"
             done
             MSG="screen results"
