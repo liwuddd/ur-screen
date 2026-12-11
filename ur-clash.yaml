@@ -6,8 +6,8 @@ proxies:
     tls: true
   - name: "UR-US"
     type: http
-    server: 06H6BBBSLSFJASLMB8ENM99P9P0SEUF758K4V9B8EF0713E1SP5FNUU034.by-us-fmt-5-edge-1.bringyour.com
-    port: 7149
+    server: 06H6BTV3JRBD0MBT31N1ECS4GBNU6A6SP4V1HLI8MS72QCVBMPTMALVG6O.by-us-fmt-5-edge-0.bringyour.com
+    port: 7167
     tls: true
 
 proxy-groups:
