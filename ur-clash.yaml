@@ -4,12 +4,18 @@ proxies:
     server: 06H589EPLGSHBN0UHPL3RORO0ERNBMOS5LBSORVL0UU8RQ0OC7IK48CLSO.by-us-fmt-5-edge-1.bringyour.com
     port: 7155
     tls: true
+  - name: "UR-US"
+    type: http
+    server: 06H661A7LITCFG4SQ7JQSLF14NJJD73HMB380DCCOM9OTSVMPTL90BLKD8.by-us-fmt-5-edge-3.bringyour.com
+    port: 7167
+    tls: true
 
 proxy-groups:
   - name: "UR-住宅"
     type: select
     proxies:
       - "UR-PH"
+      - "UR-US"
 
 rules:
   - MATCH,UR-住宅
