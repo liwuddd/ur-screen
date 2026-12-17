@@ -1,79 +1,465 @@
 {
  "country": "PH",
- "checked_at": "2026-12-17T13:24:49Z",
- "exit_ips": [
-  "180.190.146.71",
-  "180.190.146.71",
-  "180.190.146.71"
- ],
- "ip_api": {
-  "status": "success",
-  "country": "Philippines",
-  "countryCode": "PH",
-  "city": "Cabanatuan City",
-  "isp": "Globe Telecom",
-  "org": "",
-  "as": "AS132199 Globe Telecom Inc.",
-  "reverse": "",
-  "mobile": false,
-  "proxy": false,
-  "hosting": false
- },
- "scamalytics": {
-  "fraud": 4,
-  "flags": {
-   "residential_proxy": null,
-   "vpn": null,
-   "tor": false,
-   "datacenter": false
+ "checked_at": "2026-12-17T22:18:41Z",
+ "providers_tested": 13,
+ "providers_enumerated": 13,
+ "tested_skipped": 0,
+ "tested_total": 13,
+ "early_stopped": false,
+ "time_budget_stopped": false,
+ "elapsed_s": 267.2,
+ "candidates": [
+  {
+   "client_id": "01a1f9e9-4cb9-9d56-f4f7-ed1b1f656e4a",
+   "location": "San Antonio",
+   "proxy_id": "01a28611-fc0c-3fce-f638-b223abcffb18",
+   "exit_ips": [
+    ""
+   ],
+   "verdict": "reject: exit unstable/timeout"
   },
-  "note": "parsed"
+  {
+   "client_id": "01a1ef36-8e85-a2d2-0b34-9449ffd67b98",
+   "location": "Paco",
+   "verdict": "reject: {'client_limit_exceeded': True, 'upgrade_required': True, 'message': \"Your plan's limit of 1 active proxy is reached. Remove proxies you no longer use at https:"
+  },
+  {
+   "client_id": "01a2024d-0692-b7a7-5e94-c2de55cb7ce7",
+   "location": "City of Muntinlupa",
+   "verdict": "reject: {'client_limit_exceeded': True, 'upgrade_required': True, 'message': \"Your plan's limit of 1 active proxy is reached. Remove proxies you no longer use at https:"
+  },
+  {
+   "client_id": "01a19b21-6b44-a008-3870-5f1ad3591913",
+   "location": "Paranaque City",
+   "proxy_id": "01a28613-2dbb-acce-1667-00fc2b4c50b4",
+   "exit_ips": [
+    ""
+   ],
+   "verdict": "reject: exit unstable/timeout"
+  },
+  {
+   "client_id": "01a2762a-ad5d-e9f5-6f18-820ca2f6c473",
+   "location": "Angono",
+   "proxy_id": "01a28614-f56c-7f17-10d4-2d059f1176b3",
+   "exit_ips": [
+    "150.228.157.105"
+   ],
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Space Exploration Technologies Corporation",
+    "org": "SpaceX Starlink",
+    "as": "AS14593 Space Exploration Technologies Corporation",
+    "reverse": "customer.mnlaphl1.isp.starlink.com",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "exit_ip": "150.228.157.105",
+   "hard_ok": false,
+   "fully_verified": false,
+   "reasons": [
+    "datacenter-ish ISP: Space Exploration Technologies Corporation SpaceX Starlink A",
+    "excluded ASN AS14593"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Space Exploration Technologies Corporation SpaceX Starlink A; excluded ASN AS14593",
+   "quick_reject": true,
+   "exit_provider_count": 2
+  },
+  {
+   "client_id": "01a1ef36-c16b-2f9a-b748-5a29c24d0b45",
+   "location": "Santa Cruz",
+   "proxy_id": "01a28614-8fde-e349-f9a9-ea04ee5e58d8",
+   "exit_ips": [
+    "195.86.134.2"
+   ],
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "reverse": "",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "exit_ip": "195.86.134.2",
+   "hard_ok": false,
+   "fully_verified": false,
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "quick_reject": true,
+   "exit_provider_count": 5
+  },
+  {
+   "client_id": "01a1ef36-eb6d-5d2d-f0e4-fe28f2f52498",
+   "location": "Manila",
+   "proxy_id": "01a28614-5d15-b83e-a67a-1bee46bc3c1a",
+   "exit_ips": [
+    "195.86.134.2"
+   ],
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "reverse": "",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "exit_ip": "195.86.134.2",
+   "hard_ok": false,
+   "fully_verified": false,
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "quick_reject": true,
+   "exit_provider_count": 5
+  },
+  {
+   "client_id": "01a24db9-1e5f-f9d5-ed42-678b25bf7d3f",
+   "location": "Santa Lucia",
+   "proxy_id": "01a28614-c2d7-972c-72c3-7b0c0a0c8b24",
+   "exit_ips": [
+    "119.94.98.29",
+    "119.94.98.29",
+    "119.94.98.29"
+   ],
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Santa Maria",
+    "isp": "Philippine Long Distance Telephone Co.",
+    "org": "Philippine Long Distance Telephone Company",
+    "as": "AS9299 Philippine Long Distance Telephone Company",
+    "reverse": "119.94.98.29.static.pldt.net",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "exit_ip": "119.94.98.29",
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 4,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    3,
+    23,
+    1,
+    0,
+    1,
+    0,
+    0,
+    4,
+    50,
+    50,
+    2,
+    1,
+    0,
+    0
+   ],
+   "reasons": [],
+   "verdict": "candidate",
+   "exit_provider_count": 2,
+   "proxycheck": {
+    "verdict": "no",
+    "type": "Residential",
+    "risk": 0,
+    "provider": "Philippine Long Distance Telephone Co.",
+    "note": "parsed"
+   },
+   "ipinfo": {
+    "vpn": true,
+    "proxy": false,
+    "tor": false,
+    "relay": false,
+    "hosting": false,
+    "service": "URnetwork",
+    "is_anonymous": true,
+    "first_seen": "2026-11-24",
+    "last_seen": "2026-12-16",
+    "verified": true,
+    "note": "parsed"
+   },
+   "ipinfo_level": 3
+  },
+  {
+   "client_id": "01a1ef37-4168-99fb-ba1a-4f6d0d6f19a9",
+   "location": "Paco",
+   "proxy_id": "01a28615-2830-942d-5d40-1c7d1f486c0b",
+   "exit_ips": [
+    "195.86.134.2"
+   ],
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "reverse": "",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "exit_ip": "195.86.134.2",
+   "hard_ok": false,
+   "fully_verified": false,
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "quick_reject": true,
+   "exit_provider_count": 5
+  },
+  {
+   "client_id": "01a24d9b-5e95-8e7b-8d9f-5be16be6caa2",
+   "location": "Santa Lucia",
+   "proxy_id": "01a28615-5af9-6eed-78bf-9fd33fc6f89c",
+   "exit_ips": [
+    "119.94.98.29",
+    "119.94.98.29",
+    "119.94.98.29"
+   ],
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Santa Maria",
+    "isp": "Philippine Long Distance Telephone Co.",
+    "org": "Philippine Long Distance Telephone Company",
+    "as": "AS9299 Philippine Long Distance Telephone Company",
+    "reverse": "119.94.98.29.static.pldt.net",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "exit_ip": "119.94.98.29",
+   "ping0": {
+    "risk": null,
+    "shared": null,
+    "note": "unparsed: query failed or blocked, needs manual check"
+   },
+   "scamalytics": {
+    "fraud": 4,
+    "flags": {
+     "residential_proxy": null,
+     "vpn": null,
+     "tor": false,
+     "datacenter": false
+    },
+    "note": "parsed"
+   },
+   "hard_ok": true,
+   "fully_verified": false,
+   "rank": [
+    3,
+    23,
+    1,
+    0,
+    1,
+    0,
+    0,
+    4,
+    50,
+    50,
+    2,
+    1,
+    0,
+    0
+   ],
+   "reasons": [],
+   "verdict": "candidate",
+   "exit_provider_count": 2,
+   "proxycheck": {
+    "verdict": "no",
+    "type": "Residential",
+    "risk": 0,
+    "provider": "Philippine Long Distance Telephone Co.",
+    "note": "parsed"
+   },
+   "ipinfo": {
+    "vpn": true,
+    "proxy": false,
+    "tor": false,
+    "relay": false,
+    "hosting": false,
+    "service": "URnetwork",
+    "is_anonymous": true,
+    "first_seen": "2026-11-24",
+    "last_seen": "2026-12-16",
+    "verified": true,
+    "note": "parsed"
+   },
+   "ipinfo_level": 3
+  },
+  {
+   "client_id": "01a27638-7f45-b12b-144b-f539d5a08940",
+   "location": "Angono",
+   "proxy_id": "01a28615-8dc0-50ee-e132-d5fe81acefa0",
+   "exit_ips": [
+    "150.228.157.105"
+   ],
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Space Exploration Technologies Corporation",
+    "org": "SpaceX Starlink",
+    "as": "AS14593 Space Exploration Technologies Corporation",
+    "reverse": "customer.mnlaphl1.isp.starlink.com",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "exit_ip": "150.228.157.105",
+   "hard_ok": false,
+   "fully_verified": false,
+   "reasons": [
+    "datacenter-ish ISP: Space Exploration Technologies Corporation SpaceX Starlink A",
+    "excluded ASN AS14593"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Space Exploration Technologies Corporation SpaceX Starlink A; excluded ASN AS14593",
+   "quick_reject": true,
+   "exit_provider_count": 2
+  },
+  {
+   "client_id": "01a1ef36-b6c4-1837-9815-0bcb71edb53c",
+   "location": "Paco",
+   "proxy_id": "01a28615-c0d1-6b6f-3d7c-3ff1ebbeddb7",
+   "exit_ips": [
+    "195.86.134.2"
+   ],
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "reverse": "",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "exit_ip": "195.86.134.2",
+   "hard_ok": false,
+   "fully_verified": false,
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "quick_reject": true,
+   "exit_provider_count": 5
+  },
+  {
+   "client_id": "01a1ef37-9758-bde5-0e8d-d0935a8448e0",
+   "location": "Paco",
+   "proxy_id": "01a28615-f350-4815-9410-863865126eed",
+   "exit_ips": [
+    "195.86.134.2"
+   ],
+   "ip_api": {
+    "status": "success",
+    "country": "Philippines",
+    "countryCode": "PH",
+    "city": "Manila",
+    "isp": "Octopus Web Solution Inc",
+    "org": "Octopus Web Solution Inc",
+    "as": "AS984 OCTOPUS WEB SOLUTION INC",
+    "reverse": "",
+    "mobile": false,
+    "proxy": false,
+    "hosting": false
+   },
+   "exit_ip": "195.86.134.2",
+   "hard_ok": false,
+   "fully_verified": false,
+   "reasons": [
+    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
+    "excluded ASN AS984"
+   ],
+   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
+   "quick_reject": true,
+   "exit_provider_count": 5
+  }
+ ],
+ "enumeration": {
+  "mode": "combined-specs",
+  "total": 13,
+  "client_ids": [
+   "01a19b21-6b44-a008-3870-5f1ad3591913",
+   "01a1ef36-8e85-a2d2-0b34-9449ffd67b98",
+   "01a1ef36-b6c4-1837-9815-0bcb71edb53c",
+   "01a1ef36-c16b-2f9a-b748-5a29c24d0b45",
+   "01a1ef36-eb6d-5d2d-f0e4-fe28f2f52498",
+   "01a1ef37-4168-99fb-ba1a-4f6d0d6f19a9",
+   "01a1ef37-9758-bde5-0e8d-d0935a8448e0",
+   "01a1f9e9-4cb9-9d56-f4f7-ed1b1f656e4a",
+   "01a2024d-0692-b7a7-5e94-c2de55cb7ce7",
+   "01a24d9b-5e95-8e7b-8d9f-5be16be6caa2",
+   "01a24db9-1e5f-f9d5-ed42-678b25bf7d3f",
+   "01a2762a-ad5d-e9f5-6f18-820ca2f6c473",
+   "01a27638-7f45-b12b-144b-f539d5a08940"
+  ]
  },
- "proxycheck": {
-  "verdict": "no",
-  "type": "Wireless",
-  "risk": 0,
-  "provider": "Globe Telecom Inc.",
-  "note": "parsed"
- },
- "ipinfo": {
-  "vpn": false,
-  "proxy": false,
-  "tor": false,
-  "relay": false,
-  "hosting": false,
-  "service": null,
-  "is_anonymous": false,
-  "first_seen": null,
-  "last_seen": null,
-  "verified": true,
-  "note": "parsed"
- },
- "ipinfo_level": 0,
- "status": "healthy",
- "exit_ip": "180.190.146.71",
+ "status": "bound_unverified_scores",
  "winner": {
-  "client_id": "01a2088d-faac-d8ce-4e5a-1ca5eea8cc10",
-  "location": "Cabanatuan City",
-  "proxy_id": "01a25425-d9ac-3915-dc1e-8e6a3de37803",
+  "client_id": "01a24db9-1e5f-f9d5-ed42-678b25bf7d3f",
+  "location": "Santa Lucia",
+  "proxy_id": "01a28616-2618-9ea7-60d8-9029fded4910",
   "exit_ips": [
-   "180.190.145.144",
-   "180.190.145.144",
-   "180.190.145.144"
+   "119.94.98.29",
+   "119.94.98.29",
+   "119.94.98.29"
   ],
   "ip_api": {
    "status": "success",
    "country": "Philippines",
    "countryCode": "PH",
-   "city": "Cabanatuan City",
-   "isp": "Globe Telecom",
-   "org": "",
-   "as": "AS132199 Globe Telecom Inc.",
+   "city": "Santa Maria",
+   "isp": "Philippine Long Distance Telephone Co.",
+   "org": "Philippine Long Distance Telephone Company",
+   "as": "AS9299 Philippine Long Distance Telephone Company",
+   "reverse": "119.94.98.29.static.pldt.net",
    "mobile": false,
    "proxy": false,
    "hosting": false
   },
-  "exit_ip": "180.190.145.144",
+  "exit_ip": "119.94.98.29",
   "ping0": {
    "risk": null,
    "shared": null,
@@ -92,1160 +478,64 @@
   "hard_ok": true,
   "fully_verified": false,
   "rank": [
-   0,
-   0,
-   0,
-   0,
+   3,
+   23,
+   3,
+   23,
    1,
    0,
    1,
    0,
    0,
    4,
+   2,
    1,
    0,
    0
   ],
   "reasons": [],
   "verdict": "candidate",
-  "exit_provider_count": 1,
+  "exit_provider_count": 2,
   "proxycheck": {
    "verdict": "no",
-   "type": "Wireless",
+   "type": "Residential",
    "risk": 0,
-   "provider": "Globe Telecom Inc.",
+   "provider": "Philippine Long Distance Telephone Co.",
    "note": "parsed"
   },
   "ipinfo": {
-   "vpn": false,
+   "vpn": true,
    "proxy": false,
    "tor": false,
    "relay": false,
    "hosting": false,
-   "service": null,
-   "is_anonymous": false,
-   "first_seen": null,
-   "last_seen": null,
+   "service": "URnetwork",
+   "is_anonymous": true,
+   "first_seen": "2026-11-24",
+   "last_seen": "2026-12-16",
    "verified": true,
    "note": "parsed"
   },
-  "ipinfo_level": 0,
+  "ipinfo_level": 3,
   "retest_immediate": [
-   "180.190.145.144",
-   "180.190.145.144",
-   "180.190.145.144"
+   "119.94.98.29",
+   "119.94.98.29",
+   "119.94.98.29"
   ],
   "retest_wait_s": 180,
   "retest_3min": [
-   "180.190.145.144",
-   "180.190.145.144",
-   "180.190.145.144"
+   "119.94.98.29",
+   "119.94.98.29",
+   "119.94.98.29"
   ],
   "retest_10min": [
-   "180.190.145.144",
-   "180.190.145.144",
-   "180.190.145.144"
+   "119.94.98.29",
+   "119.94.98.29",
+   "119.94.98.29"
   ],
   "speed": {
-   "result": "200 1000000 1.651109",
-   "wall_s": 1.66
+   "result": "000 0 22.824852",
+   "wall_s": 22.83
   }
- },
- "candidates": [
-  {
-   "client_id": "01a1f9fa-d214-1768-8290-ff21de4aa740",
-   "location": "Concepcion",
-   "proxy_id": "01a25421-7c95-5fbb-e91f-f10588428090",
-   "exit_ips": [
-    "49.151.209.1",
-    "49.151.209.1",
-    "49.151.209.1"
-   ],
-   "ip_api": {
-    "status": "success",
-    "country": "Philippines",
-    "countryCode": "PH",
-    "city": "Concepcion",
-    "isp": "Philippine Long Distance Telephone Co.",
-    "org": "Philippine Long Distance Telephone Company",
-    "as": "AS9299 Philippine Long Distance Telephone Company",
-    "mobile": false,
-    "proxy": false,
-    "hosting": false
-   },
-   "exit_ip": "49.151.209.1",
-   "ping0": {
-    "risk": null,
-    "shared": null,
-    "note": "unparsed: query failed or blocked, needs manual check"
-   },
-   "scamalytics": {
-    "fraud": 4,
-    "flags": {
-     "residential_proxy": null,
-     "vpn": null,
-     "tor": false,
-     "datacenter": false
-    },
-    "note": "parsed"
-   },
-   "hard_ok": true,
-   "fully_verified": false,
-   "rank": [
-    3,
-    91,
-    1,
-    0,
-    1,
-    0,
-    0,
-    4,
-    50,
-    50,
-    2,
-    0,
-    0
-   ],
-   "reasons": [],
-   "verdict": "candidate",
-   "exit_provider_count": 2,
-   "proxycheck": {
-    "verdict": "no",
-    "type": "Residential",
-    "risk": 0,
-    "provider": "Philippine Long Distance Telephone Co.",
-    "note": "parsed"
-   },
-   "ipinfo": {
-    "vpn": true,
-    "proxy": false,
-    "tor": false,
-    "relay": false,
-    "hosting": false,
-    "service": "Mysterium",
-    "is_anonymous": true,
-    "first_seen": "2026-09-08",
-    "last_seen": "2026-12-06",
-    "verified": true,
-    "note": "parsed"
-   },
-   "ipinfo_level": 3
-  },
-  {
-   "client_id": "01a19b21-6b44-a008-3870-5f1ad3591913",
-   "location": "Makati City",
-   "proxy_id": "01a25422-7a68-0f5d-3c14-e988c4777905",
-   "exit_ips": [
-    "112.208.187.65",
-    "112.208.187.65",
-    "112.208.187.65"
-   ],
-   "ip_api": {
-    "status": "success",
-    "country": "Philippines",
-    "countryCode": "PH",
-    "city": "Makati City",
-    "isp": "Philippine Long Distance Telephone Co.",
-    "org": "Philippine Long Distance Telephone Company",
-    "as": "AS9299 Philippine Long Distance Telephone Company",
-    "mobile": false,
-    "proxy": false,
-    "hosting": false
-   },
-   "exit_ip": "112.208.187.65",
-   "ping0": {
-    "risk": null,
-    "shared": null,
-    "note": "unparsed: query failed or blocked, needs manual check"
-   },
-   "scamalytics": {
-    "fraud": 4,
-    "flags": {
-     "residential_proxy": null,
-     "vpn": null,
-     "tor": false,
-     "datacenter": false
-    },
-    "note": "parsed"
-   },
-   "hard_ok": true,
-   "fully_verified": false,
-   "rank": [
-    3,
-    6,
-    1,
-    0,
-    1,
-    0,
-    0,
-    4,
-    50,
-    50,
-    1,
-    0,
-    0
-   ],
-   "reasons": [],
-   "verdict": "candidate",
-   "exit_provider_count": 1,
-   "proxycheck": {
-    "verdict": "no",
-    "type": "Residential",
-    "risk": 0,
-    "provider": "Philippine Long Distance Telephone Co.",
-    "note": "parsed"
-   },
-   "ipinfo": {
-    "vpn": true,
-    "proxy": false,
-    "tor": false,
-    "relay": false,
-    "hosting": false,
-    "service": "URnetwork",
-    "is_anonymous": true,
-    "first_seen": "2026-12-02",
-    "last_seen": "2026-12-02",
-    "verified": true,
-    "note": "parsed"
-   },
-   "ipinfo_level": 3
-  },
-  {
-   "client_id": "01a2088d-faac-d8ce-4e5a-1ca5eea8cc10",
-   "location": "Cabanatuan City",
-   "proxy_id": "01a25421-e20c-ef33-f3f2-4523396794c1",
-   "exit_ips": [
-    "180.190.145.144",
-    "180.190.145.144",
-    "180.190.145.144"
-   ],
-   "ip_api": {
-    "status": "success",
-    "country": "Philippines",
-    "countryCode": "PH",
-    "city": "Cabanatuan City",
-    "isp": "Globe Telecom",
-    "org": "",
-    "as": "AS132199 Globe Telecom Inc.",
-    "mobile": false,
-    "proxy": false,
-    "hosting": false
-   },
-   "exit_ip": "180.190.145.144",
-   "ping0": {
-    "risk": null,
-    "shared": null,
-    "note": "unparsed: query failed or blocked, needs manual check"
-   },
-   "scamalytics": {
-    "fraud": 4,
-    "flags": {
-     "residential_proxy": null,
-     "vpn": null,
-     "tor": false,
-     "datacenter": false
-    },
-    "note": "parsed"
-   },
-   "hard_ok": true,
-   "fully_verified": false,
-   "rank": [
-    0,
-    0,
-    1,
-    0,
-    1,
-    0,
-    0,
-    4,
-    50,
-    50,
-    1,
-    0,
-    0
-   ],
-   "reasons": [],
-   "verdict": "candidate",
-   "exit_provider_count": 1,
-   "proxycheck": {
-    "verdict": "no",
-    "type": "Wireless",
-    "risk": 0,
-    "provider": "Globe Telecom Inc.",
-    "note": "parsed"
-   },
-   "ipinfo": {
-    "vpn": false,
-    "proxy": false,
-    "tor": false,
-    "relay": false,
-    "hosting": false,
-    "service": null,
-    "is_anonymous": false,
-    "first_seen": null,
-    "last_seen": null,
-    "verified": true,
-    "note": "parsed"
-   },
-   "ipinfo_level": 0
-  },
-  {
-   "client_id": "01a2024d-f4ea-e4db-0255-ac071df74f47",
-   "location": "Calamba",
-   "proxy_id": "01a25422-14d1-8126-00d2-ca5e97307fad",
-   "exit_ips": [
-    "136.158.78.248",
-    "136.158.78.248",
-    "136.158.78.248"
-   ],
-   "ip_api": {
-    "status": "success",
-    "country": "Philippines",
-    "countryCode": "PH",
-    "city": "Calamba",
-    "isp": "ComClark Network & Technology Corp",
-    "org": "Convergeict",
-    "as": "AS17639 Converge ICT Solutions Inc.",
-    "mobile": false,
-    "proxy": false,
-    "hosting": false
-   },
-   "exit_ip": "136.158.78.248",
-   "ping0": {
-    "risk": null,
-    "shared": null,
-    "note": "unparsed: query failed or blocked, needs manual check"
-   },
-   "scamalytics": {
-    "fraud": 7,
-    "flags": {
-     "residential_proxy": null,
-     "vpn": null,
-     "tor": false,
-     "datacenter": false
-    },
-    "note": "parsed"
-   },
-   "hard_ok": true,
-   "fully_verified": false,
-   "rank": [
-    3,
-    20,
-    1,
-    0,
-    1,
-    0,
-    0,
-    7,
-    50,
-    50,
-    1,
-    1,
-    0
-   ],
-   "reasons": [],
-   "verdict": "candidate",
-   "exit_provider_count": 1,
-   "proxycheck": {
-    "verdict": "no",
-    "type": "Business",
-    "risk": 0,
-    "provider": "ComClark Network & Technology Corp",
-    "note": "parsed"
-   },
-   "ipinfo": {
-    "vpn": true,
-    "proxy": false,
-    "tor": false,
-    "relay": false,
-    "hosting": false,
-    "service": "Mysterium",
-    "is_anonymous": true,
-    "first_seen": "2026-11-18",
-    "last_seen": "2026-12-01",
-    "verified": true,
-    "note": "parsed"
-   },
-   "ipinfo_level": 3
-  },
-  {
-   "client_id": "01a1fa0f-0bc1-2dc1-082e-9ecd4ee4ea0a",
-   "location": "Concepcion",
-   "proxy_id": "01a25422-479a-9613-4b1e-f089869d0cca",
-   "exit_ips": [
-    "49.151.209.1",
-    "49.151.209.1",
-    "49.151.209.1"
-   ],
-   "ip_api": {
-    "status": "success",
-    "country": "Philippines",
-    "countryCode": "PH",
-    "city": "Concepcion",
-    "isp": "Philippine Long Distance Telephone Co.",
-    "org": "Philippine Long Distance Telephone Company",
-    "as": "AS9299 Philippine Long Distance Telephone Company",
-    "mobile": false,
-    "proxy": false,
-    "hosting": false
-   },
-   "exit_ip": "49.151.209.1",
-   "ping0": {
-    "risk": null,
-    "shared": null,
-    "note": "unparsed: query failed or blocked, needs manual check"
-   },
-   "scamalytics": {
-    "fraud": 4,
-    "flags": {
-     "residential_proxy": null,
-     "vpn": null,
-     "tor": false,
-     "datacenter": false
-    },
-    "note": "parsed"
-   },
-   "hard_ok": true,
-   "fully_verified": false,
-   "rank": [
-    3,
-    91,
-    1,
-    0,
-    1,
-    0,
-    0,
-    4,
-    50,
-    50,
-    2,
-    0,
-    0
-   ],
-   "reasons": [],
-   "verdict": "candidate",
-   "exit_provider_count": 2,
-   "proxycheck": {
-    "verdict": "no",
-    "type": "Residential",
-    "risk": 0,
-    "provider": "Philippine Long Distance Telephone Co.",
-    "note": "parsed"
-   },
-   "ipinfo": {
-    "vpn": true,
-    "proxy": false,
-    "tor": false,
-    "relay": false,
-    "hosting": false,
-    "service": "Mysterium",
-    "is_anonymous": true,
-    "first_seen": "2026-09-08",
-    "last_seen": "2026-12-06",
-    "verified": true,
-    "note": "parsed"
-   },
-   "ipinfo_level": 3
-  },
-  {
-   "client_id": "01a2184f-3245-05c9-d5dd-e35853108a65",
-   "location": "Inabanga",
-   "proxy_id": "01a25422-ad2e-0d0b-e1fa-8b967a2ae375",
-   "exit_ips": [
-    "119.93.136.53",
-    "119.93.136.53",
-    "119.93.136.53"
-   ],
-   "ip_api": {
-    "status": "success",
-    "country": "Philippines",
-    "countryCode": "PH",
-    "city": "Makati City",
-    "isp": "Philippine Long Distance Telephone Co.",
-    "org": "Philippine Long Distance Telephone Company",
-    "as": "AS9299 Philippine Long Distance Telephone Company",
-    "mobile": false,
-    "proxy": false,
-    "hosting": false
-   },
-   "exit_ip": "119.93.136.53",
-   "ping0": {
-    "risk": null,
-    "shared": null,
-    "note": "unparsed: query failed or blocked, needs manual check"
-   },
-   "scamalytics": {
-    "fraud": 4,
-    "flags": {
-     "residential_proxy": null,
-     "vpn": null,
-     "tor": false,
-     "datacenter": false
-    },
-    "note": "parsed"
-   },
-   "hard_ok": true,
-   "fully_verified": false,
-   "rank": [
-    3,
-    85,
-    1,
-    0,
-    1,
-    0,
-    0,
-    4,
-    50,
-    50,
-    2,
-    0,
-    0
-   ],
-   "reasons": [],
-   "verdict": "candidate",
-   "exit_provider_count": 2,
-   "proxycheck": {
-    "verdict": "no",
-    "type": "Residential",
-    "risk": 0,
-    "provider": "Philippine Long Distance Telephone Co.",
-    "note": "parsed"
-   },
-   "ipinfo": {
-    "vpn": true,
-    "proxy": false,
-    "tor": false,
-    "relay": false,
-    "hosting": false,
-    "service": "Mysterium",
-    "is_anonymous": true,
-    "first_seen": "2026-09-14",
-    "last_seen": "2026-12-02",
-    "verified": true,
-    "note": "parsed"
-   },
-   "ipinfo_level": 3
-  },
-  {
-   "client_id": "01a2024d-0692-b7a7-5e94-c2de55cb7ce7",
-   "location": "Tunasan",
-   "proxy_id": "01a25422-dff5-dffe-b3c9-b92d27b4ca99",
-   "exit_ips": [
-    "180.191.72.117",
-    "180.191.72.117",
-    "180.191.72.117"
-   ],
-   "ip_api": {
-    "status": "success",
-    "country": "Philippines",
-    "countryCode": "PH",
-    "city": "City of Muntinlupa",
-    "isp": "Globe Telecom",
-    "org": "",
-    "as": "AS4775 Globe Telecoms",
-    "mobile": false,
-    "proxy": false,
-    "hosting": false
-   },
-   "exit_ip": "180.191.72.117",
-   "ping0": {
-    "risk": null,
-    "shared": null,
-    "note": "unparsed: query failed or blocked, needs manual check"
-   },
-   "scamalytics": {
-    "fraud": 4,
-    "flags": {
-     "residential_proxy": null,
-     "vpn": null,
-     "tor": false,
-     "datacenter": false
-    },
-    "note": "parsed"
-   },
-   "hard_ok": true,
-   "fully_verified": false,
-   "rank": [
-    0,
-    0,
-    1,
-    0,
-    1,
-    0,
-    0,
-    4,
-    50,
-    50,
-    1,
-    1,
-    0
-   ],
-   "reasons": [],
-   "verdict": "candidate",
-   "exit_provider_count": 1,
-   "proxycheck": {
-    "verdict": "no",
-    "type": "Business",
-    "risk": 0,
-    "provider": "Globe Telecom (GMCR,INC)",
-    "note": "parsed"
-   },
-   "ipinfo": {
-    "vpn": false,
-    "proxy": false,
-    "tor": false,
-    "relay": false,
-    "hosting": false,
-    "service": null,
-    "is_anonymous": false,
-    "first_seen": null,
-    "last_seen": null,
-    "verified": true,
-    "note": "parsed"
-   },
-   "ipinfo_level": 0
-  },
-  {
-   "client_id": "01a17335-46ca-5351-a34f-73a4a25078e6",
-   "location": "Quezon City",
-   "proxy_id": "01a25423-12bf-abfe-a9a2-cee46cf88dcd",
-   "exit_ips": [
-    "138.84.140.216",
-    "138.84.140.216",
-    "138.84.140.216"
-   ],
-   "ip_api": {
-    "status": "success",
-    "country": "Philippines",
-    "countryCode": "PH",
-    "city": "Quezon City",
-    "isp": "Globe Telecom",
-    "org": "Globe Telecom",
-    "as": "AS4775 Globe Telecoms",
-    "mobile": false,
-    "proxy": false,
-    "hosting": false
-   },
-   "exit_ip": "138.84.140.216",
-   "ping0": {
-    "risk": null,
-    "shared": null,
-    "note": "unparsed: query failed or blocked, needs manual check"
-   },
-   "scamalytics": {
-    "fraud": 9,
-    "flags": {
-     "residential_proxy": null,
-     "vpn": null,
-     "tor": false,
-     "datacenter": false
-    },
-    "note": "parsed"
-   },
-   "hard_ok": true,
-   "fully_verified": false,
-   "rank": [
-    3,
-    6,
-    1,
-    0,
-    1,
-    0,
-    0,
-    9,
-    50,
-    50,
-    1,
-    1,
-    0
-   ],
-   "reasons": [],
-   "verdict": "candidate",
-   "exit_provider_count": 1,
-   "proxycheck": {
-    "verdict": "no",
-    "type": "Business",
-    "risk": 0,
-    "provider": "Globe Telecom (GMCR,INC)",
-    "note": "parsed"
-   },
-   "ipinfo": {
-    "vpn": true,
-    "proxy": false,
-    "tor": false,
-    "relay": false,
-    "hosting": false,
-    "service": "URnetwork",
-    "is_anonymous": true,
-    "first_seen": "2026-12-02",
-    "last_seen": "2026-12-02",
-    "verified": true,
-    "note": "parsed"
-   },
-   "ipinfo_level": 3
-  },
-  {
-   "client_id": "01a1f9fe-3d13-d316-ca38-bde4060d8145",
-   "location": "Rodriguez",
-   "proxy_id": "01a25423-458a-e8de-0c4f-a0149c30daf8",
-   "exit_ips": [
-    "150.228.157.28"
-   ],
-   "ip_api": {
-    "status": "success",
-    "country": "Philippines",
-    "countryCode": "PH",
-    "city": "Manila",
-    "isp": "Space Exploration Technologies Corporation",
-    "org": "SpaceX Starlink",
-    "as": "AS14593 Space Exploration Technologies Corporation",
-    "mobile": false,
-    "proxy": false,
-    "hosting": false
-   },
-   "exit_ip": "150.228.157.28",
-   "hard_ok": false,
-   "fully_verified": false,
-   "reasons": [
-    "datacenter-ish ISP: Space Exploration Technologies Corporation SpaceX Starlink A",
-    "excluded ASN AS14593"
-   ],
-   "verdict": "reject: datacenter-ish ISP: Space Exploration Technologies Corporation SpaceX Starlink A; excluded ASN AS14593",
-   "quick_reject": true,
-   "exit_provider_count": 2
-  },
-  {
-   "client_id": "01a1fa0f-d7bb-8e1e-b806-f24cca48d7c6",
-   "location": "Rodriguez",
-   "proxy_id": "01a25423-78ad-137f-bb8d-58ff44429837",
-   "exit_ips": [
-    "150.228.157.28"
-   ],
-   "ip_api": {
-    "status": "success",
-    "country": "Philippines",
-    "countryCode": "PH",
-    "city": "Manila",
-    "isp": "Space Exploration Technologies Corporation",
-    "org": "SpaceX Starlink",
-    "as": "AS14593 Space Exploration Technologies Corporation",
-    "mobile": false,
-    "proxy": false,
-    "hosting": false
-   },
-   "exit_ip": "150.228.157.28",
-   "hard_ok": false,
-   "fully_verified": false,
-   "reasons": [
-    "datacenter-ish ISP: Space Exploration Technologies Corporation SpaceX Starlink A",
-    "excluded ASN AS14593"
-   ],
-   "verdict": "reject: datacenter-ish ISP: Space Exploration Technologies Corporation SpaceX Starlink A; excluded ASN AS14593",
-   "quick_reject": true,
-   "exit_provider_count": 2
-  },
-  {
-   "client_id": "01a21845-36af-3289-bdf5-04d4844777e4",
-   "location": "Tibigan",
-   "proxy_id": "01a25423-ab16-8c91-73c9-3ee544eaa020",
-   "exit_ips": [
-    "119.93.136.53",
-    "119.93.136.53",
-    "119.93.136.53"
-   ],
-   "ip_api": {
-    "status": "success",
-    "country": "Philippines",
-    "countryCode": "PH",
-    "city": "Makati City",
-    "isp": "Philippine Long Distance Telephone Co.",
-    "org": "Philippine Long Distance Telephone Company",
-    "as": "AS9299 Philippine Long Distance Telephone Company",
-    "mobile": false,
-    "proxy": false,
-    "hosting": false
-   },
-   "exit_ip": "119.93.136.53",
-   "ping0": {
-    "risk": null,
-    "shared": null,
-    "note": "unparsed: query failed or blocked, needs manual check"
-   },
-   "scamalytics": {
-    "fraud": 4,
-    "flags": {
-     "residential_proxy": null,
-     "vpn": null,
-     "tor": false,
-     "datacenter": false
-    },
-    "note": "parsed"
-   },
-   "hard_ok": true,
-   "fully_verified": false,
-   "rank": [
-    3,
-    85,
-    1,
-    0,
-    1,
-    0,
-    0,
-    4,
-    50,
-    50,
-    2,
-    0,
-    0
-   ],
-   "reasons": [],
-   "verdict": "candidate",
-   "exit_provider_count": 2,
-   "proxycheck": {
-    "verdict": "no",
-    "type": "Residential",
-    "risk": 0,
-    "provider": "Philippine Long Distance Telephone Co.",
-    "note": "parsed"
-   },
-   "ipinfo": {
-    "vpn": true,
-    "proxy": false,
-    "tor": false,
-    "relay": false,
-    "hosting": false,
-    "service": "Mysterium",
-    "is_anonymous": true,
-    "first_seen": "2026-09-14",
-    "last_seen": "2026-12-02",
-    "verified": true,
-    "note": "parsed"
-   },
-   "ipinfo_level": 3
-  },
-  {
-   "client_id": "01a0c69e-a42f-4d1b-041e-3a2958cf6e15",
-   "location": "Makati City",
-   "proxy_id": "01a25424-a901-dc37-b1ba-49effe9c20ae",
-   "exit_ips": [
-    "138.84.137.142",
-    "138.84.137.142",
-    "138.84.137.142"
-   ],
-   "ip_api": {
-    "status": "success",
-    "country": "Philippines",
-    "countryCode": "PH",
-    "city": "Makati City",
-    "isp": "Globe Telecom",
-    "org": "Globe Telecom",
-    "as": "AS4775 Globe Telecoms",
-    "mobile": false,
-    "proxy": false,
-    "hosting": false
-   },
-   "exit_ip": "138.84.137.142",
-   "ping0": {
-    "risk": null,
-    "shared": null,
-    "note": "unparsed: query failed or blocked, needs manual check"
-   },
-   "scamalytics": {
-    "fraud": 9,
-    "flags": {
-     "residential_proxy": null,
-     "vpn": null,
-     "tor": false,
-     "datacenter": false
-    },
-    "note": "parsed"
-   },
-   "hard_ok": true,
-   "fully_verified": false,
-   "rank": [
-    0,
-    0,
-    1,
-    0,
-    1,
-    0,
-    0,
-    9,
-    50,
-    50,
-    1,
-    1,
-    0
-   ],
-   "reasons": [],
-   "verdict": "candidate",
-   "exit_provider_count": 1,
-   "proxycheck": {
-    "verdict": "no",
-    "type": "Business",
-    "risk": 0,
-    "provider": "Globe Telecom (GMCR,INC)",
-    "note": "parsed"
-   },
-   "ipinfo": {
-    "vpn": false,
-    "proxy": false,
-    "tor": false,
-    "relay": false,
-    "hosting": false,
-    "service": null,
-    "is_anonymous": false,
-    "first_seen": null,
-    "last_seen": null,
-    "verified": true,
-    "note": "parsed"
-   },
-   "ipinfo_level": 0
-  },
-  {
-   "client_id": "01a1ef37-d23a-b78d-3431-cfdfe3672376",
-   "location": "Paco",
-   "proxy_id": "01a25424-10aa-1a0f-f313-b8230e7bca95",
-   "exit_ips": [
-    "195.86.134.2"
-   ],
-   "ip_api": {
-    "status": "success",
-    "country": "Philippines",
-    "countryCode": "PH",
-    "city": "Manila",
-    "isp": "Octopus Web Solution Inc",
-    "org": "Octopus Web Solution Inc",
-    "as": "AS984 OCTOPUS WEB SOLUTION INC",
-    "mobile": false,
-    "proxy": false,
-    "hosting": false
-   },
-   "exit_ip": "195.86.134.2",
-   "hard_ok": false,
-   "fully_verified": false,
-   "reasons": [
-    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
-    "excluded ASN AS984"
-   ],
-   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
-   "quick_reject": true,
-   "exit_provider_count": 8
-  },
-  {
-   "client_id": "01a1ef36-c423-7e33-2544-6d74a3d81746",
-   "location": "Paco",
-   "proxy_id": "01a25424-437c-1156-37ad-976cda2ba5d9",
-   "exit_ips": [
-    "195.86.134.2"
-   ],
-   "ip_api": {
-    "status": "success",
-    "country": "Philippines",
-    "countryCode": "PH",
-    "city": "Manila",
-    "isp": "Octopus Web Solution Inc",
-    "org": "Octopus Web Solution Inc",
-    "as": "AS984 OCTOPUS WEB SOLUTION INC",
-    "mobile": false,
-    "proxy": false,
-    "hosting": false
-   },
-   "exit_ip": "195.86.134.2",
-   "hard_ok": false,
-   "fully_verified": false,
-   "reasons": [
-    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
-    "excluded ASN AS984"
-   ],
-   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
-   "quick_reject": true,
-   "exit_provider_count": 8
-  },
-  {
-   "client_id": "01a1ef36-b855-a785-0595-4168e96aff64",
-   "location": "Paco",
-   "proxy_id": "01a25424-7652-4ec5-ef08-edb58513fe4d",
-   "exit_ips": [
-    "195.86.134.2"
-   ],
-   "ip_api": {
-    "status": "success",
-    "country": "Philippines",
-    "countryCode": "PH",
-    "city": "Manila",
-    "isp": "Octopus Web Solution Inc",
-    "org": "Octopus Web Solution Inc",
-    "as": "AS984 OCTOPUS WEB SOLUTION INC",
-    "mobile": false,
-    "proxy": false,
-    "hosting": false
-   },
-   "exit_ip": "195.86.134.2",
-   "hard_ok": false,
-   "fully_verified": false,
-   "reasons": [
-    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
-    "excluded ASN AS984"
-   ],
-   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
-   "quick_reject": true,
-   "exit_provider_count": 8
-  },
-  {
-   "client_id": "01a1ef37-2a59-6dd3-9d8c-eedb23efeed2",
-   "location": "Paco",
-   "proxy_id": "01a25424-dbc4-b77c-f823-600f5741ff49",
-   "exit_ips": [
-    "195.86.134.2"
-   ],
-   "ip_api": {
-    "status": "success",
-    "country": "Philippines",
-    "countryCode": "PH",
-    "city": "Manila",
-    "isp": "Octopus Web Solution Inc",
-    "org": "Octopus Web Solution Inc",
-    "as": "AS984 OCTOPUS WEB SOLUTION INC",
-    "mobile": false,
-    "proxy": false,
-    "hosting": false
-   },
-   "exit_ip": "195.86.134.2",
-   "hard_ok": false,
-   "fully_verified": false,
-   "reasons": [
-    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
-    "excluded ASN AS984"
-   ],
-   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
-   "quick_reject": true,
-   "exit_provider_count": 8
-  },
-  {
-   "client_id": "01a1ef36-eed1-a081-b5f7-1dc98e0620bd",
-   "location": "Paco",
-   "proxy_id": "01a25425-0e90-2c7f-011e-25c20cb86c0b",
-   "exit_ips": [
-    "195.86.134.2"
-   ],
-   "ip_api": {
-    "status": "success",
-    "country": "Philippines",
-    "countryCode": "PH",
-    "city": "Manila",
-    "isp": "Octopus Web Solution Inc",
-    "org": "Octopus Web Solution Inc",
-    "as": "AS984 OCTOPUS WEB SOLUTION INC",
-    "mobile": false,
-    "proxy": false,
-    "hosting": false
-   },
-   "exit_ip": "195.86.134.2",
-   "hard_ok": false,
-   "fully_verified": false,
-   "reasons": [
-    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
-    "excluded ASN AS984"
-   ],
-   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
-   "quick_reject": true,
-   "exit_provider_count": 8
-  },
-  {
-   "client_id": "01a1ef36-d135-a592-9ffa-abbf1531bc2e",
-   "location": "Paco",
-   "proxy_id": "01a25425-415d-23cd-0809-cb996ba5dd10",
-   "exit_ips": [
-    "195.86.134.2"
-   ],
-   "ip_api": {
-    "status": "success",
-    "country": "Philippines",
-    "countryCode": "PH",
-    "city": "Manila",
-    "isp": "Octopus Web Solution Inc",
-    "org": "Octopus Web Solution Inc",
-    "as": "AS984 OCTOPUS WEB SOLUTION INC",
-    "mobile": false,
-    "proxy": false,
-    "hosting": false
-   },
-   "exit_ip": "195.86.134.2",
-   "hard_ok": false,
-   "fully_verified": false,
-   "reasons": [
-    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
-    "excluded ASN AS984"
-   ],
-   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
-   "quick_reject": true,
-   "exit_provider_count": 8
-  },
-  {
-   "client_id": "01a1ef36-df1a-ea22-3e7f-6f2191264135",
-   "location": "Paco",
-   "proxy_id": "01a25425-744d-89ba-2744-900b70bf19d8",
-   "exit_ips": [
-    "195.86.134.2"
-   ],
-   "ip_api": {
-    "status": "success",
-    "country": "Philippines",
-    "countryCode": "PH",
-    "city": "Manila",
-    "isp": "Octopus Web Solution Inc",
-    "org": "Octopus Web Solution Inc",
-    "as": "AS984 OCTOPUS WEB SOLUTION INC",
-    "mobile": false,
-    "proxy": false,
-    "hosting": false
-   },
-   "exit_ip": "195.86.134.2",
-   "hard_ok": false,
-   "fully_verified": false,
-   "reasons": [
-    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
-    "excluded ASN AS984"
-   ],
-   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
-   "quick_reject": true,
-   "exit_provider_count": 8
-  },
-  {
-   "client_id": "01a1ef37-2a31-6b94-622d-2c8c81c1e3d6",
-   "location": "Paco",
-   "proxy_id": "01a25425-a6ec-aed9-cf5b-38e92e9feacf",
-   "exit_ips": [
-    "195.86.134.2"
-   ],
-   "ip_api": {
-    "status": "success",
-    "country": "Philippines",
-    "countryCode": "PH",
-    "city": "Manila",
-    "isp": "Octopus Web Solution Inc",
-    "org": "Octopus Web Solution Inc",
-    "as": "AS984 OCTOPUS WEB SOLUTION INC",
-    "mobile": false,
-    "proxy": false,
-    "hosting": false
-   },
-   "exit_ip": "195.86.134.2",
-   "hard_ok": false,
-   "fully_verified": false,
-   "reasons": [
-    "datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO",
-    "excluded ASN AS984"
-   ],
-   "verdict": "reject: datacenter-ish ISP: Octopus Web Solution Inc Octopus Web Solution Inc AS984 OCTO; excluded ASN AS984",
-   "quick_reject": true,
-   "exit_provider_count": 8
-  }
- ],
- "providers_tested": 20,
- "providers_enumerated": 80,
- "early_stopped": true,
- "client_id": "01a2088d-faac-d8ce-4e5a-1ca5eea8cc10",
- "preserved_winner": true
+ }
 }
