@@ -1,0 +1,5 @@
+# v3.9: credentials/state live in the Secret Gist only, never the repo
+ur-clash.yaml
+results-*.json
+tested-*.json
+probe-*.json

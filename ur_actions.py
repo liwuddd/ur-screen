@@ -1,5 +1,27 @@
 #!/usr/bin/env python3
-"""URnetwork screening + monitoring, runs in GitHub Actions. (v3.7)
+"""URnetwork screening + monitoring, runs in GitHub Actions. (v3.8)
+
+v3.8 (2026-12-15, US interim credential-churn gate): v3.6/v3.7 sent
+every interim-qualified US exit (level 0 + fraud<=20, e.g. fraud 17)
+into search_upgrade on every 6-hourly monitor run; screen() deleted
+the bound proxy and rebound it (often the same provider), changing
+the proxy credentials and forcing a subscription refresh every
+6 hours even though the exit was healthy. Now an interim-qualified
+bound exit is healthy and its proxy/credentials are left untouched;
+the strict-upgrade screen runs at most once per
+UPGRADE_SEARCH_MIN_INTERVAL_S (24h), gated on the results file's
+last_upgrade_search_at (stamped by screen()/bind_provider() and
+preserved through healthy monitor writes; pre-v3.8 results seed the
+gate from checked_at, the last screen/bind write, so deploying v3.8
+does not itself churn). Missing/unparseable/far-future timestamps
+count as due exactly once: that screen stamps the field and the
+gate then holds, so there is no infinite churn (repeated churn
+would require the stamped results file to keep being lost, the same
+precondition as v3.7 churn). Below-interim, dirty or dead exits
+still rescreen immediately, strict-qualified exits stay healthy,
+JP/PH behavior is unchanged. Trade-off: a strict exit appearing in
+the pool is found at most ~24h later than under v3.7 (plus up to
+one 6h monitor interval).
 
 v3.7 (2026-12-11, US bind mode + tested persistence): round 3
 (run 2026-12-11 09:42) tested 270/800 and still missed the round-2
@@ -154,6 +176,8 @@ STRICT_COUNTRIES = {"US", "JP"}   # countries bound only to pristine exits
 INTERIM_COUNTRIES = {"US"}        # v3.6: may bind a near-miss tier
 INTERIM_FRAUD_MAX = 20            # interim ceiling (user 2026-12-11)
 INTERIM_TARGET_EXIT = "73.34.25.91"  # round-2 closest #1 (Comcast)
+UPGRADE_SEARCH_MIN_INTERVAL_S = 24 * 3600  # v3.8: strict-upgrade screen at most daily while interim-healthy
+UPGRADE_SEARCH_CLOCK_SKEW_S = 3600         # v3.8: timestamps further in the future than this are invalid
 STRICT_EARLY_STOP = 3      # strict screen stops once this many qualified exits found
 IPINFO_LIMIT_US = 60       # US shortlist IPinfo checks per run
 PROXYCHECK_LIMIT_US = 50   # US shortlist proxycheck checks per run (deep-check total <=60; free quota ~100/day)
@@ -1087,24 +1111,86 @@ def _prior_interim_target(cc):
             return r["client_id"]
     return None
 
-def _strict_monitor_decision(cc, rec, prior):
-    """v3.6 three-state strict-country monitor decision.
+def _iso_utc(epoch):
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(epoch))
+
+def _now_iso():
+    return _iso_utc(time.time())
+
+def _parse_iso_epoch(value):
+    """Epoch seconds for an ISO-8601 timestamp, else None. Naive
+    values are read as UTC (every timestamp this script writes is
+    UTC 'Z' format)."""
+    if not isinstance(value, str) or not value.strip():
+        return None
+    text = value.strip()
+    if text.endswith(("Z", "z")):
+        text = text[:-1] + "+00:00"
+    try:
+        import datetime
+        dt = datetime.datetime.fromisoformat(text)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=datetime.timezone.utc)
+        return dt.timestamp()
+    except (ValueError, OverflowError, OSError):
+        return None
+
+def _last_upgrade_search(prior, now=None):
+    """(epoch, iso, source_field) of the last strict-upgrade search.
+
+    Primary source is last_upgrade_search_at (v3.8, stamped by
+    screen()/bind_provider(), preserved by healthy monitor writes).
+    Fallback is the prior results checked_at: pre-v3.8 that file was
+    last written by the screen/bind that bound the current exit, so
+    seeding from it keeps the 24h gate honest without a deploy-time
+    churn; it also bounds the delay after a manual bind or a
+    strict->interim degradation to at most 24h. Timestamps more
+    than UPGRADE_SEARCH_CLOCK_SKEW_S in the future are invalid (a
+    corrupt far-future value must not block the hunt until then).
+    (None, None, None) when nothing usable is recorded."""
+    now = time.time() if now is None else now
+    prior = prior or {}
+    for field in ("last_upgrade_search_at", "checked_at"):
+        ts = _parse_iso_epoch(prior.get(field))
+        if ts is not None and ts <= now + UPGRADE_SEARCH_CLOCK_SKEW_S:
+            return ts, _iso_utc(ts), field
+    return None, None, None
+
+def _upgrade_search_due(prior, now=None):
+    """(due, last_iso, source_field) for the v3.8 24h gate. No
+    usable timestamp counts as due: conservative for the strict
+    hunt (never silently stop hunting on corrupt state), and the
+    screen it triggers stamps last_upgrade_search_at, so it fires
+    once, not every monitor cycle."""
+    now = time.time() if now is None else now
+    ts, iso, source = _last_upgrade_search(prior, now)
+    if ts is None:
+        return True, None, None
+    return (now - ts >= UPGRADE_SEARCH_MIN_INTERVAL_S), iso, source
+
+def _strict_monitor_decision(cc, rec, prior, now=None):
+    """Strict-country monitor decision (v3.6 three-state, v3.8 gate).
 
     Returns (action, gaps, tier):
     - ("healthy", [], "strict"): bound exit meets every strict
       criterion; keep it.
+    - ("healthy", gaps, "interim"): US exit is interim-qualified
+      and the last strict-upgrade search was <24h ago; keep it and
+      leave the proxy/credentials untouched (v3.8 anti-churn gate).
     - ("search_upgrade", gaps, "interim"): US exit is interim-
-      qualified but not strict; keep hunting for a strict exit
-      (screen runs; strict replaces interim when found, otherwise
-      the interim exit is rebound/restored by screen()).
+      qualified and an upgrade search is due (>=24h since the last,
+      or no usable timestamp); screen runs, strict replaces interim
+      when found, otherwise the interim exit is rebound/restored.
     - ("healthy_known", gaps, None): legacy JP case — gaps already
       recorded by a no-strict-candidate screen; do not churn.
-    - ("rescreen", gaps, None): new/changed failure; re-screen."""
+    - ("rescreen", gaps, None): below interim / new failure;
+      re-screen immediately, gate or no gate."""
     gaps = strict_gaps(cc, rec)
     if not gaps:
         return ("healthy", gaps, "strict")
     if interim_qualified(cc, rec):
-        return ("search_upgrade", gaps, "interim")
+        due, _, _ = _upgrade_search_due(prior, now)
+        return ("search_upgrade" if due else "healthy", gaps, "interim")
     if cc not in INTERIM_COUNTRIES:
         prior_gaps = (prior or {}).get("strict_gaps")
         known = (prior_gaps == gaps
@@ -1515,6 +1601,10 @@ def _write_checkpoint(cc, results, provs, early_stopped, t_start):
           "elapsed_s": round(time.time() - t_start, 1),
           "candidates": results,
           "enumeration": dict(ENUM_STATS)}
+    if cc in INTERIM_COUNTRIES:
+        # v3.8: a killed screen still stamps the upgrade-search
+        # gate, so the next monitor does not immediately re-churn.
+        ck["last_upgrade_search_at"] = _now_iso()
     if cc in STRICT_COUNTRIES:
         ck[f"strict_{cc.lower()}"] = {
             "criteria": f"ipinfo level 0 + fraud<={STRICT_FRAUD_MAX} + blacklists clean + {cc} residential carrier body ISP",
@@ -1553,6 +1643,11 @@ def bind_provider(cc, client_id):
              "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
              "bind_target_client_id": client_id,
              "bind_target_exit": INTERIM_TARGET_EXIT if cc in INTERIM_COUNTRIES else None}
+    if cc in INTERIM_COUNTRIES:
+        # v3.8: bind rebuilds the proxy (new credentials), so gate
+        # the next strict-upgrade search 24h out instead of letting
+        # the next monitor churn the freshly bound interim exit.
+        final["last_upgrade_search_at"] = final["checked_at"]
     if not client_id:
         final["status"] = "bind_no_target"
         final["note"] = "no client_id given and none found in prior results"
@@ -1640,6 +1735,15 @@ def screen(cc):
                  "note": f"bound {cc} proxy exists but previous provider id "
                          f"unavailable; screen aborted before clearing, "
                          f"current {cc} node untouched"}
+        if cc in INTERIM_COUNTRIES:
+            # v3.8: stamp the gate (abort deletes nothing, but a
+            # gated monitor must not retry the abort every 6h) and
+            # keep prior records instead of erasing them.
+            final["last_upgrade_search_at"] = _now_iso()
+            prior = _load_prior(cc)
+            for k in ("winner", "enumeration", "interim", "bound_tier"):
+                if k in prior:
+                    final[k] = prior[k]
         with open(f"results-{cc}.json", "w") as f:
             json.dump(final, f, ensure_ascii=False, indent=1)
         print(json.dumps(final)[:400])
@@ -1818,13 +1922,20 @@ def screen(cc):
             final["status"] = status
             if status in ("bound", "bound_unverified_scores"):
                 break
+    if cc in INTERIM_COUNTRIES:
+        # v3.8: this screen was a strict-upgrade search; stamp it
+        # so monitor keeps a healthy interim exit (and its
+        # credentials) untouched for the next 24h.
+        final["last_upgrade_search_at"] = _now_iso()
     with open(f"results-{cc}.json", "w") as f:
         json.dump(final, f, ensure_ascii=False, indent=1)
     print("status:", final["status"])
 
-def monitor(cc):
+def monitor(cc, now=None):
+    # now (epoch) is injectable for offline gate tests; CLI omits it.
+    now_epoch = time.time() if now is None else now
     proxies = list_proxies()
-    status = {"country": cc, "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    status = {"country": cc, "checked_at": _iso_utc(now_epoch)}
     if not proxies:
         status["status"] = "no_proxy_rescreen"
         print(json.dumps(status)); screen(cc); return
@@ -1880,21 +1991,34 @@ def monitor(cc):
                 detail["ipinfo_newly_flagged"] = True
     if ok and cc in STRICT_COUNTRIES:
         # v3.4 strict re-verification, v3.6 three-state for interim
-        # countries (US): strict-qualified -> healthy; interim-
-        # qualified -> keep hunting for a strict exit (screen runs;
-        # it binds strict when found, otherwise rebinds/restores
-        # the interim exit, so the interim binding is not lost);
-        # below interim -> re-screen. JP keeps the legacy
-        # known-gaps no-churn rule.
+        # countries (US), v3.8 24h gate: strict-qualified ->
+        # healthy; interim-qualified -> healthy with proxy and
+        # credentials untouched until an upgrade search is due
+        # (>=24h since last_upgrade_search_at), then screen runs
+        # (strict binds when found, otherwise the interim exit is
+        # rebound/restored, so the interim binding is not lost);
+        # below interim -> re-screen immediately. JP keeps the
+        # legacy known-gaps no-churn rule.
         rec = {"hard_ok": True, "reasons": [], "ip_api": detail.get("ip_api"),
                "scamalytics": detail.get("scamalytics"),
                "proxycheck": detail.get("proxycheck"),
                "ipinfo": detail.get("ipinfo")}
-        action, gaps, tier = _strict_monitor_decision(cc, rec, _load_prior(cc))
+        prior = _load_prior(cc)
+        action, gaps, tier = _strict_monitor_decision(cc, rec, prior, now=now_epoch)
         detail["strict_gaps"] = gaps
         detail["bound_tier"] = tier
+        detail["monitor_action"] = action
+        detail["interim_upgrade_search"] = (action == "search_upgrade")
+        if tier == "interim":
+            last_ts, last_iso, source = _last_upgrade_search(prior, now_epoch)
+            detail["upgrade_search_interval_s"] = UPGRADE_SEARCH_MIN_INTERVAL_S
+            if last_iso:
+                detail["last_upgrade_search_at"] = last_iso
+                detail["last_upgrade_search_source"] = source
+                detail["next_upgrade_search_at"] = _iso_utc(
+                    last_ts + UPGRADE_SEARCH_MIN_INTERVAL_S)
         if action == "search_upgrade":
-            ok = False; detail["interim_upgrade_search"] = True
+            ok = False
         elif action == "rescreen":
             ok = False; detail["dirty"] = True
             detail["strict_failed"] = True
@@ -1908,11 +2032,18 @@ def monitor(cc):
         for k in ("winner", "enumeration", f"strict_{cc.lower()}", "candidates",
                   "closest", "providers_tested", "providers_enumerated",
                   "early_stopped", "time_budget_stopped",
-                  "restored_previous", "restore", "interim", "bound_tier"):
+                  "restored_previous", "restore", "interim", "bound_tier",
+                  "last_upgrade_search_at"):
             if k in prior:
                 status[k] = prior[k]
         if detail.get("bound_tier"):
             status["bound_tier"] = detail["bound_tier"]
+        if detail.get("last_upgrade_search_at"):
+            # v3.8: the effective (possibly checked_at-seeded,
+            # normalized) gate timestamp wins over any raw prior
+            # value, and survives every healthy write unchanged so
+            # the 24h clock is never reset by monitor itself.
+            status["last_upgrade_search_at"] = detail["last_upgrade_search_at"]
         w = prior.get("winner") or {}
         if w.get("client_id"):
             status["client_id"] = w["client_id"]
