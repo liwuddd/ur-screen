@@ -1,6 +1,9 @@
 name: ur-screen
 
-# v3.7 (2026-12-11): bind mode (mode=bind, country=US, client_id input) tests+binds one named provider directly and falls back to screen inside the script; tested-<CC>.json artifact/commit added so the tested-provider memory persists across runs. v3.5 (2026-12-11): US round-2 deep screen (dispersed multi-location sampling to 800, ip-api prescreen, wall-clock budget + per-batch checkpoint in ur_actions.py). Workflow fixes: artifact upload runs even when the screen step times out (if: always()) so checkpointed partial results survive; publish git add is per-file tolerant (a missing probe-PH.json previously failed the whole git add line and probe-US.json never committed). v3.4 (2026-12-10): US strict screening on account 2 (UR_KEY_JP secret reused for US; JP retired). country=US runs only the US matrix job; ALL stays PH,JP for compat and is not used for US. Screen timeout raised to 90 min for the deep US pool. Publish adds UR_KEY_US and commits results-US.json / probe-US.json. v3.3 (2026-12-08): mode=probe enumerates providers only (no proxy create/delete, no gist push); publish commits probe-*.json. v3.1 (2026-12-08): PH and JP screen as parallel matrix jobs; a single
+# v3.9 (2026-12-18): repo goes public (Actions minute quota); state
+# (results/tested/probe) and subscription persist ONLY in the Secret
+# Gist via gist_state.py; nothing is committed back to the repo.
+# v3.8 (2026-12-15): screen/bind stamp last_upgrade_search_at so monitor gates the US strict-upgrade search to once per 24h while interim-healthy (no credential churn); workflow logic unchanged from v3.7. # v3.7 (2026-12-11): bind mode (mode=bind, country=US, client_id input) tests+binds one named provider directly and falls back to screen inside the script; tested-<CC>.json artifact/commit added so the tested-provider memory persists across runs. v3.5 (2026-12-11): US round-2 deep screen (dispersed multi-location sampling to 800, ip-api prescreen, wall-clock budget + per-batch checkpoint in ur_actions.py). Workflow fixes: artifact upload runs even when the screen step times out (if: always()) so checkpointed partial results survive; publish git add is per-file tolerant (a missing probe-PH.json previously failed the whole git add line and probe-US.json never committed). v3.4 (2026-12-10): US strict screening on account 2 (UR_KEY_JP secret reused for US; JP retired). country=US runs only the US matrix job; ALL stays PH,JP for compat and is not used for US. Screen timeout raised to 90 min for the deep US pool. Publish adds UR_KEY_US and commits results-US.json / probe-US.json. v3.3 (2026-12-08): mode=probe enumerates providers only (no proxy create/delete, no gist push); publish commits probe-*.json. v3.1 (2026-12-08): PH and JP screen as parallel matrix jobs; a single
 # publish job then builds the Clash subscription, pushes the Gist, and
 # commits results once. Screen jobs never push to the repo themselves
 # (they hand results over as artifacts), so the two countries cannot
@@ -52,6 +55,11 @@ jobs:
         cc: ${{ fromJSON(needs.setup.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
+      - name: Fetch state from gist
+        env:
+          GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
+          GIST_ID: ${{ secrets.GIST_ID }}
+        run: python3 gist_state.py fetch
       - name: Screen ${{ matrix.cc }}
         env:
           # US reuses account 2's secret (UR_KEY_JP); JP retired in v3.4.
@@ -86,9 +94,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: write
+      contents: read
     steps:
       - uses: actions/checkout@v4
+      - name: Fetch state from gist
+        env:
+          GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
+          GIST_ID: ${{ secrets.GIST_ID }}
+        run: python3 gist_state.py fetch
       - name: Download screen results
         uses: actions/download-artifact@v4
         with:
@@ -101,48 +114,8 @@ jobs:
           UR_KEY_JP: ${{ secrets.UR_KEY_JP }}
           UR_KEY_US: ${{ secrets.UR_KEY_JP }}
         run: python3 ur_actions.py clash
-      - name: Push subscription to gist
-        if: ${{ inputs.mode != 'probe' }}
+      - name: Push subscription and state to gist
         env:
           GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
           GIST_ID: ${{ secrets.GIST_ID }}
-        run: |
-          python3 - <<'PY'
-          import json, os, urllib.request
-          content = open("ur-clash.yaml").read()
-          body = json.dumps({"files": {"ur-clash.yaml": {"content": content}}}).encode()
-          req = urllib.request.Request(
-              "https://api.github.com/gists/" + os.environ["GIST_ID"],
-              data=body, method="PATCH",
-              headers={"Authorization": "Bearer " + os.environ["GIST_TOKEN"],
-                       "Accept": "application/vnd.github+json",
-                       "Content-Type": "application/json"})
-          with urllib.request.urlopen(req, timeout=30) as r:
-              print("gist updated:", r.status)
-          PY
-      - name: Commit results
-        run: |
-          git config user.name "ur-screen"
-          git config user.email "ur-screen@users.noreply.github.com"
-          # v3.5: per-file tolerant add. A single `git add a b c`
-          # fails wholesale when one pathspec is missing (e.g.
-          # probe-PH.json on a US-only probe), silently committing
-          # nothing; add each existing file individually instead.
-          if [ "${{ inputs.mode }}" = "probe" ]; then
-            for f in probe-PH.json probe-JP.json probe-US.json; do
-              [ -f "$f" ] && git add "$f"
-            done
-            MSG="probe results"
-          else
-            for f in results-PH.json results-JP.json results-US.json tested-US.json ur-clash.yaml; do
-              [ -f "$f" ] && git add "$f"
-            done
-            MSG="screen results"
-          fi
-          if git diff --cached --quiet; then
-            echo "no changes to commit"
-            exit 0
-          fi
-          git commit -m "$MSG"
-          git pull --rebase origin main
-          git push
+        run: python3 gist_state.py push

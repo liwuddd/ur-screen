@@ -1,5 +1,12 @@
 name: ur-monitor
 
+# v3.9 (2026-12-18): repo goes public (Actions minute quota); state
+# (results/tested) and subscription persist ONLY in the Secret Gist
+# via gist_state.py; nothing is committed back to the repo.
+# v3.8 (2026-12-15): interim-qualified US exit is healthy in monitor;
+# strict-upgrade screen at most once per 24h (last_upgrade_search_at
+# in results-US.json, already committed below). Workflow logic
+# unchanged from v3.7; only ur_actions.py must be replaced.
 # v3.5 (2026-12-11): per-file tolerant git add in the commit step
 # (same fix as screen.yml). workflow_dispatch kept so the schedule
 # can be verified with a manual run. v3.4 (2026-12-10): JP step replaced by US (account 2 now runs US strict
@@ -23,9 +30,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     permissions:
-      contents: write
+      contents: read
     steps:
       - uses: actions/checkout@v4
+      - name: Fetch state from gist
+        env:
+          GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
+          GIST_ID: ${{ secrets.GIST_ID }}
+        run: python3 gist_state.py fetch
       - name: Monitor PH
         env:
           UR_KEY: ${{ secrets.UR_KEY_PH }}
@@ -43,35 +55,8 @@ jobs:
           UR_KEY_PH: ${{ secrets.UR_KEY_PH }}
           UR_KEY_US: ${{ secrets.UR_KEY_JP }}
         run: python3 ur_actions.py clash
-      - name: Push subscription to gist
+      - name: Push subscription and state to gist
         env:
           GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
           GIST_ID: ${{ secrets.GIST_ID }}
-        run: |
-          python3 - <<'PY'
-          import json, os, urllib.request
-          content = open("ur-clash.yaml").read()
-          body = json.dumps({"files": {"ur-clash.yaml": {"content": content}}}).encode()
-          req = urllib.request.Request(
-              "https://api.github.com/gists/" + os.environ["GIST_ID"],
-              data=body, method="PATCH",
-              headers={"Authorization": "Bearer " + os.environ["GIST_TOKEN"],
-                       "Accept": "application/vnd.github+json",
-                       "Content-Type": "application/json"})
-          with urllib.request.urlopen(req, timeout=30) as r:
-              print("gist updated:", r.status)
-          PY
-      - name: Commit results
-        run: |
-          git config user.name "ur-screen"
-          git config user.email "ur-screen@users.noreply.github.com"
-          for f in results-PH.json results-US.json tested-US.json ur-clash.yaml; do
-            [ -f "$f" ] && git add "$f"
-          done
-          if git diff --cached --quiet; then
-            echo "no changes to commit"
-            exit 0
-          fi
-          git commit -m "monitor results"
-          git pull --rebase origin main
-          git push
+        run: python3 gist_state.py push
