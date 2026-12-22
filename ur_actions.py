@@ -274,6 +274,11 @@ def _datacenter_hit(isp_lower):
 # An exit IP shared by this many distinct providers is a proxy-farm / NAT pool
 # exit, not one household's line (the AS984 winner was shared by dozens).
 SHARED_EXIT_REJECT = 4
+# v3.10+merge (2026-12-22, free-home-line borrow #5): exit probe
+# death timeout 6s (3s mis-kills slow residential lines) + one
+# confirm retry before declaring dead (borrow #3 double evidence).
+EXIT_PROBE_TIMEOUT_S = 6
+EXIT_PROBE_CONFIRM_ATTEMPTS = 2
 
 # Residential-hostname hints (tiebreak only, never a hard rule):
 # consumer-line PTR patterns plus generic PPPoE/dynamic markers. A
@@ -580,16 +585,18 @@ def proxy_client_id_of(row):
     return row.get("client_id") or pc.get("client_id")
 
 def _exit_once(proxy_url):
-    """One exit-IP reading (up to 2 attempts, as in v3)."""
-    for attempt in range(2):
+    """One exit-IP reading: 6s probe timeout, up to 2 attempts
+    (second attempt is the confirm-before-dead retest)."""
+    for attempt in range(EXIT_PROBE_CONFIRM_ATTEMPTS):
         try:
-            data = json.loads(curl_via_proxy(proxy_url, API + "/my-ip-info"))
+            data = json.loads(curl_via_proxy(proxy_url, API + "/my-ip-info",
+                                             timeout=EXIT_PROBE_TIMEOUT_S))
             ip = (data.get("info") or {}).get("ip") or data.get("ip") or data.get("address") or ""
             if ip:
                 return ip
         except Exception:
             pass
-        if attempt == 0:
+        if attempt + 1 < EXIT_PROBE_CONFIRM_ATTEMPTS:
             time.sleep(5)
     return ""
 
@@ -1168,6 +1175,78 @@ def _upgrade_search_due(prior, now=None):
         return True, None, None
     return (now - ts >= UPGRADE_SEARCH_MIN_INTERVAL_S), iso, source
 
+
+TIER_RANK = {None: 0, "interim": 1, "strict": 2}
+
+def may_replace(incumbent_tier, candidate_tier, incumbent_alive=True):
+    """Anti-downgrade rebind (borrow #1): a qualified incumbent is
+    only replaced by same-or-higher tier; lower tier is recorded as
+    candidate only. Dead/no incumbent -> any qualified candidate."""
+    if candidate_tier is None:
+        return False
+    if not incumbent_alive or incumbent_tier is None:
+        return True
+    return TIER_RANK.get(candidate_tier, 0) >= TIER_RANK.get(incumbent_tier, 0)
+
+def _positive_failure(cc, rec):
+    """Measured disqualifier present (vs merely unverified intel)."""
+    if not rec.get("hard_ok"):
+        return True
+    if ipinfo_level(rec.get("ipinfo")) > 1:
+        return True
+    sc = rec.get("scamalytics") or {}
+    if sc.get("fraud") is not None and sc["fraud"] > INTERIM_FRAUD_MAX:
+        return True
+    if any((sc.get("flags") or {}).get(k) for k in
+           ("residential_proxy", "vpn", "tor", "datacenter")):
+        return True
+    pc = rec.get("proxycheck") or {}
+    if pc.get("verdict") is not None and proxycheck_dirty(pc):
+        return True
+    if cc in STRICT_COUNTRIES and not _strict_isp_is_carrier(cc, rec):
+        return True
+    return False
+
+def _measurement_path_failed(rec):
+    """Borrow #3 loud failure: every intel source unverified means
+    the measurement path itself may be broken; never reject a
+    candidate on unmeasured scores."""
+    ii = rec.get("ipinfo") or {}
+    sc = rec.get("scamalytics") or {}
+    pc = rec.get("proxycheck") or {}
+    return (not ii.get("verified") and sc.get("fraud") is None
+            and pc.get("verdict") is None)
+
+def _unverified_only_interim(cc, rec, prior):
+    """v3.10: True when every interim gap is unverified intel (no
+    positive failure) and prior state shows this same exit already
+    bound/restored as interim. Positive failures return False."""
+    if _positive_failure(cc, rec):
+        return False
+    prior = prior or {}
+    if not (prior.get("bound_tier") == "interim"
+            or prior.get("status") == f"no_strict_{cc.lower()}_candidate"):
+        return False
+    winner = prior.get("winner") or {}
+    if winner.get("exit_ip") and rec.get("exit_ip") \
+            and winner["exit_ip"] != rec["exit_ip"]:
+        return False
+    return True
+
+def _unverified_only_incumbent(cc, rec, prior):
+    """Generalized loud-failure guard: bound incumbent, same exit,
+    no positive failure, intel merely unverified -> keep proxy and
+    credentials; recheck next cycle. Never churn on 429."""
+    if _positive_failure(cc, rec):
+        return False
+    prior = prior or {}
+    winner = prior.get("winner") or {}
+    if not winner.get("exit_ip"):
+        return False
+    if rec.get("exit_ip") and winner["exit_ip"] != rec["exit_ip"]:
+        return False
+    return _measurement_path_failed(rec) or ipinfo_level(rec.get("ipinfo")) == 1
+
 def _strict_monitor_decision(cc, rec, prior, now=None):
     """Strict-country monitor decision (v3.6 three-state, v3.8 gate).
 
@@ -1191,6 +1270,15 @@ def _strict_monitor_decision(cc, rec, prior, now=None):
     if interim_qualified(cc, rec):
         due, _, _ = _upgrade_search_due(prior, now)
         return ("search_upgrade" if due else "healthy", gaps, "interim")
+    if cc in INTERIM_COUNTRIES and _unverified_only_interim(cc, rec, prior):
+        # v3.10 anti-churn: unverified != failed; keep credentials
+        # inside the 24h gate, daily upgrade search when due.
+        due, _, _ = _upgrade_search_due(prior, now)
+        return ("search_upgrade" if due else "healthy", gaps, "interim")
+    if _unverified_only_incumbent(cc, rec, prior):
+        # Borrow #3: measurement path unverified, no positive
+        # failure, same bound exit -> healthy, recheck next cycle.
+        return ("healthy", gaps, (prior or {}).get("bound_tier"))
     if cc not in INTERIM_COUNTRIES:
         prior_gaps = (prior or {}).get("strict_gaps")
         known = (prior_gaps == gaps
@@ -1748,12 +1836,20 @@ def screen(cc):
             json.dump(final, f, ensure_ascii=False, indent=1)
         print(json.dumps(final)[:400])
         return
+    had_bound_proxy = bool(list_proxies())
     # clear leftovers from earlier runs so the free slot is free
     for row in list_proxies():
         print("clearing pre-existing proxy", proxy_client_id_of(row))
         delete_proxy(proxy_client_id_of(row))
     provs = enumerate_providers(cc)
     print(f"{cc}: {len(provs)} providers")
+    if strict and prev and not had_bound_proxy and \
+            prev.get("client_id") not in {p.get("client_id") for p in provs}:
+        # Stale winner record (e.g. JP results from the retired
+        # account-2 era, provider long gone) with nothing actually
+        # bound on this account: do not try to restore it.
+        print(f"{cc}: dropping stale previous winner not in pool")
+        prev = None
     tested = _load_tested(cc)
     # v3.6: test the interim target provider (previous round's
     # closest #1) and the previous winner first, so a known
@@ -1871,7 +1967,16 @@ def screen(cc):
                 delete_proxy(winner.get("proxy_client_id"))
             final["winner"] = {k: v for k, v in winner.items() if k != "proxy_client_id"}
             final["status"] = status
-        if not bound and cc in INTERIM_COUNTRIES:
+        if not bound and cc in INTERIM_COUNTRIES and not may_replace(
+                (prev or {}).get("bound_tier"), "interim",
+                incumbent_alive=bool(prev)):
+            # Borrow #1 anti-downgrade: strict incumbent alive on
+            # record; interim candidate must not displace it.
+            # Restore path below rebinds the incumbent instead.
+            print(f"{cc}: anti-downgrade: strict incumbent kept, "
+                  "interim candidates recorded only")
+            final["downgrade_blocked"] = True
+        elif not bound and cc in INTERIM_COUNTRIES:
             # v3.6 interim tier: no strict candidate, but the user
             # approved binding the best near-miss (level 0 +
             # fraud<=20 + blacklists clean + carrier body) while
@@ -1999,7 +2104,8 @@ def monitor(cc, now=None):
         # rebound/restored, so the interim binding is not lost);
         # below interim -> re-screen immediately. JP keeps the
         # legacy known-gaps no-churn rule.
-        rec = {"hard_ok": True, "reasons": [], "ip_api": detail.get("ip_api"),
+        rec = {"hard_ok": True, "reasons": [], "exit_ip": uniq[0],
+               "ip_api": detail.get("ip_api"),
                "scamalytics": detail.get("scamalytics"),
                "proxycheck": detail.get("proxycheck"),
                "ipinfo": detail.get("ipinfo")}
@@ -2096,10 +2202,10 @@ def probe(cc):
 
 def clash():
     """Build combined Clash subscription (all countries in one file).
-    v3.4: PH + US (JP retired; account 2 now runs US)."""
+    v3.10-jp3 (2026-12-22): PH + JP + US (JP back on account 3)."""
     labels = {"PH": "UR-PH", "JP": "UR-JP", "US": "UR-US"}
     nodes = []
-    for cc in ("PH", "US"):
+    for cc in ("PH", "JP", "US"):
         key = os.environ.get(f"UR_KEY_{cc}")
         if not key:
             continue
@@ -2111,30 +2217,72 @@ def clash():
             host, port, token = pc.get("proxy_host"), pc.get("https_proxy_port"), pc.get("auth_token")
             if host and port:
                 nodes.append((labels[cc], host, port, token or ""))
+    text = build_clash_text(nodes)
+    ok, why = validate_clash_text(text, [n[0] for n in nodes])
+    if not ok:
+        # Borrow #2 fail-closed publish gate: never publish a
+        # subscription whose account group leaks to DIRECT or a
+        # non-residential member; keep the previous file.
+        print(f"clash publish refused ({why}); keeping previous ur-clash.yaml")
+        raise SystemExit(2)
+    with open("ur-clash.yaml", "w") as f:
+        f.write(text)
+    print(f"ur-clash.yaml nodes: {len(nodes)}")
+
+def build_clash_text(nodes):
+    """Pure subscription builder (offline-testable). Account group
+    UR-账号 is fail-closed: members are residential nodes with
+    REJECT as final fallback; empty group is REJECT only."""
     lines = ["proxies:"]
     for label, host, port, token in nodes:
-        # UR edges route by the token subdomain (https_proxy_url form:
-        # https://<token>.<edge-host>:<port>); bare-host Basic auth is
-        # rejected by the edge, so use the subdomain form with no userinfo.
         server = f"{token}.{host}" if token else host
         lines.append(f'  - name: "{label}"')
         lines.append("    type: http")
         lines.append(f"    server: {server}")
         lines.append(f"    port: {port}")
         lines.append("    tls: true")
-    lines.append("")
-    lines.append("proxy-groups:")
-    lines.append('  - name: "UR-住宅"')
-    lines.append("    type: select")
-    lines.append("    proxies:")
+    lines += ["", "proxy-groups:",
+              '  - name: "UR-住宅"', "    type: select", "    proxies:"]
     for label, _, _, _ in nodes:
         lines.append(f'      - "{label}"')
-    lines.append("")
-    lines.append("rules:")
-    lines.append("  - MATCH,UR-住宅")
-    with open("ur-clash.yaml", "w") as f:
-        f.write("\n".join(lines) + "\n")
-    print(f"ur-clash.yaml nodes: {len(nodes)}")
+    if not nodes:
+        lines.append('      - "REJECT"')
+    lines += ['  - name: "UR-账号"', "    type: fallback",
+              "    url: https://www.gstatic.com/generate_204",
+              "    interval: 300", "    proxies:"]
+    for label, _, _, _ in nodes:
+        lines.append(f'      - "{label}"')
+    lines.append('      - "REJECT"')
+    lines += ["", "rules:", "  - MATCH,UR-住宅"]
+    return "\n".join(lines) + "\n"
+
+def validate_clash_text(text, node_labels):
+    """Publish gate: account group members subset of residential
+    nodes + REJECT, REJECT present as last member, no DIRECT
+    anywhere in groups. Returns (ok, reason)."""
+    if "DIRECT" in text:
+        return False, "DIRECT member present"
+    allowed = set(node_labels) | {"REJECT"}
+    in_account = False
+    members = []
+    for line in text.splitlines():
+        if 'name: "UR-账号"' in line:
+            in_account = True
+            continue
+        if in_account:
+            stripped = line.strip()
+            if stripped.startswith("- "):
+                members.append(stripped[2:].strip().strip('"'))
+            elif stripped and not line.startswith(" "):
+                break
+    if not members:
+        return False, "account group empty"
+    bad = [m for m in members if m not in allowed]
+    if bad:
+        return False, f"non-residential account members {bad}"
+    if members[-1] != "REJECT":
+        return False, "account group fallback is not REJECT"
+    return True, ""
 
 if __name__ == "__main__":
     mode = sys.argv[1]
