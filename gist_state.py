@@ -30,6 +30,7 @@ STATE_FILES = [
     "results-US.json",
     "results-JP.json",
     "tested-US.json",
+    "tested-JP.json",
     "probe-PH.json",
     "probe-US.json",
     "probe-JP.json",
