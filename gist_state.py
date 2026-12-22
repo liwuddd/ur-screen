@@ -62,7 +62,11 @@ def fetch():
         if not entry:
             continue
         content = entry.get("content")
-        if content is None and entry.get("raw_url"):
+        # v3.11: Gist API truncates large file contents (>1MB,
+        # results-US.json with hundreds of candidates) and flags
+        # truncated=true; writing the truncated JSON erases the
+        # winner record (_load_prior -> {}). Always refetch raw.
+        if (content is None or entry.get("truncated")) and entry.get("raw_url"):
             with urllib.request.urlopen(entry["raw_url"], timeout=30) as r:
                 content = r.read().decode()
         if not content:

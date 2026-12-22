@@ -1247,6 +1247,36 @@ def _unverified_only_incumbent(cc, rec, prior):
         return False
     return _measurement_path_failed(rec) or ipinfo_level(rec.get("ipinfo")) == 1
 
+def _gaps_unverified_only(gaps):
+    """v3.11: True when every gap is unverified intel (IPinfo 429 /
+    fraud or blacklist lookup missing), no measured failure. A
+    candidate qualified at test time whose bind retest only lost
+    intel verification must stay bound (bound_unverified_scores),
+    never be deleted into an empty slot -- 2026-12-23 US incident:
+    strict-qualified binds were released on level-1 (429) gaps."""
+    if not gaps:
+        return False
+    return all(("level 1" in g or "unverified" in g
+                or "not verified clean" in g) for g in gaps)
+
+def _fallback_candidates(cc, cands):
+    """v3.11 never-empty fallback: hard_ok, carrier body, fraud
+    measured <= interim max, IPinfo level <=1 (unverified ok,
+    flagged not), no positive failure. Used only when no strict/
+    interim bind succeeded and no previous binding can restore."""
+    out = []
+    for r in cands:
+        fraud = (r.get("scamalytics") or {}).get("fraud")
+        if fraud is None or fraud > INTERIM_FRAUD_MAX:
+            continue
+        if ipinfo_level(r.get("ipinfo")) > 1:
+            continue
+        if _positive_failure(cc, r):
+            continue
+        out.append(r)
+    return sorted(out, key=lambda r: ((r.get("scamalytics") or {}).get("fraud", 99),
+                                      list(r.get("rank") or [9])))
+
 def _strict_monitor_decision(cc, rec, prior, now=None):
     """Strict-country monitor decision (v3.6 three-state, v3.8 gate).
 
@@ -1577,7 +1607,11 @@ def _previous_winner(cc):
     return {"client_id": cid,
             "exit_ip": w.get("exit_ip") or prior.get("exit_ip") or restore.get("exit_ip"),
             "ipinfo": w.get("ipinfo") or prior.get("ipinfo") or restore.get("ipinfo"),
-            "ipinfo_level": w.get("ipinfo_level", prior.get("ipinfo_level", restore.get("ipinfo_level")))}
+            "ipinfo_level": w.get("ipinfo_level", prior.get("ipinfo_level", restore.get("ipinfo_level"))),
+            # v3.11: anti-downgrade needs the incumbent tier; without
+            # it may_replace() always saw None and never blocked.
+            "bound_tier": w.get("bound_tier") or prior.get("bound_tier"),
+            "checked_at": prior.get("checked_at")}
 
 def _provider_client_id_of(row):
     """Provider (device) client_id a bound proxy is pinned to, if the
@@ -1680,9 +1714,14 @@ def _write_checkpoint(cc, results, provs, early_stopped, t_start):
     workflow timeout cannot lose the round. The final write in
     screen() overwrites this; a killed run leaves the checkpoint
     (status screening_in_progress) for the publish job to commit."""
+    _prior_ck = _load_prior(cc)
     ck = {"country": cc,
           "checked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
           "status": "screening_in_progress",
+          # v3.11: a killed run must not erase the incumbent record
+          # the next screen needs for restore.
+          "winner": _prior_ck.get("winner"),
+          "bound_tier": _prior_ck.get("bound_tier"),
           "providers_tested": len(results),
           "providers_enumerated": len(provs),
           "early_stopped": early_stopped,
@@ -1848,8 +1887,18 @@ def screen(cc):
         # Stale winner record (e.g. JP results from the retired
         # account-2 era, provider long gone) with nothing actually
         # bound on this account: do not try to restore it.
-        print(f"{cc}: dropping stale previous winner not in pool")
-        prev = None
+        # v3.11: only when the record is OLD. Monitor-triggered
+        # screens also arrive with nothing bound (monitor used to
+        # delete first; enumeration is a sample, incumbent may be
+        # absent) -- dropping a recent incumbent there left US
+        # unbound on 2026-12-23. Restore binds by client_id and
+        # does not need enumeration presence.
+        _prev_ts = _parse_iso_epoch(prev.get("checked_at"))
+        if _prev_ts is None or time.time() - _prev_ts > 7 * 86400:
+            print(f"{cc}: dropping stale previous winner not in pool")
+            prev = None
+        else:
+            print(f"{cc}: keeping recent previous winner not enumerated")
     tested = _load_tested(cc)
     # v3.6: test the interim target provider (previous round's
     # closest #1) and the previous winner first, so a known
@@ -1954,6 +2003,13 @@ def screen(cc):
             # The bound exit itself must still be pristine; a bind that
             # lands on a different, non-pristine exit does not count.
             gaps = strict_gaps(cc, winner) if status in ("bound", "bound_unverified_scores") else ["bind failed"]
+            if status in ("bound", "bound_unverified_scores") and gaps \
+                    and _gaps_unverified_only(gaps) \
+                    and winner.get("exit_ip") == cand.get("exit_ip"):
+                # v3.11: qualified at test, same exit, retest gaps
+                # are unverified intel only (429): keep bound.
+                print(f"{cc} bind gaps unverified-only ({gaps}); keeping bound")
+                gaps = []
             if status in ("bound", "bound_unverified_scores") and not gaps:
                 winner.pop("proxy_client_id", None)
                 winner["bound_tier"] = "strict"
@@ -1992,6 +2048,11 @@ def screen(cc):
                     break
                 status, winner = bind_winner(cc, cand)
                 gaps = interim_gaps(cc, winner) if status in ("bound", "bound_unverified_scores") else ["bind failed"]
+                if status in ("bound", "bound_unverified_scores") and gaps \
+                        and _gaps_unverified_only(gaps) \
+                        and winner.get("exit_ip") == cand.get("exit_ip"):
+                    print(f"{cc} interim bind gaps unverified-only ({gaps}); keeping bound")
+                    gaps = []
                 if status in ("bound", "bound_unverified_scores") and not gaps:
                     winner.pop("proxy_client_id", None)
                     winner["bound_tier"] = "interim"
@@ -2010,15 +2071,39 @@ def screen(cc):
             # exit (restore previous provider), list closest gaps.
             final["status"] = f"no_strict_{cc.lower()}_candidate"
             final["closest"] = _closest_entries(cc, results)
+            restored = False
             if prev:
                 restored, rec = _restore_previous(prev)
                 final["restored_previous"] = restored
                 final["restore"] = rec
                 if restored:
                     final["winner"] = rec
+                    final["bound_tier"] = prev.get("bound_tier")
             else:
                 final["restored_previous"] = False
                 final["restore"] = {"restore_error": "no previous winner recorded"}
+            if not restored and cc in INTERIM_COUNTRIES:
+                # v3.11 never-empty: no strict/interim bind and no
+                # restorable previous -> bind best unverified-only
+                # near-interim candidate instead of leaving the
+                # account with zero nodes. Flagged/dirty excluded
+                # by _fallback_candidates; tier recorded honestly.
+                for cand in _fallback_candidates(cc, cands)[:3]:
+                    status, winner = bind_winner(cc, cand)
+                    if status in ("bound", "bound_unverified_scores") \
+                            and not _positive_failure(cc, winner):
+                        winner.pop("proxy_client_id", None)
+                        winner["bound_tier"] = "interim"
+                        final["winner"] = winner
+                        final["status"] = "bound_unverified_scores"
+                        final["bound_tier"] = "interim"
+                        final["fallback_bound"] = True
+                        bound = True
+                        print(f"{cc}: fallback bound {winner.get('exit_ip')} "
+                              "(unverified-only, never-empty)")
+                        break
+                    if status in ("bound", "bound_unverified_scores"):
+                        delete_proxy(winner.get("proxy_client_id"))
     else:
         for cand in cands[:3]:
             status, winner = bind_winner(cc, cand)
@@ -2158,7 +2243,12 @@ def monitor(cc, now=None):
         print(json.dumps(status)[:400])
     else:
         status["status"] = "failed_rescreen"; print(json.dumps(status)[:400])
-        delete_proxy(pc_id)
+        # v3.11: do NOT delete here. screen() must see the bound
+        # proxy to identify/restore the incumbent (prev-unknown
+        # abort guard, stale-prev guard); it clears leftovers
+        # itself after prev is captured. Deleting first made
+        # monitor-triggered screens look unbound and the recent
+        # incumbent record was dropped as stale (2026-12-23 US).
         screen(cc)
 
 def probe(cc):
