@@ -1,5 +1,7 @@
 name: ur-monitor
 
+# v3.10+merge (2026-12-22): hourly patrol (borrow #4) ships ONLY
+# together with v3.10 anti-churn; JP account3 via UR_TOKEN3.
 # v3.9 (2026-12-18): repo goes public (Actions minute quota); state
 # (results/tested) and subscription persist ONLY in the Secret Gist
 # via gist_state.py; nothing is committed back to the repo.
@@ -18,7 +20,7 @@ name: ur-monitor
 
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 concurrency:
@@ -50,12 +52,21 @@ jobs:
           IPINFO_TOKEN: ${{ secrets.IPINFO_TOKEN }}
           PROXYCHECK_KEY: ${{ secrets.PROXYCHECK_KEY }}
         run: python3 ur_actions.py monitor US
+      - name: Monitor JP
+        env:
+          UR_KEY: ${{ secrets.UR_TOKEN3 }}
+          IPINFO_TOKEN: ${{ secrets.IPINFO_TOKEN }}
+          PROXYCHECK_KEY: ${{ secrets.PROXYCHECK_KEY }}
+        run: python3 ur_actions.py monitor JP
       - name: Build Clash subscription
+        if: ${{ !cancelled() }}
         env:
           UR_KEY_PH: ${{ secrets.UR_KEY_PH }}
+          UR_KEY_JP: ${{ secrets.UR_TOKEN3 }}
           UR_KEY_US: ${{ secrets.UR_KEY_JP }}
         run: python3 ur_actions.py clash
       - name: Push subscription and state to gist
+        if: ${{ !cancelled() }}
         env:
           GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
           GIST_ID: ${{ secrets.GIST_ID }}
