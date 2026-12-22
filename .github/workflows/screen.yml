@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       country:
-        description: "PH, JP, US or ALL (ALL = PH,JP; US runs alone on account 2)"
+        description: "PH, JP, US or ALL (ALL = PH,JP; JP on account 3, US alone on account 2)"
         required: true
         default: "ALL"
       mode:
@@ -62,8 +62,9 @@ jobs:
         run: python3 gist_state.py fetch
       - name: Screen ${{ matrix.cc }}
         env:
-          # US reuses account 2's secret (UR_KEY_JP); JP retired in v3.4.
-          UR_KEY: ${{ matrix.cc == 'PH' && secrets.UR_KEY_PH || (matrix.cc == 'US' && secrets.UR_KEY_JP || secrets.UR_KEY_JP) }}
+          # PH=account1, US=account2 (UR_KEY_JP secret, legacy name),
+          # JP=account3 (UR_TOKEN3, added 2026-12-22).
+          UR_KEY: ${{ matrix.cc == 'PH' && secrets.UR_KEY_PH || (matrix.cc == 'JP' && secrets.UR_TOKEN3 || secrets.UR_KEY_JP) }}
           IPINFO_TOKEN: ${{ secrets.IPINFO_TOKEN }}
           PROXYCHECK_KEY: ${{ secrets.PROXYCHECK_KEY }}
         run: |
@@ -111,7 +112,7 @@ jobs:
         if: ${{ inputs.mode != 'probe' }}
         env:
           UR_KEY_PH: ${{ secrets.UR_KEY_PH }}
-          UR_KEY_JP: ${{ secrets.UR_KEY_JP }}
+          UR_KEY_JP: ${{ secrets.UR_TOKEN3 }}
           UR_KEY_US: ${{ secrets.UR_KEY_JP }}
         run: python3 ur_actions.py clash
       - name: Push subscription and state to gist
